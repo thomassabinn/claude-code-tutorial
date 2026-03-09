@@ -1,0 +1,1968 @@
+{
+  "version": "PNTP-2025",
+  "source": "Cartilha PNTP 2025 - Atricon",
+  "applicable_entities": [
+    "executive",
+    "legislative"
+  ],
+  "total_criteria": 103,
+  "criteria": [
+    {
+      "code": "1.1",
+      "description": "Possui sítio oficial próprio na internet?",
+      "classification": "essential",
+      "criterion_weight": 2,
+      "dimension": "Informações Prioritárias",
+      "dimension_weight": 2,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "1.2",
+      "description": "Possui portal da transparência próprio ou compartilhado na internet?",
+      "classification": "essential",
+      "criterion_weight": 2,
+      "dimension": "Informações Prioritárias",
+      "dimension_weight": 2,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "1.3",
+      "description": "O acesso ao portal transparência está visível na capa do site?",
+      "classification": "essential",
+      "criterion_weight": 2,
+      "dimension": "Informações Prioritárias",
+      "dimension_weight": 2,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "1.4",
+      "description": "O site e o portal de transparência contêm ferramenta de pesquisa de conteúdo que permita o acesso à informação?",
+      "classification": "essential",
+      "criterion_weight": 2,
+      "dimension": "Informações Prioritárias",
+      "dimension_weight": 2,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "2.1",
+      "description": "Divulga a sua estrutura organizacional?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Informações Institucionais",
+      "dimension_weight": 2,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "2.2",
+      "description": "Divulga competências e/ou atribuições?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Informações Institucionais",
+      "dimension_weight": 2,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "2.3",
+      "description": "Identifica o nome dos atuais responsáveis pela gestão do Poder/Órgão?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Informações Institucionais",
+      "dimension_weight": 2,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "2.4",
+      "description": "Divulga os endereços e telefones atuais do Poder ou órgão e e-mails institucionais?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Informações Institucionais",
+      "dimension_weight": 2,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "2.5",
+      "description": "Divulga o horário de atendimento?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Informações Institucionais",
+      "dimension_weight": 2,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "2.6",
+      "description": "Divulga os atos normativos próprios?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Informações Institucionais",
+      "dimension_weight": 2,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "2.7",
+      "description": "Divulga as perguntas e respostas mais frequentes relacionadas às atividades desenvolvidas?",
+      "classification": "recommended",
+      "criterion_weight": 1,
+      "dimension": "Informações Institucionais",
+      "dimension_weight": 2,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "2.8",
+      "description": "Participa em redes sociais e apresenta, no seu sítio institucional, link de acesso ao seu perfil?",
+      "classification": "recommended",
+      "criterion_weight": 1,
+      "dimension": "Informações Institucionais",
+      "dimension_weight": 2,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "2.9",
+      "description": "Inclui botão do Radar da Transparência Pública no site institucional ou portal transparência?",
+      "classification": "recommended",
+      "criterion_weight": 1,
+      "dimension": "Informações Institucionais",
+      "dimension_weight": 2,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "3.1",
+      "description": "Divulga as receitas do Poder ou órgão, evidenciando sua previsão e realização?",
+      "classification": "essential",
+      "criterion_weight": 2,
+      "dimension": "Receita",
+      "dimension_weight": 4,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "3.2",
+      "description": "Divulga a classificação orçamentária por natureza da receita (categoria econômica, origem, espécie)?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Receita",
+      "dimension_weight": 4,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "3.3",
+      "description": "Divulga a lista dos inscritos em dívida ativa, contendo nome do inscrito e valor total da dívida?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Receita",
+      "dimension_weight": 4,
+      "applies_to": [
+        "executive"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "4.1",
+      "description": "Divulga o total das despesas empenhadas, liquidadas e pagas?",
+      "classification": "essential",
+      "criterion_weight": 2,
+      "dimension": "Despesa",
+      "dimension_weight": 4,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "4.2",
+      "description": "Divulga as despesas por classificação orçamentária?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Despesa",
+      "dimension_weight": 4,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "4.3",
+      "description": "Possibilita a consulta de empenhos com os detalhes do beneficiário, bem fornecido e procedimento licitatório?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Despesa",
+      "dimension_weight": 4,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "5.1",
+      "description": "Identifica as transferências recebidas a partir da celebração de convênios/acordos?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Convênios e Transferências",
+      "dimension_weight": 1,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "5.2",
+      "description": "Identifica as transferências realizadas a partir da celebração de convênios/acordos/ajustes?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Convênios e Transferências",
+      "dimension_weight": 1,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "5.3",
+      "description": "Identifica os acordos firmados que não envolvam transferência de recursos financeiros?",
+      "classification": "recommended",
+      "criterion_weight": 1,
+      "dimension": "Convênios e Transferências",
+      "dimension_weight": 1,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "6.1",
+      "description": "Divulga a relação nominal dos servidores/autoridades/membros, seus cargos, lotações, datas de admissão/exoneração e carga horária?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Recursos Humanos",
+      "dimension_weight": 3,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "6.2",
+      "description": "Identifica a remuneração nominal de cada servidor/autoridade/Membro e a tabela com o padrão remuneratório dos cargos e funções?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Recursos Humanos",
+      "dimension_weight": 3,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "6.3",
+      "description": "Divulga a lista de seus estagiários?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Recursos Humanos",
+      "dimension_weight": 3,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "6.4",
+      "description": "Publica lista dos terceirizados que prestam serviços, contendo nome completo, função e nome da empresa empregadora?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Recursos Humanos",
+      "dimension_weight": 3,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "6.5",
+      "description": "Divulga a íntegra dos editais de concursos e seleções públicas realizados para provimento de cargos e empregos públicos?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Recursos Humanos",
+      "dimension_weight": 3,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": true,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "6.6",
+      "description": "Divulga informações sobre os demais atos dos concursos públicos e processos seletivos, contendo a lista de aprovados e nomeações?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Recursos Humanos",
+      "dimension_weight": 3,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "7.1",
+      "description": "Divulga o nome e o cargo/função do beneficiário, além do valor total, número de diárias, período, motivo e local de destino?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Diárias",
+      "dimension_weight": 1,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "7.2",
+      "description": "Divulga tabela ou relação que explicite os valores das diárias dentro do Estado, fora do Estado e fora do país?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Diárias",
+      "dimension_weight": 1,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "8.1",
+      "description": "Divulga a relação das licitações em ordem sequencial, informando número, modalidade, objeto, data, valor estimado/homologado e situação?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Licitações",
+      "dimension_weight": 3,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "8.2",
+      "description": "Divulga a íntegra dos editais de licitação?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Licitações",
+      "dimension_weight": 3,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": true,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "8.3",
+      "description": "Divulga a íntegra dos demais documentos das fases interna e externa das licitações?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Licitações",
+      "dimension_weight": 3,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": true,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "8.4",
+      "description": "Divulga a íntegra dos principais documentos dos processos de dispensa e inexigibilidade de licitação?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Licitações",
+      "dimension_weight": 3,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": true,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "8.5",
+      "description": "Divulga a íntegra das Atas de Adesão – SRP?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Licitações",
+      "dimension_weight": 3,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": true,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "8.6",
+      "description": "Divulga o plano de contratações anual (art. 12, VII, da Lei nº 14.133)?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Licitações",
+      "dimension_weight": 3,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "8.7",
+      "description": "Divulga a relação dos licitantes e/ou contratados sancionados administrativamente?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Licitações",
+      "dimension_weight": 3,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "8.8",
+      "description": "Divulga regulamento interno de licitações e contratos?",
+      "classification": "recommended",
+      "criterion_weight": 1,
+      "dimension": "Licitações",
+      "dimension_weight": 3,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "9.1",
+      "description": "Divulga a relação dos contratos celebrados em ordem sequencial, com resumo, contratado, valor, objeto, vigência e aditivos?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Contratos",
+      "dimension_weight": 3,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "9.2",
+      "description": "Divulga o inteiro teor dos contratos e dos respectivos termos aditivos?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Contratos",
+      "dimension_weight": 3,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": true,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "9.3",
+      "description": "Divulga a relação/lista dos fiscais de cada contrato vigente e encerrado?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Contratos",
+      "dimension_weight": 3,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "9.4",
+      "description": "Divulga a ordem cronológica de seus pagamentos, bem como as justificativas para eventual alteração dessa ordem?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Contratos",
+      "dimension_weight": 3,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "10.1",
+      "description": "Divulga informações sobre as obras contendo objeto, situação atual, datas de início e conclusão, empresa contratada e percentual concluído?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Obras",
+      "dimension_weight": 2,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "10.2",
+      "description": "Divulga os quantitativos, os preços unitários e totais contratados?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Obras",
+      "dimension_weight": 2,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "10.3",
+      "description": "Divulga os quantitativos executados e os preços efetivamente pagos?",
+      "classification": "recommended",
+      "criterion_weight": 1,
+      "dimension": "Obras",
+      "dimension_weight": 2,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "10.4",
+      "description": "Divulga relação das obras paralisadas contendo motivo, responsável pela inexecução e data prevista para reinício?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Obras",
+      "dimension_weight": 2,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "11.1",
+      "description": "Publica a Prestação de Contas do Ano Anterior (Balanço Geral)?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Planejamento e Prestação de Contas",
+      "dimension_weight": 4,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": true,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "11.2",
+      "description": "Divulga o Relatório de Gestão ou Atividades?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Planejamento e Prestação de Contas",
+      "dimension_weight": 4,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": true,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "11.3",
+      "description": "Divulga a íntegra da decisão da apreciação ou julgamento das contas pelo Tribunal de Contas?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Planejamento e Prestação de Contas",
+      "dimension_weight": 4,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": true,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "11.4",
+      "description": "Divulga o resultado do julgamento das Contas do Chefe do Poder Executivo pelo Poder Legislativo?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Planejamento e Prestação de Contas",
+      "dimension_weight": 4,
+      "applies_to": [
+        "executive"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "11.5",
+      "description": "Divulga o Relatório de Gestão Fiscal (RGF)?",
+      "classification": "essential",
+      "criterion_weight": 2,
+      "dimension": "Planejamento e Prestação de Contas",
+      "dimension_weight": 4,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": true,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "11.6",
+      "description": "Divulga o Relatório Resumido da Execução Orçamentária (RREO)?",
+      "classification": "essential",
+      "criterion_weight": 2,
+      "dimension": "Planejamento e Prestação de Contas",
+      "dimension_weight": 4,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": true,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "11.7",
+      "description": "Divulga o plano estratégico institucional?",
+      "classification": "recommended",
+      "criterion_weight": 1,
+      "dimension": "Planejamento e Prestação de Contas",
+      "dimension_weight": 4,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "11.8",
+      "description": "Divulga a Lei do Plano Plurianual (PPA) e seus anexos?",
+      "classification": "essential",
+      "criterion_weight": 2,
+      "dimension": "Planejamento e Prestação de Contas",
+      "dimension_weight": 4,
+      "applies_to": [
+        "executive"
+      ],
+      "requires_pdf": true,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "11.9",
+      "description": "Divulga a Lei de Diretrizes Orçamentárias (LDO) e seus anexos?",
+      "classification": "essential",
+      "criterion_weight": 2,
+      "dimension": "Planejamento e Prestação de Contas",
+      "dimension_weight": 4,
+      "applies_to": [
+        "executive"
+      ],
+      "requires_pdf": true,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "11.10",
+      "description": "Divulga a Lei Orçamentária Anual (LOA) e seus anexos?",
+      "classification": "essential",
+      "criterion_weight": 2,
+      "dimension": "Planejamento e Prestação de Contas",
+      "dimension_weight": 4,
+      "applies_to": [
+        "executive"
+      ],
+      "requires_pdf": true,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "12.1",
+      "description": "Existe o SIC no site e indica a unidade/setor responsável?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "SIC",
+      "dimension_weight": 2,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "12.2",
+      "description": "Indica o endereço físico, o telefone e o e-mail da unidade responsável pelo SIC, além do horário de funcionamento?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "SIC",
+      "dimension_weight": 2,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "12.3",
+      "description": "Há possibilidade de envio de pedidos de informação de forma eletrônica (e-SIC)?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "SIC",
+      "dimension_weight": 2,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "12.4",
+      "description": "A solicitação por meio do e-SIC é simples, sem exigência de documentos ou identificação que dificulte o acesso?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "SIC",
+      "dimension_weight": 2,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "12.5",
+      "description": "Divulga instrumento normativo local que regulamente a Lei nº 12.527/2011 – LAI?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "SIC",
+      "dimension_weight": 2,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "12.6",
+      "description": "Divulga os prazos de resposta ao cidadão, incluindo o recursal, e as autoridades competentes para exame dos pedidos?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "SIC",
+      "dimension_weight": 2,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "12.7",
+      "description": "Divulga relatório anual estatístico contendo quantidade de pedidos recebidos, atendidos, indeferidos e informações sobre os solicitantes?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "SIC",
+      "dimension_weight": 2,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "12.8",
+      "description": "Divulga lista de documentos classificados em cada grau de sigilo?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "SIC",
+      "dimension_weight": 2,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "12.9",
+      "description": "Divulga lista das informações que tenham sido desclassificadas nos últimos 12 meses?",
+      "classification": "recommended",
+      "criterion_weight": 1,
+      "dimension": "SIC",
+      "dimension_weight": 2,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "13.1",
+      "description": "O site oficial e o portal de transparência contêm símbolo de acessibilidade em destaque?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Acessibilidade",
+      "dimension_weight": 1,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "13.2",
+      "description": "O site e o portal de transparência contêm exibição do caminho de páginas percorridas pelo usuário (breadcrumb)?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Acessibilidade",
+      "dimension_weight": 1,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "13.3",
+      "description": "O site e o portal de transparência contêm opção de alto contraste?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Acessibilidade",
+      "dimension_weight": 1,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "13.4",
+      "description": "O site e o portal de transparência contêm ferramenta de redimensionamento de texto?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Acessibilidade",
+      "dimension_weight": 1,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "13.5",
+      "description": "Contém mapa do site institucional?",
+      "classification": "recommended",
+      "criterion_weight": 1,
+      "dimension": "Acessibilidade",
+      "dimension_weight": 1,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "14.1",
+      "description": "Há informações sobre o atendimento presencial pela Ouvidoria (endereço físico, telefone e horário de funcionamento)?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Ouvidoria",
+      "dimension_weight": 1,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "14.2",
+      "description": "Há canal eletrônico de acesso/interação com a ouvidoria?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Ouvidoria",
+      "dimension_weight": 1,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "14.3",
+      "description": "Divulga Carta de Serviços ao Usuário?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Ouvidoria",
+      "dimension_weight": 1,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "15.1",
+      "description": "Identifica o encarregado/responsável pelo tratamento de dados pessoais e disponibiliza canal de comunicação?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "LGPD e Governo Digital",
+      "dimension_weight": 1,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "15.2",
+      "description": "Publica a sua Política de Privacidade e Proteção de Dados?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "LGPD e Governo Digital",
+      "dimension_weight": 1,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "15.3",
+      "description": "Possibilita a demanda e o acesso a serviços públicos por meio digital, sem necessidade de solicitação presencial?",
+      "classification": "recommended",
+      "criterion_weight": 1,
+      "dimension": "LGPD e Governo Digital",
+      "dimension_weight": 1,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "15.4",
+      "description": "Possibilita o acesso automatizado por sistemas externos em dados abertos (estruturados e legíveis por máquina)?",
+      "classification": "recommended",
+      "criterion_weight": 1,
+      "dimension": "LGPD e Governo Digital",
+      "dimension_weight": 1,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "15.5",
+      "description": "Regulamenta a Lei Federal nº 14.129/2021 (Governo Digital) e divulga a normativa em seu portal?",
+      "classification": "recommended",
+      "criterion_weight": 1,
+      "dimension": "LGPD e Governo Digital",
+      "dimension_weight": 1,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "15.6",
+      "description": "Realiza e divulga resultados de pesquisas de satisfação?",
+      "classification": "recommended",
+      "criterion_weight": 1,
+      "dimension": "LGPD e Governo Digital",
+      "dimension_weight": 1,
+      "applies_to": [
+        "all"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "16.1",
+      "description": "Divulga as desonerações tributárias concedidas e a fundamentação legal individualizada?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Renúncias de Receitas",
+      "dimension_weight": 1,
+      "applies_to": [
+        "executive"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "16.2",
+      "description": "Divulga informações sobre as renúncias de receitas, indicando tipo, previsão do montante e valor renunciado?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Renúncias de Receitas",
+      "dimension_weight": 1,
+      "applies_to": [
+        "executive"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "16.3",
+      "description": "Identifica os beneficiários das desonerações tributárias?",
+      "classification": "recommended",
+      "criterion_weight": 1,
+      "dimension": "Renúncias de Receitas",
+      "dimension_weight": 1,
+      "applies_to": [
+        "executive"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "16.4",
+      "description": "Divulga informações sobre projetos de incentivo à cultura, identificando projetos aprovados, beneficiário e valor?",
+      "classification": "recommended",
+      "criterion_weight": 1,
+      "dimension": "Renúncias de Receitas",
+      "dimension_weight": 1,
+      "applies_to": [
+        "executive"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "17.1",
+      "description": "Identifica as emendas parlamentares recebidas, contendo origem, forma de repasse, tipo, número, autoria, valor previsto e realizado, objeto e função?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Emendas Parlamentares",
+      "dimension_weight": 1,
+      "applies_to": [
+        "executive"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "17.2",
+      "description": "Demonstra a execução orçamentária e financeira oriunda das emendas pix?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Emendas Parlamentares",
+      "dimension_weight": 1,
+      "applies_to": [
+        "executive"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "18.1",
+      "description": "Divulga o plano de saúde, a programação anual e o relatório de gestão?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Saúde",
+      "dimension_weight": 1,
+      "applies_to": [
+        "executive"
+      ],
+      "requires_pdf": true,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "18.2",
+      "description": "Divulga informações relacionadas aos serviços de saúde, indicando horários, profissionais, especialidades e local?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Saúde",
+      "dimension_weight": 1,
+      "applies_to": [
+        "executive"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "18.3",
+      "description": "Divulga a lista de espera de regulação para acesso às consultas, exames e serviços médicos?",
+      "classification": "recommended",
+      "criterion_weight": 1,
+      "dimension": "Saúde",
+      "dimension_weight": 1,
+      "applies_to": [
+        "executive"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "18.4",
+      "description": "Divulga lista dos medicamentos a serem fornecidos pelo SUS e informações de como obter medicamentos, incluindo os de alto custo?",
+      "classification": "recommended",
+      "criterion_weight": 1,
+      "dimension": "Saúde",
+      "dimension_weight": 1,
+      "applies_to": [
+        "executive"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "18.5",
+      "description": "Divulga os estoques de medicamentos das farmácias públicas?",
+      "classification": "recommended",
+      "criterion_weight": 1,
+      "dimension": "Saúde",
+      "dimension_weight": 1,
+      "applies_to": [
+        "executive"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "19.1",
+      "description": "Divulga o plano de educação e o respectivo relatório de resultados?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Educação",
+      "dimension_weight": 1,
+      "applies_to": [
+        "executive"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "19.2",
+      "description": "Divulga a lista de espera em creches públicas e os critérios de priorização de acesso?",
+      "classification": "recommended",
+      "criterion_weight": 1,
+      "dimension": "Educação",
+      "dimension_weight": 1,
+      "applies_to": [
+        "executive"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "20.1",
+      "description": "Divulga a composição da Casa, com a biografia dos parlamentares?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Atividades Finalísticas – Poder Legislativo",
+      "dimension_weight": 3,
+      "applies_to": [
+        "legislative"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "20.2",
+      "description": "Divulga as leis e atos infralegais (resoluções, decretos, etc.) produzidos?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Atividades Finalísticas – Poder Legislativo",
+      "dimension_weight": 3,
+      "applies_to": [
+        "legislative"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "20.3",
+      "description": "Divulga projetos de leis e de atos infralegais, bem como as respectivas tramitações (ementa, documentos, situação, autor, relator)?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Atividades Finalísticas – Poder Legislativo",
+      "dimension_weight": 3,
+      "applies_to": [
+        "legislative"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "20.4",
+      "description": "Divulga a pauta das sessões do Plenário?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Atividades Finalísticas – Poder Legislativo",
+      "dimension_weight": 3,
+      "applies_to": [
+        "legislative"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "20.5",
+      "description": "Divulga a pauta das Comissões?",
+      "classification": "recommended",
+      "criterion_weight": 1,
+      "dimension": "Atividades Finalísticas – Poder Legislativo",
+      "dimension_weight": 3,
+      "applies_to": [
+        "legislative"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "20.6",
+      "description": "Divulga as atas das sessões, incluindo a lista de presença dos parlamentares em cada sessão?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Atividades Finalísticas – Poder Legislativo",
+      "dimension_weight": 3,
+      "applies_to": [
+        "legislative"
+      ],
+      "requires_pdf": true,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "20.7",
+      "description": "Divulga lista sobre as votações nominais?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Atividades Finalísticas – Poder Legislativo",
+      "dimension_weight": 3,
+      "applies_to": [
+        "legislative"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "20.8",
+      "description": "Divulga o ato que aprecia as Contas do Chefe do Poder Executivo (Decreto) e o teor do julgamento?",
+      "classification": "mandatory",
+      "criterion_weight": 1.5,
+      "dimension": "Atividades Finalísticas – Poder Legislativo",
+      "dimension_weight": 3,
+      "applies_to": [
+        "legislative"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "20.9",
+      "description": "Há transmissão de sessões, audiências públicas, consultas públicas ou outras formas de participação popular via meios de comunicação?",
+      "classification": "recommended",
+      "criterion_weight": 1,
+      "dimension": "Atividades Finalísticas – Poder Legislativo",
+      "dimension_weight": 3,
+      "applies_to": [
+        "legislative"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "20.10",
+      "description": "Divulga a regulamentação e os valores relativos às cotas para exercício da atividade parlamentar/verba indenizatória?",
+      "classification": "recommended",
+      "criterion_weight": 1,
+      "dimension": "Atividades Finalísticas – Poder Legislativo",
+      "dimension_weight": 3,
+      "applies_to": [
+        "legislative"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    },
+    {
+      "code": "20.11",
+      "description": "Divulga dados sobre as atividades legislativas dos parlamentares?",
+      "classification": "recommended",
+      "criterion_weight": 1,
+      "dimension": "Atividades Finalísticas – Poder Legislativo",
+      "dimension_weight": 3,
+      "applies_to": [
+        "legislative"
+      ],
+      "requires_pdf": false,
+      "verification_items": {
+        "availability": 0.3,
+        "recency": 0.3,
+        "historical_series": 0.2,
+        "downloadable_format": 0.1,
+        "search_filter": 0.1
+      }
+    }
+  ]
+}

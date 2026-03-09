@@ -1,0 +1,19 @@
+# General
+node_modules/
+.DS_Store
+*.log
+.vscode/
+.agents/
+
+# Next.js
+assesi-pntp/.next/
+assesi-pntp/out/
+assesi-pntp/build/
+assesi-pntp/.env*
+assesi-pntp/*.tsbuildinfo
+assesi-pntp/next-env.d.ts
+
+# Misc
+designInspo/
+temp/
+tmp/
