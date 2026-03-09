@@ -38,7 +38,7 @@ export default async function MunicipalityDetailPage({
 
   // Get URL mappings count
   const { count: urlCount } = await supabase
-    .from('url_dictionary')
+    .from('url_dictionaries')
     .select('*', { count: 'exact', head: true })
     .eq('municipality_id', id)
 
@@ -141,18 +141,33 @@ export default async function MunicipalityDetailPage({
       </div>
 
       {/* Actions */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
         <Link
           href={`/dashboard/municipalities/${id}/urls`}
-          className="bg-card rounded-xl border border-border/50 p-5 hover:border-assesi-blue/50 transition-all group"
+          className="bg-card rounded-xl border border-border/50 p-5 hover:border-assesi-yellow/50 transition-all group"
         >
           <div className="flex items-center gap-3 mb-2">
             <div className="w-10 h-10 rounded-lg bg-assesi-yellow/10 flex items-center justify-center">
               <span className="text-lg">🔗</span>
             </div>
             <div>
-              <h4 className="font-semibold group-hover:text-assesi-blue transition-colors">Dicionário de URLs</h4>
+              <h4 className="font-semibold group-hover:text-assesi-yellow transition-colors">Dicionário de URLs</h4>
               <p className="text-xs text-muted-foreground">Mapear URLs por critério PNTP</p>
+            </div>
+          </div>
+        </Link>
+
+        <Link
+          href={`/dashboard/municipalities/${id}/board`}
+          className="bg-card rounded-xl border border-border/50 p-5 hover:border-assesi-blue/50 transition-all group"
+        >
+          <div className="flex items-center gap-3 mb-2">
+            <div className="w-10 h-10 rounded-lg bg-assesi-blue/10 flex items-center justify-center">
+              <span className="text-lg">📋</span>
+            </div>
+            <div>
+              <h4 className="font-semibold group-hover:text-assesi-blue transition-colors">Quadro de Correções</h4>
+              <p className="text-xs text-muted-foreground">Kanban com critérios reprovados</p>
             </div>
           </div>
         </Link>

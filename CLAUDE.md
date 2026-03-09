@@ -63,17 +63,29 @@ assesi-pntp/
 │               └── [id]/
 │                   ├── page.tsx        # Detail: stats, portal, analyses, actions
 │                   ├── delete-button.tsx # Delete with 2-step confirmation
-│                   └── edit/
-│                       ├── page.tsx    # Server component (fetches data)
-│                       └── edit-form.tsx # Client form (pre-populated)
+│                   ├── edit/
+│                   │   ├── page.tsx    # Server component (fetches data)
+│                   │   └── edit-form.tsx # Client form (pre-populated)
+│                   ├── urls/           # ✅ NEW
+│                   │   ├── page.tsx    # URL Dictionary server component
+│                   │   ├── url-dictionary-client.tsx  # Interactive accordion + inline editing
+│                   │   └── actions.ts  # Save/delete URL mapping server actions
+│                   └── board/          # ✅ NEW
+│                       ├── page.tsx    # Kanban board server component
+│                       ├── kanban-board-client.tsx  # Drag-and-drop 4-column board
+│                       └── board-actions.ts  # Status update + comment actions
 ├── seed_criteria.sql                   # 103 PNTP criteria INSERT statements
 ├── generate_seed.js                    # Script to generate seed SQL from JSON
 └── pntp_2025_criteria_seed.json        # Source criteria data (in parent dir)
 ```
 
+**Additional files (not in tree above):**
+- `src/app/dashboard/dashboard-client.tsx` — Dashboard client component (Recharts)
+- `src/components/charts/dashboard-charts.tsx` — 6 chart components (BarChart, PieChart, AreaChart, RadarChart, etc.)
+
 ---
 
-## 🗄️ Database Schema (15 tables)
+## 🗄️ Database Schema (21 tables)
 
 ### Identity & Access
 - **profiles** — `id (FK→auth.users)`, `full_name`, `role` (super_admin|analyst|municipal_manager), `avatar_url`
@@ -81,16 +93,22 @@ assesi-pntp/
 
 ### Core Data
 - **municipalities** — `name`, `entity_type` (executive|legislative), `state_code`, `ibge_code`, `portal_url`, `population`, `current_score`, `current_seal`
-- **pntp_criteria** — 103 rows, `code`, `description`, `classification` (essential|mandatory|recommended), `dimension`, `criterion_weight`, `dimension_weight`, `applies_to`, `requires_pdf`, `verification_items` (JSONB)
+- **pntp_criteria** — 103 rows, `code`, `description`, `classification`, `dimension`, `criterion_weight`, `dimension_weight`, `applies_to`, `requires_pdf`, `verification_items` (JSONB), **+ NEW:** `cartilha_page`, `cartilha_section`, `video_tutorial_url`, `fix_instruction`, `is_screenshottable`, `screenshot_selector`, `screenshot_target`
 - **url_dictionaries** — maps URLs to criteria per municipality
 
 ### Analysis Engine
 - **analyses** — `municipality_id`, `status`, `progress` (JSONB), `final_score`, `seal_earned`, `engine_version`
 - **analysis_criteria_results** — per-criterion results with `availability/recency/historical_series/downloadable_format/search_filter` scores
 - **analysis_verification_scores** — granular verification item scores
+- **analysis_screenshots** ✅ NEW — screenshot evidence per criterion per analysis (`screenshot_url`, `annotation_type`, `annotation_data`, `page_url`)
+
+### Kanban Board (Trello-style) ✅ NEW
+- **criteria_fix_cards** — per-criterion fix tracking cards (`status`: pending|in_progress|fixed|verified, `assigned_to`, `notes`)
+- **card_comments** — threaded comments on cards with attachments (image/document/video/audio)
+- **card_activity** — activity log for board actions
 
 ### Communication
-- **messages** — chat between Assesi team and municipal managers
+- **messages** — chat between Assesi team and municipal managers **+ NEW:** `attachment_url`, `attachment_type`, `attachment_name`
 - **notifications** — system notifications per user
 
 ### Reporting & Operations
@@ -104,9 +122,10 @@ assesi-pntp/
 
 ### Key Database Features
 - **RLS** enabled on all tables (except caches)
-- **Realtime** enabled on `analyses`, `messages`, `notifications`
+- **Realtime** enabled on `analyses`, `messages`, `notifications`, `criteria_fix_cards`, `card_comments`
 - **Trigger:** `on_auth_user_created` → auto-creates profile with `SECURITY DEFINER` + `SET search_path = public`
 - **Scoring algorithm:** Weighted by dimension_weight × criterion_weight × verification_items
+- **20 screenshottable criteria** flagged with CSS selectors for rule-based annotation
 
 ---
 
@@ -203,24 +222,45 @@ RESEND_API_KEY=<not yet configured>
 - [x] Edit form (pre-populated)
 - [x] Delete with 2-step confirmation
 
+### Week 3 — URL Dictionary + Feature Schema + Dashboard + Kanban ✅
+- [x] URL Dictionary UI (accordion by dimension, inline editing, progress bar)
+- [x] Server actions for save/delete URL mappings
+- [x] Database: `analysis_screenshots` table (screenshot evidence)
+- [x] Database: `criteria_fix_cards` table (Kanban board)
+- [x] Database: `card_comments` table (threaded comments)
+- [x] Database: `card_activity` table (activity log)
+- [x] Database: `messages` enhanced with attachments
+- [x] Remediation columns on `pntp_criteria`
+- [x] 20 criteria flagged as screenshottable with CSS selectors
+- [x] Dashboard redesigned with Recharts (stat cards, seal pie, criteria bar, analyses list)
+- [x] Kanban Board UI (drag-and-drop, card modal, comments, status actions)
+- [x] Municipality detail page: 3 action cards (URLs, Board, Análise)
+
 ---
 
 ## ❌ What's Pending
 
 ### MVP Phase 1 (remaining)
-- [ ] **URL Dictionary UI** — map URLs per criterion per municipality
 - [ ] **Analysis Engine** — Playwright scraping + scoring + AI for PDFs
+- [ ] **Screenshot Capture** — annotated screenshots on failed criteria (toggle, off by default)
 - [ ] **Report Generation** — PDF/Excel export via @react-pdf/renderer + ExcelJS
 - [ ] **Report Viewing** — in-app report viewer
 
-### Phase 2
-- [ ] Chat/messaging between Assesi and municipalities
+### Phase 2 — Dashboards + Collaboration
+- [ ] **Full Dashboard Redesign** — Recharts-powered, role-based (Assesi staff vs municipal manager)
+- [ ] **Kanban Board UI** — Trello-style criteria fix tracking (Pendente → Em Correção → Corrigido → Verificado)
+- [ ] **Communication Hub** — messages + attachments + audio + criteria-linked
+- [ ] **Analysis Request Flow** — manager requests → staff triggers → report sent
+- [ ] **Before/After Progress** — Score timeline, dimension radar, seal progress charts
 - [ ] Notifications system
-- [ ] Scheduling (periodic re-analysis)
-- [ ] Report comparison (before/after)
 
-### Phase 3
+### Phase 3 — AI + Videos + Advanced
+- [ ] Claude Vision annotations for complex criteria
+- [ ] YouTube tutorial integration (video_tutorial_url on pntp_criteria)
+- [ ] Text-based fix instructions per criterion
+- [ ] Cloud screenshot storage option
 - [ ] Cost dashboard (API spend tracking)
+- [ ] Scheduling (periodic re-analysis)
 - [ ] White-labeling
 - [ ] Public API
 
@@ -239,29 +279,66 @@ RESEND_API_KEY=<not yet configured>
 
 ## 🔄 Next Session — Start Here
 
-### Task 1: Fix Municipality Create (RLS BLOCKER)
-The "Cadastrar Município" form may still show errors. Verify by:
-1. Navigate to http://localhost:3000/dashboard/municipalities/new
-2. Fill form and submit
-3. If error persists, check `Supabase Postgres logs` for the exact policy/table causing the issue
-4. The `municipality_members` table INSERT after creating a municipality likely needs the RLS policy `municipality_members_insert` verified
-
-### Task 2: URL Dictionary UI
-Build the interface at `/dashboard/municipalities/[id]/urls`:
-- List all 103 PNTP criteria grouped by dimension
-- For each criterion, show: code, description, mapped URL (if any)
-- Allow adding/editing/removing URLs per criterion
-- Show progress (X of 103 mapped)
-- Use `url_dictionaries` table (municipality_id + criteria_id + url)
-
-### Task 3: Analysis Engine (Worker)
-Build the standalone analysis worker:
+### Task 1: Analysis Engine (Worker)
+Build the standalone analysis worker (Railway):
 - Playwright browser pool for scraping portal pages
 - Check each mapped URL for content availability
 - Score based on verification_items weights
 - Calculate final_score and seal_earned
 - Store results in `analysis_criteria_results` and `analysis_verification_scores`
 - Real-time progress via Supabase Realtime updates to `analyses.progress`
+- Optional: screenshot capture on failed screenshottable criteria (toggle off by default)
+- Rule-based annotation using `screenshot_selector` from `pntp_criteria`
+
+### Task 2: Dashboard Redesign (Recharts)
+Redesign `/dashboard/page.tsx` with Recharts-powered data viz:
+- Role-based rendering (Assesi staff vs municipal manager)
+- Inspired by `designInspo/Dashboard_inspo.webp` (dark, colorful pill charts, timelines)
+- Cards: Score por Dimensão (BarChart), Timeline de Análises, Distribuição de Selos (PieChart), Critérios Mais Reprovados
+- Municipal manager view: RadarChart, Score Timeline (LineChart), criteria fix status
+
+### Task 3: Kanban Board UI
+Build `/dashboard/municipalities/[id]/board`:
+- 4 columns: Pendente → Em Correção → Corrigido → Verificado
+- Cards auto-created from failed analysis criteria
+- Drag-and-drop between columns
+- Card detail: evidence screenshot, comments thread, attachments, tutorial links
+- Activity log per card
+- Supabase Realtime for live updates
+
+---
+
+## 📸 Visual Screenshot Analysis (Planned)
+
+### Overview
+- 20 criteria flagged as `is_screenshottable` with CSS selectors
+- **Fail-only**: screenshots captured ONLY for criteria that don't pass
+- **Toggle**: OFF by default, warning about extra 3-8 min
+- **Hybrid annotation**: Rule-based (70%) + Claude Vision (30%)
+- **Storage**: Local filesystem / IndexedDB (Phase 1), Supabase Storage (Phase 3)
+
+### Screenshottable Categories
+- Homepage presence (1.1-1.4, 2.8, 2.9) → `screenshot_target: 'homepage'`
+- Accessibility (13.1-13.5) → `screenshot_target: 'portal'`
+- SIC/Ouvidoria/LGPD (12.1-12.4, 14.1-14.3, 15.1-15.2) → `screenshot_target: 'specific_page'`
+
+---
+
+## 🏗️ Kanban Collaboration Board (Planned)
+
+### Columns
+- ❌ **Pendente** — failed criteria from analysis
+- 🔧 **Em Correção** — manager working on fix
+- ✅ **Corrigido** — manager claims fixed
+- ✔️ **Verificado** — Assesi staff confirms fix
+
+### Card Features
+- Criterion code + description + classification badge
+- Screenshot evidence thumbnail
+- Comments thread (text, attachments, audio)
+- YouTube tutorial link (placeholder until videos are made)
+- Activity log
+- Drag-and-drop between columns
 
 ---
 
@@ -271,3 +348,9 @@ Build the standalone analysis worker:
 | 2026-03-09 | Initial constitution created |
 | 2026-03-09 | Brand Design System added |
 | 2026-03-09 | Full project state documented for session continuity |
+| 2026-03-09 | URL Dictionary UI implemented |
+| 2026-03-09 | 6 new DB tables/columns added (screenshots, Kanban, remediation) |
+| 2026-03-09 | Visual Screenshot Analysis + Kanban Board features planned |
+| 2026-03-09 | Dashboard redesigned with Recharts (6 chart components) |
+| 2026-03-09 | Kanban Board UI implemented (drag-and-drop, card modal) |
+in @
