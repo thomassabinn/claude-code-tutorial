@@ -2,6 +2,7 @@ import { createClient } from '@/lib/supabase/server'
 import { redirect, notFound } from 'next/navigation'
 import Link from 'next/link'
 import { DeleteButton } from './delete-button'
+import { MunicipalityDetailClient } from './municipality-detail-client'
 
 const sealConfig: Record<string, { label: string; emoji: string; color: string; bg: string }> = {
   diamante: { label: 'Diamante', emoji: '💎', color: 'text-assesi-blue', bg: 'bg-assesi-blue/10' },
@@ -31,7 +32,7 @@ export default async function MunicipalityDetailPage({
   // Get recent analyses
   const { data: analyses } = await supabase
     .from('analyses')
-    .select('id, status, final_score, seal_earned, created_at')
+    .select('id, status, overall_score, seal, created_at')
     .eq('municipality_id', id)
     .order('created_at', { ascending: false })
     .limit(5)
@@ -172,20 +173,10 @@ export default async function MunicipalityDetailPage({
           </div>
         </Link>
 
-        <button
-          disabled
-          className="bg-card rounded-xl border border-border/50 p-5 opacity-60 cursor-not-allowed text-left"
-        >
-          <div className="flex items-center gap-3 mb-2">
-            <div className="w-10 h-10 rounded-lg bg-assesi-green/10 flex items-center justify-center">
-              <span className="text-lg">🚀</span>
-            </div>
-            <div>
-              <h4 className="font-semibold">Iniciar Análise</h4>
-              <p className="text-xs text-muted-foreground">Em breve — mapeie as URLs primeiro</p>
-            </div>
-          </div>
-        </button>
+        <MunicipalityDetailClient
+          municipalityId={id}
+          municipalityName={municipality.name}
+        />
       </div>
 
       {/* Recent Analyses */}
@@ -208,8 +199,8 @@ export default async function MunicipalityDetailPage({
                   }</span>
                 </div>
                 <div className="flex items-center gap-4">
-                  {a.final_score != null && (
-                    <span className="text-sm font-medium">{a.final_score.toFixed(1)} pts</span>
+                  {a.overall_score != null && (
+                    <span className="text-sm font-medium">{Number(a.overall_score).toFixed(1)} pts</span>
                   )}
                   <span className="text-xs text-muted-foreground">
                     {new Date(a.created_at).toLocaleDateString('pt-BR')}
