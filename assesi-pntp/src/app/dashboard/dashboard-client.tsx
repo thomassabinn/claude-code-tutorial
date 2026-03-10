@@ -95,7 +95,7 @@ export function DashboardClient({
   const analysisSparkData = useMemo(() => generateDualSparkline(completedAnalyses + 1, analysisCount + 1), [completedAnalyses, analysisCount])
 
   return (
-    <div>
+    <div role="main" aria-label="Painel geral do dashboard">
       {/* Page Title + Filters */}
       <div className="flex items-center justify-between mb-7">
         <h1 className="text-[28px] font-extrabold text-white tracking-tight">PAINEL GERAL</h1>
@@ -184,8 +184,11 @@ function CardHeader({ title }: { title: string }) {
   return (
     <div className="flex items-center justify-between mb-4">
       <h3 className="text-[12px] font-extrabold uppercase tracking-[0.1em] text-white/70">{title}</h3>
-      <button className="w-6 h-6 rounded-md flex items-center justify-center text-white/25 hover:text-white/50 hover:bg-white/[0.06] transition-all cursor-pointer">
-        <MoreHorizontal className="w-3.5 h-3.5" />
+      <button
+        className="w-6 h-6 rounded-md flex items-center justify-center text-white/25 hover:text-white/50 hover:bg-white/[0.06] transition-all cursor-pointer"
+        aria-label={`Opcoes de ${title}`}
+      >
+        <MoreHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
       </button>
     </div>
   )
@@ -273,7 +276,8 @@ function SparklineSVG({ data }: { data: { a: number; b: number }[] }) {
   }
 
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-full" preserveAspectRatio="none">
+    <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-full" preserveAspectRatio="none" role="img" aria-label="Grafico de tendencia">
+      <title>Grafico de tendencia</title>
       <defs>
         <linearGradient id="sfA" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor={C.blue} stopOpacity="0.15" />
@@ -472,7 +476,8 @@ function ProgressChart({ data }: { data: ScorePoint[] }) {
         </div>
       ) : (
         <>
-          <svg viewBox={`0 0 ${w} ${h}`} className="w-full" style={{ height: '180px' }} preserveAspectRatio="xMidYMid meet">
+          <svg viewBox={`0 0 ${w} ${h}`} className="w-full" style={{ height: '180px' }} preserveAspectRatio="xMidYMid meet" role="img" aria-label="Grafico de progresso dos municipios">
+            <title>Grafico de progresso dos municipios</title>
             <defs>
               {byMuni.map((_, mi) => (
                 <linearGradient key={mi} id={`pg${mi}`} x1="0" y1="0" x2="0" y2="1">

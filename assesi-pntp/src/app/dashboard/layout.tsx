@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { signOut } from '@/app/actions'
 import { SidebarMainNav, SidebarBottomNav, SignOutButton } from './nav-client'
 import { NotificationBell } from '@/components/notifications/notification-bell'
+import { ErrorBoundary } from '@/components/error-boundary'
 
 export default async function DashboardLayout({
   children,
@@ -83,7 +84,9 @@ export default async function DashboardLayout({
       {/* Main Content */}
       <div className="flex-1 ml-[76px] min-h-screen relative z-10">
         <main className="flex-1 px-8 py-6">
-          {children}
+          <ErrorBoundary>
+            {children}
+          </ErrorBoundary>
         </main>
       </div>
     </div>

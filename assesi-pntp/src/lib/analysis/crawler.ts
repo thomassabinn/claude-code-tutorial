@@ -6,6 +6,7 @@
 // Used by both the crawl-urls API route and the analysis engine.
 
 import { callClaude } from './ai-analyzer'
+import { AiUrlMappingSchema, parseAiJson } from './ai-schemas'
 
 const CRAWL_USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
 
@@ -83,22 +84,22 @@ export const SECTION_KEYWORDS: Record<string, { keywords: string[]; criteriaPatt
 // Fallback paths to try when crawl doesn't find a match
 
 export const DIMENSION_PATHS: Record<string, string[]> = {
-  '1.': ['/transparencia', '/portal-da-transparencia', '/acessoainformacao', '/acesso-a-informacao'],
-  '2.': ['/institucional', '/estrutura-organizacional', '/competencias', '/contato', '/normativosproprios'],
-  '3.': ['/receita', '/receitas', '/arrecadacao'],
-  '4.': ['/despesa', '/despesas', '/empenho', '/empenhos'],
-  '5.': ['/convenios', '/convenios_recebidos', '/convenios_realizados', '/transferencias'],
-  '6.': ['/servidores', '/pessoal', '/remuneracao', '/folha-de-pagamento', '/concurso', '/processoseletivo'],
-  '7.': ['/diarias', '/diariaslista', '/diariasvalor'],
-  '8.': ['/licitacoes', '/licitacao', '/pregao', '/dispensaeinexigibilidade', '/pca', '/inidoneas'],
-  '9.': ['/contrato', '/contratos', '/fiscaldecontrato'],
-  '10.': ['/obra', '/obras'],
-  '11.': ['/prestacao-de-contas', '/loa', '/ldo', '/ppa', '/rgf', '/rreo', '/balanco', '/publicacoes'],
-  '12.': ['/sic', '/e-sic', '/esic', '/acesso-a-informacao'],
-  '13.': ['/acessibilidade'],
-  '14.': ['/ouvidoria', '/fale-conosco', '/carta-de-servicos'],
-  '15.': ['/lgpd', '/privacidade', '/dados-pessoais', '/governo-digital'],
-  '20.': ['/vereadores', '/parlamentares', '/sessoes', '/plenario', '/comissoes', '/legislacao', '/sdp'],
+  '1.': ['/transparencia', '/portal-da-transparencia', '/acessoainformacao', '/acesso-a-informacao', '/portal-transparencia'],
+  '2.': ['/institucional', '/estrutura-organizacional', '/competencias', '/contato', '/normativosproprios', '/sobre', '/organograma'],
+  '3.': ['/receita', '/receitas', '/arrecadacao', '/receita-prevista', '/receita-arrecadada'],
+  '4.': ['/despesa', '/despesas', '/empenho', '/empenhos', '/liquidacao', '/pagamento'],
+  '5.': ['/convenios', '/convenios_recebidos', '/convenios_realizados', '/convenios_acordos', '/transferencias', '/transferencias-recebidas'],
+  '6.': ['/servidores', '/pessoal', '/remuneracao', '/folha-de-pagamento', '/concurso', '/processoseletivo', '/recursoshumanos'],
+  '7.': ['/diarias', '/diariaslista', '/diariasvalor', '/diarias-passagens', '/diarias-lista'],
+  '8.': ['/licitacoes', '/licitacao', '/pregao', '/dispensaeinexigibilidade', '/pca', '/inidoneas', '/processos-licitatorios'],
+  '9.': ['/contrato', '/contratos', '/fiscaldecontrato', '/aditivos', '/contratos-vigentes'],
+  '10.': ['/obra', '/obras', '/obras-publicas', '/andamento-obras'],
+  '11.': ['/prestacao-de-contas', '/loa', '/ldo', '/ppa', '/rgf', '/rreo', '/balanco', '/publicacoes', '/planejamento'],
+  '12.': ['/sic', '/e-sic', '/esic', '/acesso-a-informacao', '/acesso-informacao'],
+  '13.': ['/acessibilidade', '/mapa-site', '/vlibras'],
+  '14.': ['/ouvidoria', '/fale-conosco', '/carta-de-servicos', '/ouvidoriaformulario'],
+  '15.': ['/lgpd', '/privacidade', '/dados-pessoais', '/governo-digital', '/politica-privacidade'],
+  '20.': ['/vereadores', '/parlamentares', '/sessoes', '/plenario', '/comissoes', '/legislacao', '/sdp', '/normativosproprios'],
 }
 
 // ── Link Extraction ──────────────────────────────────
@@ -340,77 +341,111 @@ export async function crawlPortal(portalUrl: string): Promise<{ links: Extracted
 // More specific than dimension-level paths. Common Brazilian portal patterns.
 
 export const CRITERION_PATHS: Record<string, string[]> = {
+  // Informações Institucionais (2.x)
+  '2.1': ['/institucional', '/estrutura-organizacional', '/organograma', '/sobre'],
+  '2.2': ['/competencias', '/competencia', '/institucional', '/atribuicoes'],
+  '2.3': ['/estrutura-organizacional', '/organograma', '/estrutura', '/institucional'],
+  '2.4': ['/contato', '/endereco', '/horario', '/fale-conosco'],
+  '2.5': ['/normativosproprios', '/legislacao', '/base-juridica', '/institucional'],
+  '2.6': ['/programas', '/acoes', '/projetos', '/institucional'],
+  '2.7': ['/perguntas-frequentes', '/faq', '/duvidas', '/institucional'],
+  '2.8': ['/redes-sociais', '/contato', '/institucional'],
+
+  // Receita (3.x)
+  '3.1': ['/receita', '/receitas', '/arrecadacao', '/receita-prevista'],
+  '3.2': ['/receita', '/receitas', '/receita-arrecadada', '/arrecadacao'],
+
+  // Despesa (4.x)
+  '4.1': ['/despesa', '/despesas', '/empenho', '/empenhos'],
+  '4.2': ['/despesa', '/despesas', '/liquidacao', '/pagamento'],
+  '4.3': ['/empenhos', '/despesa', '/despesas', '/nota-empenho'],
+  '4.4': ['/despesa', '/despesas', '/classificacao', '/funcional'],
+  '4.5': ['/despesa', '/despesas', '/favorecido', '/credor'],
+
   // Convênios e Transferências (5.x)
-  '5.1': ['/convenios_recebidos', '/convenios', '/transferencias-recebidas'],
-  '5.2': ['/convenios_realizados', '/transferencias-realizadas', '/transferencias-concedidas'],
-  '5.3': ['/convenios_acordos', '/acordos', '/convenios'],
+  '5.1': ['/convenios_recebidos', '/convenios-recebidos', '/convenios', '/transferencias-recebidas', '/transferencias_recebidas'],
+  '5.2': ['/convenios_realizados', '/convenios-realizados', '/convenios', '/transferencias-realizadas', '/transferencias_concedidas'],
+  '5.3': ['/convenios_acordos', '/convenios-acordos', '/acordos', '/convenios', '/termos-parceria'],
 
   // Recursos Humanos (6.x)
-  '6.1': ['/servidores', '/pessoal', '/quadro-pessoal'],
+  '6.1': ['/servidores', '/pessoal', '/quadro-pessoal', '/servidores_efetivos'],
   '6.2': ['/remuneracao', '/folha-de-pagamento', '/folha', '/contracheque', '/servidores_nominal'],
-  '6.3': ['/estagiarios', '/servidores_nominal', '/servidores'],
-  '6.4': ['/terceirizados', '/publicacoes', '/recursoshumanos'],
-  '6.5': ['/concursos', '/concurso', '/editais-concurso', '/editais'],
-  '6.6': ['/processoseletivo', '/processo-seletivo', '/nomeacoes', '/concursos'],
+  '6.3': ['/estagiarios', '/servidores_nominal', '/servidores', '/comissionados'],
+  '6.4': ['/terceirizados', '/publicacoes', '/recursoshumanos', '/servidores_terceirizados'],
+  '6.5': ['/concursos', '/concurso', '/editais-concurso', '/editais', '/concurso-publico'],
+  '6.6': ['/processoseletivo', '/processo-seletivo', '/nomeacoes', '/posse', '/selecao'],
 
   // Diárias (7.x)
-  '7.1': ['/diariaslista', '/diarias', '/passagens'],
-  '7.2': ['/diariasvalor', '/diarias-valor', '/diarias'],
+  '7.1': ['/diariaslista', '/diarias-lista', '/diarias', '/passagens', '/diarias-passagens'],
+  '7.2': ['/diariasvalor', '/diarias-valor', '/diarias', '/tabela-diarias', '/valores-diarias'],
 
   // Licitações (8.x)
-  '8.1': ['/licitacoes', '/licitacao', '/licitacaolista'],
-  '8.2': ['/licitacoes', '/pregao', '/tomada-de-precos'],
-  '8.3': ['/licitacoes', '/resultado-licitacao', '/documentos-licitacao'],
-  '8.4': ['/dispensaeinexigibilidade', '/dispensa', '/inexigibilidade'],
-  '8.5': ['/atodeadesao', '/atas-srp', '/atas_adesao', '/ata-registro-precos'],
-  '8.6': ['/pca', '/plano-contratacoes', '/planocontratacao'],
-  '8.7': ['/inidoneas', '/sancionados', '/impedidos', '/empresas-inidoneas'],
-  '8.8': ['/regulamento-licitacoes', '/licitacoes'],
+  '8.1': ['/licitacoes', '/licitacao', '/licitacaolista', '/processos-licitatorios'],
+  '8.2': ['/licitacoes', '/pregao', '/tomada-de-precos', '/concorrencia'],
+  '8.3': ['/licitacoes', '/resultado-licitacao', '/documentos-licitacao', '/resultado'],
+  '8.4': ['/dispensaeinexigibilidade', '/dispensa', '/inexigibilidade', '/dispensa-licitacao'],
+  '8.5': ['/atodeadesao', '/atas-srp', '/atas_adesao', '/ata-registro-precos', '/registro-precos'],
+  '8.6': ['/pca', '/plano-contratacoes', '/planocontratacao', '/plano-anual-contratacoes'],
+  '8.7': ['/inidoneas', '/sancionados', '/impedidos', '/empresas-inidoneas', '/cadastro-inidoneas'],
+  '8.8': ['/regulamento-licitacoes', '/licitacoes', '/normas-licitacao'],
 
   // Contratos (9.x)
-  '9.1': ['/contrato', '/contratos', '/contratoslista'],
-  '9.2': ['/contratos', '/aditivos', '/termos-aditivos'],
-  '9.3': ['/fiscaldecontrato', '/fiscal-contrato', '/fiscais'],
-  '9.4': ['/ordem-cronologica', '/empenhos', '/contratos'],
+  '9.1': ['/contrato', '/contratos', '/contratoslista', '/contratos-vigentes'],
+  '9.2': ['/contratos', '/aditivos', '/termos-aditivos', '/aditivos-contratos'],
+  '9.3': ['/fiscaldecontrato', '/fiscal-contrato', '/fiscais', '/fiscais-contrato'],
+  '9.4': ['/ordem-cronologica', '/empenhos', '/contratos', '/cronologia-pagamentos'],
 
   // Obras (10.x)
-  '10.1': ['/obra', '/obras', '/obras-publicas'],
+  '10.1': ['/obra', '/obras', '/obras-publicas', '/andamento-obras'],
+  '10.2': ['/obra', '/obras', '/obras-andamento', '/execucao-obras'],
 
   // Planejamento (11.x)
-  '11.1': ['/pcg', '/prestacao-de-contas', '/prestacaodecontas', '/balanco'],
-  '11.2': ['/publicacoes', '/relatorio-gestao', '/relatorio-atividades'],
-  '11.3': ['/publicacoes', '/parecer-tribunal', '/julgamento-contas'],
-  '11.4': ['/ppa', '/plano-plurianual'],
-  '11.5': ['/lrf', '/rgf', '/relatorio-gestao-fiscal'],
-  '11.6': ['/publicacoes', '/rreo', '/relatorio-resumido'],
-  '11.7': ['/publicacoes', '/plano-estrategico'],
+  '11.1': ['/pcg', '/prestacao-de-contas', '/prestacaodecontas', '/balanco', '/balanco-geral'],
+  '11.2': ['/publicacoes', '/relatorio-gestao', '/relatorio-atividades', '/rag'],
+  '11.3': ['/publicacoes', '/parecer-tribunal', '/julgamento-contas', '/parecer-previo'],
+  '11.4': ['/ppa', '/plano-plurianual', '/planejamento'],
+  '11.5': ['/lrf', '/rgf', '/relatorio-gestao-fiscal', '/ldo', '/lei-diretrizes'],
+  '11.6': ['/publicacoes', '/rreo', '/relatorio-resumido', '/loa', '/lei-orcamentaria'],
+  '11.7': ['/publicacoes', '/plano-estrategico', '/planejamento-estrategico'],
 
   // SIC (12.x)
-  '12.1': ['/sic', '/e-sic', '/esic', '/pedido-informacao'],
-  '12.2': ['/sic/institucional', '/sic', '/acompanhar-pedido'],
-  '12.3': ['/sic', '/e-sic', '/esic'],
-  '12.5': ['/ouvidoriaformulario', '/sic', '/lai'],
-  '12.6': ['/sic/prazos', '/sic', '/prazos-lai'],
-  '12.7': ['/sic/relatorios_estatisticos', '/sic/relatorios', '/sic'],
-  '12.8': ['/sic/relatorios_com_sigilo', '/sic/sigilo', '/sic'],
-  '12.9': ['/sic/relatorios_sem_sigilo', '/sic/desclassificados', '/sic'],
+  '12.1': ['/sic', '/e-sic', '/esic', '/pedido-informacao', '/acesso-informacao'],
+  '12.2': ['/sic/institucional', '/sic', '/acompanhar-pedido', '/sic-institucional'],
+  '12.3': ['/sic', '/e-sic', '/esic', '/formulario-sic'],
+  '12.4': ['/sic', '/e-sic', '/esic', '/acompanhar-pedido'],
+  '12.5': ['/ouvidoriaformulario', '/sic', '/lai', '/acesso-informacao'],
+  '12.6': ['/sic/prazos', '/sic', '/prazos-lai', '/prazos-recursos'],
+  '12.7': ['/sic/relatorios_estatisticos', '/sic/relatorios', '/sic', '/estatisticas-sic'],
+  '12.8': ['/sic/relatorios_com_sigilo', '/sic/sigilo', '/sic', '/informacoes-sigilosas'],
+  '12.9': ['/sic/relatorios_sem_sigilo', '/sic/desclassificados', '/sic', '/desclassificacao'],
+
+  // Acessibilidade (13.x)
+  '13.1': ['/acessibilidade', '/mapa-site', '/mapa-do-site'],
+  '13.2': ['/acessibilidade', '/alto-contraste', '/vlibras'],
 
   // Ouvidoria (14.x)
-  '14.2': ['/ouvidoriaformulario', '/ouvidoria', '/fale-conosco'],
-  '14.3': ['/cartaservicos', '/carta-de-servicos', '/ouvidoria'],
+  '14.1': ['/ouvidoria', '/ouvidoria-informacoes', '/ouvidoria-institucional'],
+  '14.2': ['/ouvidoriaformulario', '/ouvidoria', '/fale-conosco', '/formulario-ouvidoria'],
+  '14.3': ['/cartaservicos', '/carta-de-servicos', '/ouvidoria', '/carta-servicos'],
 
   // LGPD (15.x)
-  '15.1': ['/lgpd', '/privacidade', '/encarregado-dados'],
-  '15.4': ['/dados-abertos', '/lgpd', '/api'],
+  '15.1': ['/lgpd', '/privacidade', '/encarregado-dados', '/politica-privacidade'],
+  '15.2': ['/lgpd', '/tratamento-dados', '/dados-pessoais'],
+  '15.3': ['/lgpd', '/cookies', '/politica-cookies'],
+  '15.4': ['/dados-abertos', '/lgpd', '/api', '/portal-dados-abertos'],
 
   // Atividades PL (20.x)
-  '20.1': ['/parlamentares', '/vereadores', '/composicao'],
-  '20.2': ['/normativosproprios', '/legislacao', '/leis-municipais', '/atos-normativos'],
-  '20.5': ['/comissoes', '/comissao', '/pauta-comissoes'],
-  '20.8': ['/publicacoes', '/contas-executivo', '/decreto'],
-  '20.9': ['/sessoes', '/plenario', '/transmissao', '/audiencias'],
-  '20.10': ['/sdp', '/verba-indenizatoria', '/cotas-parlamentares'],
-  '20.11': ['/parlamentares', '/atividade-legislativa', '/producao-legislativa'],
+  '20.1': ['/parlamentares', '/vereadores', '/composicao', '/mesa-diretora'],
+  '20.2': ['/normativosproprios', '/legislacao', '/leis-municipais', '/atos-normativos', '/normas'],
+  '20.3': ['/projetos-lei', '/proposicoes', '/materias-legislativas', '/tramitacao'],
+  '20.4': ['/atas', '/atas-sessoes', '/atas-plenario', '/documentos-sessoes'],
+  '20.5': ['/comissoes', '/comissao', '/pauta-comissoes', '/comissoes-permanentes'],
+  '20.6': ['/legislacao', '/leis', '/decretos', '/resolucoes'],
+  '20.7': ['/diario-oficial', '/publicacoes-oficiais', '/publicacoes'],
+  '20.8': ['/publicacoes', '/contas-executivo', '/decreto', '/pareceres-contas'],
+  '20.9': ['/sessoes', '/plenario', '/transmissao', '/audiencias', '/audiencia-publica'],
+  '20.10': ['/sdp', '/verba-indenizatoria', '/cotas-parlamentares', '/subsidio-parlamentar'],
+  '20.11': ['/parlamentares', '/atividade-legislativa', '/producao-legislativa', '/indicacoes'],
 }
 
 // ── Portal Path Fallback ─────────────────────────────
@@ -519,14 +554,14 @@ export async function suggestMappingsWithAI(
   try {
     const result = await callClaude(prompt, 2000)
 
-    const jsonMatch = result.text.match(/\{[\s\S]*\}/)
-    if (!jsonMatch) return []
-
-    const parsed = JSON.parse(jsonMatch[0])
-    if (!parsed.mappings || !Array.isArray(parsed.mappings)) return []
+    const validated = parseAiJson(result.text, AiUrlMappingSchema, 'AI-URL-Discovery')
+    if (validated.error) {
+      console.warn(`[Crawler] ${validated.error}`)
+      return []
+    }
 
     const suggestions: SuggestedMapping[] = []
-    for (const m of parsed.mappings) {
+    for (const m of validated.data.mappings) {
       if (m.linkIndex < 0 || m.linkIndex >= links.length) continue
       const link = links[m.linkIndex]
 

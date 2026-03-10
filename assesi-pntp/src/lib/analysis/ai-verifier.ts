@@ -7,6 +7,7 @@
 
 import { callClaude } from './ai-analyzer'
 import type { VerificationResult } from './types'
+import { AiVerificationSchema, sanitizeForPrompt, parseAiJson } from './ai-schemas'
 
 const AI_VERIFY_MAX_TOKENS = 600
 const AI_VERIFY_MAX_CONTENT_CHARS = 10000
@@ -120,9 +121,12 @@ export async function verifyWithAI(
     `Voce e um auditor do TCE avaliando a transparencia de um portal municipal brasileiro ` +
     `segundo o PNTP 2025. Responda APENAS em JSON valido, sem markdown, sem explicacoes fora do JSON.`
 
+  // Sanitize page content to prevent prompt injection from malicious page content
+  const safeContent = sanitizeForPrompt(truncated)
+
   const userPrompt =
-    `Criterio ${criterionCode}: "${criterionDescription}"\n\n` +
-    `Conteudo da pagina (${pageUrl}):\n---\n${truncated}\n---\n\n` +
+    `Criterio ${criterionCode}: "${sanitizeForPrompt(criterionDescription)}"\n\n` +
+    `Conteudo da pagina (${pageUrl}):\n---\n${safeContent}\n---\n\n` +
     `Avalie APENAS os seguintes sub-itens:\n${subItemInstructions}\n\n` +
     `Responda APENAS em JSON valido neste formato (inclua somente os sub-itens listados acima):\n` +
     `{${subItemKeys.map(k => `"${k}":{"pass":true/false,"evidence":"explicacao breve"}`).join(',')}}`
@@ -134,16 +138,16 @@ export async function verifyWithAI(
     const result = await callClaude(userPrompt, AI_VERIFY_MAX_TOKENS, systemPrompt)
     clearTimeout(timeout)
 
-    // Parse JSON from response
-    const jsonMatch = result.text.match(/\{[\s\S]*\}/)
-    if (!jsonMatch) {
-      console.warn(`[AI-Verifier] No JSON found in response for ${criterionCode}`)
+    // Parse and validate JSON response with Zod
+    const validated = parseAiJson(result.text, AiVerificationSchema, `AI-Verifier:${criterionCode}`)
+    if (validated.error) {
+      console.warn(`[AI-Verifier] ${validated.error}`)
       return null
     }
 
     let parsed: AIVerificationOutput
     try {
-      parsed = JSON.parse(jsonMatch[0])
+      parsed = validated.data as AIVerificationOutput
     } catch {
       console.warn(`[AI-Verifier] JSON parse failed for ${criterionCode}: ${jsonMatch[0].substring(0, 100)}`)
       return null

@@ -7,6 +7,13 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { ENGINE_VERSION } from '@/lib/analysis/engine'
+import { z } from 'zod'
+
+const StartAnalysisSchema = z.object({
+  municipalityId: z.string().uuid('municipalityId deve ser um UUID valido'),
+  includeAiAnalysis: z.boolean().default(false),
+  criteriaScope: z.enum(['all', 'essential', 'essential_mandatory']).default('all'),
+})
 
 export async function POST(req: NextRequest) {
   try {
@@ -17,11 +24,16 @@ export async function POST(req: NextRequest) {
     }
 
     const body = await req.json()
-    const { municipalityId, includeAiAnalysis = false, criteriaScope = 'all' } = body
+    const parsed = StartAnalysisSchema.safeParse(body)
 
-    if (!municipalityId) {
-      return NextResponse.json({ error: 'municipalityId e obrigatorio' }, { status: 400 })
+    if (!parsed.success) {
+      return NextResponse.json({
+        error: 'Dados invalidos',
+        details: parsed.error.issues.map(i => i.message),
+      }, { status: 400 })
     }
+
+    const { municipalityId, includeAiAnalysis, criteriaScope } = parsed.data
 
     // Verify municipality exists
     const { data: municipality } = await supabase
@@ -109,7 +121,9 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // Create analysis record
+    // Create analysis record — use optimistic insert to prevent race conditions.
+    // If two requests reach this point simultaneously, both will insert,
+    // but the second check-and-fail ensures only one runs.
     const { data: analysis, error: insertError } = await supabase
       .from('analyses')
       .insert({
@@ -126,6 +140,23 @@ export async function POST(req: NextRequest) {
     if (insertError || !analysis) {
       console.error('[API] Failed to create analysis:', insertError)
       return NextResponse.json({ error: 'Erro ao criar analise' }, { status: 500 })
+    }
+
+    // Double-check: verify no other running analysis was created in the meantime
+    const { data: runningNow } = await supabase
+      .from('analyses')
+      .select('id')
+      .eq('municipality_id', municipalityId)
+      .eq('status', 'running')
+      .order('started_at', { ascending: true })
+
+    if (runningNow && runningNow.length > 1 && runningNow[0].id !== analysis.id) {
+      // We lost the race — clean up our duplicate
+      await supabase.from('analyses').delete().eq('id', analysis.id)
+      return NextResponse.json({
+        error: 'Ja existe uma analise em andamento',
+        analysisId: runningNow[0].id,
+      }, { status: 409 })
     }
 
     // Get session token for the run endpoint
