@@ -6,15 +6,15 @@ import {
   LineChart, Line, CartesianGrid, Legend, Area, AreaChart
 } from 'recharts'
 
-// Brand colors
+// Brand colors — Assesi Brasil logo palette
 const COLORS = {
-  blue: '#007BFF',
-  green: '#008751',
-  yellow: '#FFB800',
-  orange: '#FF6B00',
-  red: '#DC3545',
+  blue: '#1A73E8',
+  green: '#34A853',
+  yellow: '#FBBC04',
+  orange: '#EA4335',
+  red: '#EA4335',
   silver: '#C0C0C0',
-  bronze: '#CD7F32',
+  bronze: '#FBBC04',
 }
 
 const SEAL_COLORS: Record<string, string> = {
@@ -35,33 +35,36 @@ const customTooltipStyle = {
 }
 
 // ---------------------
-// Score by Dimension — Horizontal BarChart
+// Situacao por Dimensao — Stacked Horizontal BarChart (Conforme vs Nao Conforme)
 // ---------------------
-export function DimensionScoreChart({ data }: { data: { name: string; score: number; max: number }[] }) {
+export function DimensionFailuresChart({ data }: { data: { name: string; conforme: number; naoConforme: number }[] }) {
   return (
     <div className="bg-card rounded-2xl border border-border/50 p-5">
       <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-4">
-        Score por Dimensão
+        Situacao por Dimensao
       </h3>
       <ResponsiveContainer width="100%" height={data.length * 36 + 20}>
         <BarChart data={data} layout="vertical" margin={{ left: 10, right: 30, top: 0, bottom: 0 }}>
-          <XAxis type="number" domain={[0, 100]} tick={{ fill: '#A0A0A0', fontSize: 11 }} axisLine={false} tickLine={false} />
+          <XAxis type="number" tick={{ fill: '#A0A0A0', fontSize: 11 }} axisLine={false} tickLine={false} />
           <YAxis type="category" dataKey="name" tick={{ fill: '#F5F5F5', fontSize: 11 }} width={140} axisLine={false} tickLine={false} />
           <Tooltip
             contentStyle={customTooltipStyle}
-            formatter={(value: number) => [`${value.toFixed(1)}%`, 'Score']}
             cursor={{ fill: 'rgba(255,255,255,0.03)' }}
           />
-          <Bar dataKey="score" radius={[0, 6, 6, 0]} barSize={14}>
-            {data.map((entry, i) => (
-              <Cell
-                key={i}
-                fill={entry.score >= 80 ? COLORS.green : entry.score >= 50 ? COLORS.yellow : COLORS.red}
-              />
-            ))}
-          </Bar>
+          <Bar dataKey="conforme" name="Conforme" stackId="status" fill={COLORS.green} radius={[0, 0, 0, 0]} barSize={14} />
+          <Bar dataKey="naoConforme" name="Nao Conforme" stackId="status" fill={COLORS.red} radius={[0, 6, 6, 0]} barSize={14} />
         </BarChart>
       </ResponsiveContainer>
+      <div className="flex items-center gap-6 mt-3 text-xs text-muted-foreground">
+        <span className="flex items-center gap-1.5">
+          <span className="w-2.5 h-2.5 rounded-full" style={{ background: COLORS.green }} />
+          Conforme
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="w-2.5 h-2.5 rounded-full" style={{ background: COLORS.red }} />
+          Nao Conforme
+        </span>
+      </div>
     </div>
   )
 }
@@ -140,7 +143,7 @@ export function ScoreTimelineChart({ data }: { data: { date: string; score: numb
           <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
           <XAxis dataKey="date" tick={{ fill: '#A0A0A0', fontSize: 11 }} axisLine={false} tickLine={false} />
           <YAxis domain={[0, 100]} tick={{ fill: '#A0A0A0', fontSize: 11 }} axisLine={false} tickLine={false} />
-          <Tooltip contentStyle={customTooltipStyle} formatter={(v: number) => [`${v.toFixed(1)}`, 'Score']} />
+          <Tooltip contentStyle={customTooltipStyle} formatter={(v) => [`${Number(v).toFixed(1)}`, 'Score']} />
           <Area
             type="monotone"
             dataKey="score"

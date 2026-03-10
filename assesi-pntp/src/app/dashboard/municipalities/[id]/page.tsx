@@ -3,12 +3,13 @@ import { redirect, notFound } from 'next/navigation'
 import Link from 'next/link'
 import { DeleteButton } from './delete-button'
 import { MunicipalityDetailClient } from './municipality-detail-client'
+import { AnalysesList } from './analyses-list'
 
 const sealConfig: Record<string, { label: string; emoji: string; color: string; bg: string }> = {
   diamante: { label: 'Diamante', emoji: '💎', color: 'text-assesi-blue', bg: 'bg-assesi-blue/10' },
   ouro: { label: 'Ouro', emoji: '🥇', color: 'text-assesi-yellow', bg: 'bg-assesi-yellow/10' },
   prata: { label: 'Prata', emoji: '🥈', color: 'text-gray-400', bg: 'bg-gray-400/10' },
-  bronze: { label: 'Bronze', emoji: '🥉', color: 'text-orange-400', bg: 'bg-orange-400/10' },
+  bronze: { label: 'Bronze', emoji: '🥉', color: 'text-assesi-yellow', bg: 'bg-assesi-yellow/10' },
 }
 
 export default async function MunicipalityDetailPage({
@@ -142,7 +143,7 @@ export default async function MunicipalityDetailPage({
       </div>
 
       {/* Actions */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
         <Link
           href={`/dashboard/municipalities/${id}/urls`}
           className="bg-card rounded-xl border border-border/50 p-5 hover:border-assesi-yellow/50 transition-all group"
@@ -173,6 +174,21 @@ export default async function MunicipalityDetailPage({
           </div>
         </Link>
 
+        <Link
+          href={`/dashboard/municipalities/${id}/messages`}
+          className="bg-card rounded-xl border border-border/50 p-5 hover:border-assesi-green/50 transition-all group"
+        >
+          <div className="flex items-center gap-3 mb-2">
+            <div className="w-10 h-10 rounded-lg bg-assesi-green/10 flex items-center justify-center">
+              <span className="text-lg">💬</span>
+            </div>
+            <div>
+              <h4 className="font-semibold group-hover:text-assesi-green transition-colors">Mensagens</h4>
+              <p className="text-xs text-muted-foreground">Comunicação com gestor municipal</p>
+            </div>
+          </div>
+        </Link>
+
         <MunicipalityDetailClient
           municipalityId={id}
           municipalityName={municipality.name}
@@ -181,35 +197,7 @@ export default async function MunicipalityDetailPage({
 
       {/* Recent Analyses */}
       {analyses && analyses.length > 0 && (
-        <div className="bg-card rounded-xl border border-border/50 p-5">
-          <h3 className="font-semibold mb-3">Análises Recentes</h3>
-          <div className="space-y-2">
-            {analyses.map((a) => (
-              <div key={a.id} className="flex items-center justify-between py-2 border-b border-border/30 last:border-0">
-                <div className="flex items-center gap-3">
-                  <span className={`w-2 h-2 rounded-full ${
-                    a.status === 'completed' ? 'bg-assesi-green' :
-                    a.status === 'running' ? 'bg-assesi-yellow animate-pulse' :
-                    a.status === 'failed' ? 'bg-destructive' : 'bg-muted-foreground'
-                  }`} />
-                  <span className="text-sm capitalize">{
-                    a.status === 'completed' ? 'Concluída' :
-                    a.status === 'running' ? 'Em andamento' :
-                    a.status === 'failed' ? 'Falhou' : a.status
-                  }</span>
-                </div>
-                <div className="flex items-center gap-4">
-                  {a.overall_score != null && (
-                    <span className="text-sm font-medium">{Number(a.overall_score).toFixed(1)} pts</span>
-                  )}
-                  <span className="text-xs text-muted-foreground">
-                    {new Date(a.created_at).toLocaleDateString('pt-BR')}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+        <AnalysesList analyses={analyses} municipalityId={id} />
       )}
     </div>
   )

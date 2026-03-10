@@ -1,7 +1,10 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
+import Image from 'next/image'
 import { signOut } from '@/app/actions'
+import { SidebarMainNav, SidebarBottomNav, SignOutButton } from './nav-client'
+import { NotificationBell } from '@/components/notifications/notification-bell'
 
 export default async function DashboardLayout({
   children,
@@ -19,63 +22,70 @@ export default async function DashboardLayout({
     .eq('id', user.id)
     .single()
 
+  const initials = (profile?.full_name || user.email || 'U').charAt(0).toUpperCase()
+
   return (
-    <div className="min-h-screen bg-background">
-      {/* Top Nav */}
-      <header className="border-b border-border/50 bg-card/50 backdrop-blur-sm sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
-          <div className="flex items-center gap-6">
-            <Link href="/dashboard" className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-gradient-assesi flex items-center justify-center">
-                <span className="text-white font-bold text-sm">A</span>
-              </div>
-              <span className="text-lg font-bold tracking-tight">Assesi</span>
-            </Link>
+    <div className="min-h-screen bg-[#0D0D0D] flex relative overflow-hidden">
+      {/* Confetti background shapes — all right-side only, clear of sidebar */}
+      <div className="fixed inset-0 pointer-events-none z-0" aria-hidden="true">
+        <div style={{ position: 'absolute', top: '-60px', right: '-80px', width: '320px', height: '480px', backgroundColor: '#1A73E8', transform: 'rotate(18deg) skewX(-6deg)', opacity: 0.12 }} />
+        <div style={{ position: 'absolute', bottom: '-80px', right: '8%', width: '260px', height: '200px', backgroundColor: '#34A853', transform: 'rotate(8deg) skewX(4deg)', opacity: 0.12 }} />
+        <div style={{ position: 'absolute', top: '40%', right: '3%', width: '100px', height: '100px', backgroundColor: '#EA4335', transform: 'rotate(30deg)', opacity: 0.12 }} />
+        <div style={{ position: 'absolute', top: '22%', right: '20%', width: '28px', height: '28px', backgroundColor: '#EA4335', transform: 'rotate(15deg)', opacity: 0.20 }} />
+        <div style={{ position: 'absolute', top: '65%', right: '15%', width: '18px', height: '18px', backgroundColor: '#34A853', transform: 'rotate(20deg)', opacity: 0.22 }} />
+        <div style={{ position: 'absolute', bottom: '20%', right: '30%', width: '14px', height: '14px', backgroundColor: '#FBBC04', transform: 'rotate(45deg)', opacity: 0.22 }} />
+        <div style={{ position: 'absolute', top: '15%', right: '5%', width: '22px', height: '22px', backgroundColor: '#FBBC04', transform: 'rotate(25deg)', opacity: 0.18 }} />
+      </div>
+      {/* Pill Sidebar */}
+      <aside className="fixed left-3 top-3 bottom-3 w-[60px] bg-[#161616] rounded-[26px] flex flex-col items-center py-4 z-50 border border-white/[0.05]">
 
-            <nav className="flex items-center gap-1 ml-4">
-              <NavLink href="/dashboard">Dashboard</NavLink>
-              <NavLink href="/dashboard/municipalities">Municípios</NavLink>
-              <NavLink href="/dashboard/analyses">Análises</NavLink>
-            </nav>
+        {/* Logo */}
+        <Link href="/dashboard" className="mb-3">
+          <div className="w-10 h-10 rounded-xl flex items-center justify-center overflow-hidden">
+            <Image
+              src="/logo-w.png"
+              alt="Assesi"
+              width={28}
+              height={28}
+              className="w-7 h-7 object-contain"
+              priority
+            />
           </div>
+        </Link>
 
-          <div className="flex items-center gap-4">
-            <div className="text-right hidden sm:block">
-              <p className="text-sm font-medium">{profile?.full_name || user.email}</p>
-              <p className="text-xs text-muted-foreground capitalize">{profile?.role?.replace('_', ' ')}</p>
-            </div>
-            <div className="w-9 h-9 rounded-full bg-assesi-blue/20 flex items-center justify-center">
-              <span className="text-assesi-blue font-semibold text-sm">
-                {(profile?.full_name || user.email || 'U').charAt(0).toUpperCase()}
-              </span>
-            </div>
-            <form action={signOut}>
-              <button
-                type="submit"
-                className="text-xs text-muted-foreground hover:text-foreground transition-colors px-2 py-1 rounded hover:bg-accent"
-              >
-                Sair
-              </button>
-            </form>
+        {/* Main Navigation */}
+        <SidebarMainNav />
+
+        {/* Bottom section */}
+        <div className="mt-auto flex flex-col items-center gap-1.5">
+          {/* Notifications */}
+          <NotificationBell userId={user.id} />
+
+          {/* Settings + bottom nav */}
+          <SidebarBottomNav />
+
+          {/* Sign out */}
+          <SignOutButton action={signOut} />
+
+          {/* Divider */}
+          <div className="w-6 h-px bg-white/[0.06] my-1" />
+
+          {/* User Avatar */}
+          <div
+            title={profile?.full_name || user.email || 'Usuário'}
+            className="w-9 h-9 rounded-[10px] bg-gradient-to-br from-white/20 to-white/5 flex items-center justify-center ring-1 ring-white/10"
+          >
+            <span className="text-white/80 font-semibold text-sm">{initials}</span>
           </div>
         </div>
-      </header>
+      </aside>
 
-      {/* Page Content */}
-      <main className="max-w-7xl mx-auto px-6 py-8">
-        {children}
-      </main>
+      {/* Main Content */}
+      <div className="flex-1 ml-[76px] min-h-screen relative z-10">
+        <main className="flex-1 px-8 py-6">
+          {children}
+        </main>
+      </div>
     </div>
-  )
-}
-
-function NavLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <Link
-      href={href}
-      className="text-sm font-medium text-muted-foreground hover:text-foreground px-3 py-2 rounded-lg hover:bg-accent/50 transition-colors"
-    >
-      {children}
-    </Link>
   )
 }

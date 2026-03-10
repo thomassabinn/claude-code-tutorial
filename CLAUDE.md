@@ -1,242 +1,174 @@
-# 📜 CLAUDE.md — Assesi PNTP Project Constitution
+# CLAUDE.md — Assesi PNTP
 
-> **This file is the single source of truth for continuing development in new sessions.**
+> Single source of truth for new sessions. Detailed docs in `agent_docs/`.
 
-## 🎯 Project Overview
+## Project Overview
 
-**Assesi Brasil** is a 100% web SaaS platform that automatically audits Brazilian municipal transparency portals against the **PNTP 2025 criteria matrix (Atricon)**, generates professional compliance reports, and enables communication between the Assesi team and municipal managers.
+**Assesi Brasil** — web SaaS that audits Brazilian municipal transparency portals against PNTP 2025 criteria (Atricon), generates compliance reports, and enables communication between Assesi team and municipal managers.
 
-- **Language:** All UI and user-facing text in **pt-BR** (Brazilian Portuguese)
+- **Language:** pt-BR (all UI text)
 - **User email:** thomassabinn@gmail.com
 - **Supabase project ID:** `wrdouwtegtkegwawqnsf` (sa-east-1)
+- **Phase:** MVP Phase 1 — Engine v2.0 implemented, accuracy tuning in progress
 
----
+## Tech Stack
 
-## 🏗️ Technology Stack
+| Layer | Technology |
+|-------|-----------|
+| Frontend | Next.js 16.1.6 (App Router, Turbopack), React 19.2, TypeScript, `src/` |
+| UI | shadcn/ui + Tailwind CSS 4 (dark only), Lucide React, **Oswald** font |
+| Auth | Supabase Auth (email/password, PKCE) |
+| Database | Supabase PostgreSQL (21 tables, RLS, Realtime) |
+| Charts | Custom SVG sparklines (dashboard) + Recharts (analysis pages) |
+| PDF/Excel | @react-pdf/renderer 4.3 + ExcelJS 4.4 |
+| AI | Anthropic Claude Haiku (`claude-haiku-4-5-20251001`) — AI verification + AI URL discovery |
+| Browser | playwright-core + @sparticuz/chromium (for JS-rendered pages) |
+| Deploy | Vercel (planned, needs Pro for maxDuration=300) |
 
-| Layer | Technology | Notes |
-|-------|-----------|-------|
-| Frontend | **Next.js 16.1.6** (App Router, Turbopack) | `src/` directory, TypeScript |
-| UI | **shadcn/ui** + **Tailwind CSS 4** | Dark mode default, Assesi brand colors |
-| Font | **Inter** (Google Fonts) | `--font-sans` variable |
-| Auth | **Supabase Auth** | Email/password, PKCE flow, auto-profile trigger |
-| Database | **Supabase PostgreSQL** | 21 tables, RLS, Realtime |
-| Charts | **Recharts** | Active on Dashboard |
-| UI Icons | **Lucide React** | Standard icon set |
-| PDF | **@react-pdf/renderer** | Installed, pending implementation |
-| Excel | **ExcelJS** | Installed, pending implementation |
-| AI | **Anthropic Claude** (Haiku) | Native integration for PDF/complex criteria |
-| Deploy | **Vercel** (free tier) | Planned |
+## Environment Variables
 
----
-
-## 📁 Project Structure
-
-```text
-assesi-pntp/
-├── .env.local                          # Supabase URL/keys + Anthropic API key
-├── src/
-│   ├── middleware.ts                   # Auth session refresh + route protection
-│   ├── lib/
-│   │   ├── utils.ts                    # shadcn utility
-│   │   ├── supabase/                   # Client, Server, and Admin (bypass RLS) clients
-│   │   └── analysis/                   # ⚙️ ANALYSIS ENGINE
-│   │       ├── types.ts                # TypeScript interfaces for scoring
-│   │       ├── scraper.ts              # Fetch + DOM/Regex parsing
-│   │       ├── ai-analyzer.ts          # Anthropic API integration
-│   │       ├── scorer.ts               # PNTP 2025 scoring algorithm
-│   │       └── engine.ts               # Main orchestrator (URL mapping → Scrape → Score → DB)
-│   ├── components/
-│   │   ├── ui/                         # shadcn components
-│   │   └── charts/                     # Recharts components (dashboard stats)
-│   └── app/
-│       ├── (auth routes)               # Login, Register, Auth callback
-│       ├── api/analysis/               # Analysis Engine API Endpoints
-│       │   ├── start/                  # Initializes analysis record & returns ID
-│       │   ├── run/[id]/               # Executes heavy engine logic (fire-and-forget sync limit)
-│       │   └── status/[id]/            # Client polling endpoint
-│       └── dashboard/
-│           ├── page.tsx + client       # Main Dashboard with charts
-│           └── municipalities/
-│               ├── [id]/page.tsx       # Detail: stats, portal, action cards
-│               ├── [id]/analysis-progress.tsx # Real-time analysis status panel
-│               ├── [id]/urls/          # URL Dictionary (map portal links to criteria)
-│               └── [id]/board/         # Kanban Board (track criteria fixes)
-└── pntp_2025_criteria_seed.json        # Source criteria data
+```
+NEXT_PUBLIC_SUPABASE_URL=https://wrdouwtegtkegwawqnsf.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=...
+SUPABASE_SERVICE_ROLE_KEY=...
+ANTHROPIC_API_KEY=...
+ANTHROPIC_MODEL_HAIKU=claude-haiku-4-5-20251001
 ```
 
----
+## Engine v2.0 Architecture
 
-## 🗄️ Database Schema (21 tables)
+### Pipeline: AI URL Discovery → Fetch (HTTP+Browser) → AI Verify → Score → DB
 
-### Identity & Access
-- **profiles** — `id (FK→auth.users)`, `full_name`, `role` (super_admin|analyst|municipal_manager), `avatar_url`
-- **municipality_members** — links users to municipalities with roles
+1. **Clean old auto-mappings** — deletes `url_dictionaries` rows where `mapped_by='engine'`
+2. **Crawl portal** — extracts all links from municipality portal
+3. **AI URL Discovery** — Claude maps crawled links to PNTP criteria in one API call (`suggestMappingsWithAI`)
+4. **Fallback paths** — per-criterion common paths (`CRITERION_PATHS` in crawler.ts)
+5. **Fetch pages** — HTTP first; if thin content + JS-heavy URL pattern → Playwright browser fetch
+6. **AI Verification** — Claude evaluates each sub-item (availability, recency, etc.) reading page content
+7. **Regex fallback** — if AI fails, falls back to keyword-matching regex checkers
+8. **Score + seal** — weighted dimension scoring → overall score → seal assignment
 
-### Core Data & Engine
-- **municipalities** — `name`, `entity_type` (executive|legislative), `state_code`, `ibge_code`, `portal_url`, `population`, `overall_score`, `seal`
-- **pntp_criteria** — 103 rows, `code`, `description`, `classification`, `dimension`, `criterion_weight`, `dimension_weight`, `applies_to`, `requires_pdf`, `verification_items` (JSONB), `cartilha_page`, `cartilha_section`, `video_tutorial_url`, `fix_instruction`, `is_screenshottable`, `screenshot_selector`, `screenshot_target`
-- **url_dictionaries** — maps URLs to criteria per municipality
+### Key Engine Files
 
-### Analysis Engine Results
-- **analyses** — `municipality_id`, `status`, `progress` (JSONB), `overall_score`, `seal`, `engine_version`
-- **analysis_criteria_results** — per-criterion results (`score`, `status`, `evidence`) with `availability/recency/historical_series/downloadable_format/search_filter` scores
-- **analysis_verification_scores** — granular verification item scores
-- **analysis_screenshots** — screenshot evidence per criterion per analysis (`screenshot_url`, `annotation_type`, `annotation_data`, `page_url`)
+| File | Role |
+|------|------|
+| `src/lib/analysis/engine.ts` | Main orchestrator, v2.0.0 |
+| `src/lib/analysis/ai-verifier.ts` | AI-powered sub-item verification (Phase 1) |
+| `src/lib/analysis/browser-fetcher.ts` | Playwright + Chromium for JS pages (Phase 2) |
+| `src/lib/analysis/crawler.ts` | Portal crawler + AI URL discovery + fallback paths (Phase 3) |
+| `src/lib/analysis/ai-analyzer.ts` | Shared `callClaude()` + PDF content analyzer |
+| `src/lib/analysis/scraper.ts` | HTTP fetch, regex checkers, `fetchPageWithFallback()` |
+| `src/lib/analysis/scorer.ts` | Score calculation, seal determination |
+| `src/lib/analysis/types.ts` | Shared TypeScript interfaces |
+| `src/app/api/analysis/start/route.ts` | Step 1: create analysis record |
+| `src/app/api/analysis/run/[id]/route.ts` | Step 2: execute engine (fire-and-forget) |
 
-### Kanban Board
-- **criteria_fix_cards** — Cards representing failed criteria (`pending`→`in_progress`→`fixed`→`verified`)
-- **card_comments** — Threaded card interactions
-- **card_activity** — Audit log of board movements
+## Latest Test Results (2026-03-10)
 
-### Others
-- **messages**, **notifications**, **reports**, **cost_logs**, **cached_pages**, **cached_pdfs**
+**Câmara de Alto Alegre do Maranhão** — municipality ID: `8c35dcab-ece1-4283-ba1a-6aaa0e028151`
 
-### Key Database Features
-- **RLS** enabled on all tables (except caches)
-- **Realtime** enabled on `analyses`, `messages`, `notifications`, `criteria_fix_cards`, `card_comments`
-- **Trigger:** `on_auth_user_created` → auto-creates profile with `SECURITY DEFINER` + `SET search_path = public`
-- **Scoring algorithm:** Weighted by dimension_weight × criterion_weight × verification_items
-- **20 screenshottable criteria** flagged with CSS selectors for rule-based annotation
+| Metric | Auto v2.0 | Manual PMQ |
+|--------|-----------|------------|
+| Score | 71.50% | 72.03% |
+| Seal | Bronze | Intermediário |
+| Duration | 3m 21s | — |
+| AI Cost | $0.0412 | — |
+| Essenciais | 4/8 | — |
+| Obrigatórios | 22/60 | — |
+| Recomendados | 5/17 | — |
 
----
+### Dimension Comparison (Auto vs Manual)
 
-## 🎨 Brand Design System
+| Dimension | Auto | Manual | Gap | Root Cause |
+|-----------|------|--------|-----|------------|
+| Informações Inst. | 84.58% | 87.50% | -2.9 | Minor sub-item eval differences |
+| Receita | 71.43% | 0.00% | +71.4 | **SCPIWEB JS pages show only menus** — auto gives partial, manual gives 0 |
+| Despesa | 66.00% | 63.64% | +2.4 | SCPIWEB + wrong URL for 4.3 |
+| Convênios | 52.50% | 0.00% | +52.5 | **WRONG URLs** (atricon.org.br instead of municipio/convenios_*) |
+| Recursos Humanos | 79.17% | 81.25% | -2.1 | 6.5→planoscargos, 6.6→servidores (wrong) |
+| Diárias | 55.00% | 0.00% | +55.0 | Auto sees "no diárias" declaration as partial; manual = 0 |
+| Licitações | 80.00% | 31.58% | +48.4 | Scoring model difference |
+| Contratos | 75.00% | 25.00% | +50.0 | Different URLs + scoring |
+| Obras | 63.64% | 81.82% | -18.2 | Recency detection differences |
+| Planejamento | 44.74% | 86.67% | -41.9 | Many criteria incorrectly failing |
+| LGPD | 85.71% | 82.35% | +3.4 | Close |
+| Atividades PL | 81.72% | 72.41% | +9.3 | Auto more generous |
 
-### Color Tokens (in globals.css)
-| Token | Hex | Usage |
-|-------|-----|-------|
-| `--color-assesi-yellow` | `#FFB800` | Highlights, warnings |
-| `--color-assesi-green` | `#008751` | Success, compliance, register CTA |
-| `--color-assesi-blue` | `#007BFF` | Primary buttons, links, login CTA |
-| `--color-assesi-orange` | `#FF6B00` | Secondary accents |
-| `--color-assesi-red` | `#DC3545` | Errors, non-compliance |
-| Background | `#1A1A1A` | Main dark background |
-| Card | `#222222` | Card surfaces |
+## Next Session — PRIORITY Tasks
 
-### CSS Utilities
-- `.text-gradient-assesi` — Yellow→Orange→Blue gradient text
-- `.bg-gradient-assesi` — Blue→Green gradient (logo background)
-- `.glow-green`, `.glow-blue`, `.glow-yellow` — Box shadow glow effects
+### Task 1: Fix URL Discovery (CRITICAL)
 
-### Seal Mapping
-| Selo | Emoji | Color |
-|------|-------|-------|
-| Diamante | 💎 | Blue |
-| Ouro | 🥇 | Yellow |
-| Prata | 🥈 | Silver |
-| Bronze | 🥉 | Bronze |
-| Inexistente / Sem Selo | ❌ | Red |
+The #1 accuracy problem. Many criteria map to WRONG URLs:
 
----
+| Criterion | Auto URL (wrong) | Manual URL (correct) |
+|-----------|-----------------|---------------------|
+| 5.1 | radardatransparencia.atricon.org.br | cmaltoalegredomaranhao.ma.gov.br/convenios_recebidos |
+| 5.2 | radardatransparencia.atricon.org.br | cmaltoalegredomaranhao.ma.gov.br/convenios_realizados |
+| 5.3 | radardatransparencia.atricon.org.br | cmaltoalegredomaranhao.ma.gov.br/convenios_acordos |
+| 4.3 | recursoshumanos | empenhos page (SCPIWEB) |
+| 6.5 | planoscargos | concursos page |
+| 6.6 | servidores_nominal | processoseletivo |
+| 7.1 | diariasvalor.php | diariaslista |
 
-## 🔐 Authentication & RLS
+**Fix approach:** Expand `CRITERION_PATHS` in `crawler.ts` with ALL known portal paths from the manual PMQ. The AI URL discovery mismatches because the crawled links don't always match criteria names well.
 
-### Auth Flow
-1. User registers at `/register` → Supabase creates `auth.users` row
-2. Trigger `on_auth_user_created` auto-creates `profiles` row
-3. PKCE callback at `/auth/callback` exchanges code for session
-4. Middleware at `src/middleware.ts` refreshes session on every request
-5. Unauthenticated users redirected to `/login` (except `/`, `/login`, `/register`, `/auth`)
+### Task 2: Fix SCPIWEB JS Rendering
 
-### RLS Policies (Current — Simplified)
-- **profiles:** `auth.uid() = id` (users see own profile only)
-- **municipalities/municipality_members/analyses/url_dictionaries/pntp_criteria:** `auth.uid() IS NOT NULL` (any authenticated user)
-- **Note:** Super admin access will be handled via service role key on server-side, not via RLS policies (to avoid recursion issues)
+SCPIWEB URLs (IP:port like `177.136.250.170:5656`) return only navigation menus via HTTP — the actual data is JS-rendered. Playwright integration exists (`browser-fetcher.ts`) but isn't rendering these pages properly. AI correctly detects "apenas menu de navegação".
 
-### Known RLS Issues (Resolved)
-1. ~~Infinite recursion on `profiles_select`~~ — Fixed: removed self-referencing subquery
-2. ~~Permission denied for `auth.users`~~ — Fixed: removed `auth.users` reference from policies
+**Fix approach:** Debug `fetchPageWithBrowser()` — verify Playwright is actually installed and working. Test with a SCPIWEB URL directly. May need `waitForSelector` instead of just `networkidle`.
 
----
+### Task 3: Scoring Model Alignment
 
-## 📊 PNTP 2025 Criteria Summary
-- **103 total criteria** across 20 dimensions
-- **11 essential** (weight 2.0) — must-have items
-- **69 mandatory** (weight 1.5) — required items
-- **23 recommended** (weight 1.0) — bonus items
-- **16 require PDF** analysis (OCR + AI)
-- Scoring: 5 verification items per criterion (availability, recency, historical_series, downloadable_format, search_filter)
+The PNTP scoring appears to work differently than our partial-score model:
+- **Manual PMQ:** If "Atualidade" (recency) fails, the criterion may still show other sub-items passing but the DIMENSION score treats it differently
+- **Auto engine:** Gives partial scores (e.g., 80% for 4/5 sub-items)
+- **Need to verify:** Read `agent_docs/scoring_rules.md` and compare with manual PMQ behavior
 
----
+Key question: Should a criterion where only "recency" fails get score=0 or a partial score?
 
-## 🏛️ Key Architectural Decisions
+### Task 4: Remaining Pages (No page yet, nav links exist)
 
-1. **Dark mode only** — No light theme toggle. Brand identity is dark.
-2. **Analysis Engine (In-Process Next.js API):** For MVP Phase 1, the engine runs synchronously within a Next.js API route (`/api/analysis/run/[id]`). The client initiates via `/start`, gets an ID, then hits `/run` without awaiting, while polling `/status`. This avoids the upfront complexity of a standalone Railway worker.
-3. **Scraping Strategy:** Using lightweight `fetch` + HTML Regex/Parsing instead of Playwright. Most municipal portals are SSR, making this faster and cheaper. Playwright is reserved for Phase 2 strict cases.
-4. **AI Strategy:** Claude Haiku API is integrated natively. Used *only* when a criterion requires PDF reading (`requires_pdf`) or when HTML parsing yields ambiguous results, keeping costs low.
-5. **RLS Bypass for Background Tasks:** The `createAnalysisClient` uses the Supabase Service Role key (or falls back to the user JWT) to ensure background engine writes succeed regardless of RLS policies.
-6. **Dashboard UI:** Data visualization powered entirely by Recharts inside a dark-mode, neon-accented UI.
-7. **No Supabase realtime yet in UI** — Tables configured, but `useRealtime` hooks not implemented yet.
+- `/dashboard/settings` — user preferences, API key management
+- `/dashboard/reports` — historical reports view
+- `/dashboard/kanban` — global kanban across all municipalities
 
----
+### Task 5: Vercel Deployment
 
-## ✅ What's Been Implemented
+- Configure env vars on Vercel
+- `maxDuration=300` requires Pro plan (free tier = 60s max, analysis takes 3+ min)
 
-### Foundation & CRUD
-- Next.js 15, Tailwind 4, Shadcn, Supabase Auth + RLS.
-- Municipalities CRUD, URL Dictionary mapping UI.
-- Recharts Dashboard with functional visual widgets.
+## Implemented Features
 
-### Kanban Board UI
-- Drag-and-drop Trello-style board for fixing criteria.
-- Card modal with criteria details, comments, and status updates.
+1. **Dashboard** — overview cards, sparkline charts, municipality list
+2. **Municipality CRUD** — create, edit, view municipalities
+3. **Analysis Engine v2.0** — AI-first verification, browser fetch, AI URL discovery
+4. **Analysis Results** — detailed view with per-criterion breakdown, dimension charts
+5. **PDF/Excel Export** — full transparency report generation
+6. **URL Dictionary** — per-municipality URL mappings for criteria
+7. **Kanban Board** — per-municipality fix cards for failed criteria
+8. **Notifications** — real-time analysis completion/failure alerts
+9. **Messaging** — per-municipality chat between team and managers
+10. **Charts** — radar chart (dimensions), bar chart (classification), horizontal bars (dimension status)
 
-### Analysis Engine Core
-- Modular pipeline: Scraper (HTML) → Scorer (PNTP Rules) → AI Analyzer (Claude).
-- API routes for triggering, running, and polling execution.
-- Real-time UI progress bar on Municipality Detail page.
-- Output piped directly to Database (`analyses`, `results`, `fixing cards`).
+## Reference Files
 
----
+| File | Contents | Status |
+|------|----------|--------|
+| `agent_docs/project_structure.md` | File tree, features, architecture | v1.1 (needs update) |
+| `agent_docs/database_schema.md` | 21 tables, RLS, Realtime | Current |
+| `agent_docs/analysis_engine.md` | Engine pipeline, API routes | v1.1 (needs v2.0 update) |
+| `agent_docs/scoring_rules.md` | Weights, sub-items, seals, formula | Current |
+| `agent_docs/rbac_and_auth.md` | Auth flow, roles, RLS policies | Current |
+| `agent_docs/design_system.md` | Colors, Oswald, CSS, UI patterns | Current |
+| `agent_docs/pntp_criteria.md` | 103 criteria structure, fields | Current |
 
-## 🔄 Next Session — Start Here
+> Before starting any task, read only the reference files relevant to that task.
 
-### Task 1: Analysis Results View
-Build the detailed results page for a completed analysis (`/dashboard/municipalities/[id]/analysis/[analysisId]`):
-- **Overview:** Show final score, seal earned, duration, and AI cost.
-- **Dimension Breakdown:** Radar chart or progress bars showing score per PNTP dimension.
-- **Criteria List:** A structured table/list showing pass/fail status for all 103 criteria.
-- **Evidence Drawer:** Click a criterion to see why it passed/failed (scraped data, AI reasoning).
+## Key Debugging Notes
 
-### Task 2: Reporting & Export (PDF/Excel)
-Implement external reporting for completed analyses:
-- Integrate **@react-pdf/renderer** to generate a formal summary report of the analysis.
-- Integrate **ExcelJS** to export a raw spreadsheet of the 103 criteria scores for municipal technicians to action.
-- Add "Exportar PDF" and "Exportar Excel" buttons to the Analysis Results View.
-
-### Task 3: Engine Refinement & Testing
-- Conduct end-to-end tests on real municipal portals (e.g., Câmara de Balsas).
-- Refine the text extraction Regex in `scraper.ts`.
-- Address any Vercel execution timeout issues if the in-process API route exceeds limits (maxDuration).
-
----
-
-## 📸 Visual Screenshot Analysis (Planned)
-
-### Overview
-- 20 criteria flagged as `is_screenshottable` with CSS selectors
-- **Fail-only**: screenshots captured ONLY for criteria that don't pass
-- **Toggle**: OFF by default, warning about extra 3-8 min
-- **Hybrid annotation**: Rule-based (70%) + Claude Vision (30%)
-- **Storage**: Local filesystem / IndexedDB (Phase 1), Supabase Storage (Phase 3)
-
-### Screenshottable Categories
-- Homepage presence (1.1-1.4, 2.8, 2.9) → `screenshot_target: 'homepage'`
-- Accessibility (13.1-13.5) → `screenshot_target: 'portal'`
-- SIC/Ouvidoria/LGPD (12.1-12.4, 14.1-14.3, 15.1-15.2) → `screenshot_target: 'specific_page'`
-
----
-
-## Maintenance Log
-| Date | Change |
-|------|--------|
-| 2026-03-09 | Initial constitution created |
-| 2026-03-09 | Brand Design System added |
-| 2026-03-09 | URL Dictionary UI implemented |
-| 2026-03-09 | 6 new DB tables/columns added (screenshots, Kanban, remediation) |
-| 2026-03-09 | Dashboard redesigned with Recharts (6 chart components) |
-| 2026-03-09 | Kanban Board UI implemented (drag-and-drop, card modal) |
-| 2026-03-09 | Analysis Engine core built (Scraper, Scorer, AI, Engine orchestrator) |
-| 2026-03-09 | Analysis UI trigger integrated with real-time progress polling |
+- **Model ID must use hyphens:** `claude-haiku-4-5-20251001` (NOT dots like `claude-haiku-4.5-20251016`)
+- **Dev server:** Use `http://127.0.0.1:3000` (Radmin VPN on this machine intercepts `localhost` sometimes)
+- **Server logs:** Look for `[Engine v2.0.0]` banner, `[AI-Verifier]` with token counts, `[Crawler] AI URL discovery`
+- **Engine cleans auto-URLs:** Each analysis deletes old `mapped_by='engine'` rows before re-discovering
+- **`url_dictionaries` table:** May not have `mapped_by`/`mapped_method` columns — check and add via migration if needed

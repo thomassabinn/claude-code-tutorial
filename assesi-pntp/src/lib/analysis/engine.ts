@@ -1,0 +1,668 @@
+// ============================================
+// Analysis Engine — Main Orchestrator
+// ============================================
+// Coordinates the full analysis pipeline:
+// 1. Load criteria + URL dictionary
+// 2. Group URLs and fetch pages (with caching)
+// 3. Score each criterion
+// 4. Calculate overall score + seal
+// 5. Store results + create Kanban fix cards
+
+import type { SupabaseClient } from '@supabase/supabase-js'
+import type { AnalysisConfig, AnalysisProgress, CriterionAnalysisResult, PNTPCriterion, UrlMapping } from './types'
+import { fetchPageWithFallback, scoreVerificationItems, hashContent } from './scraper'
+import { calculateCriterionScore, determineCriterionStatus, compileFinalResult } from './scorer'
+import { analyzeWithAI } from './ai-analyzer'
+import { crawlPortal, suggestMappings, suggestMappingsWithAI, generateFallbackUrls, CRITERION_PATHS } from './crawler'
+import { createNotification } from '@/lib/notifications'
+
+export const ENGINE_VERSION = '2.0.0'
+const DELAY_BETWEEN_FETCHES_MS = 500
+const MAX_AI_TOKENS_PER_ANALYSIS = 100_000
+
+// ── Main Entry Point ─────────────────────────────────
+
+export async function runAnalysis(
+  supabase: SupabaseClient,
+  analysisId: string,
+  config: AnalysisConfig
+): Promise<void> {
+  const startTime = Date.now()
+  let totalTokensInput = 0
+  let totalTokensOutput = 0
+
+  console.log(`\n${'='.repeat(60)}`)
+  console.log(`[Engine v${ENGINE_VERSION}] STARTING ANALYSIS ${analysisId}`)
+  console.log(`[Engine v${ENGINE_VERSION}] AI enabled: ${config.includeAiAnalysis}`)
+  console.log(`[Engine v${ENGINE_VERSION}] Scope: ${config.criteriaScope}`)
+  console.log(`${'='.repeat(60)}\n`)
+
+  try {
+    // 1. Update status to running
+    await updateProgress(supabase, analysisId, { pct: 0, step: 'Carregando criterios...', total: 0, completed: 0, errors: 0 })
+
+    // 2. Load municipality data
+    const { data: municipality, error: munError } = await supabase
+      .from('municipalities').select('id, entity_type, portal_url').eq('id', config.municipalityId).single()
+
+    if (munError) console.error(`[Engine] Municipality load error:`, munError.message)
+    if (!municipality) throw new Error('Municipio nao encontrado')
+
+    console.log(`[Engine] Municipality: ${municipality.id}, type: ${municipality.entity_type}, portal: ${municipality.portal_url}`)
+
+    // 3. Load applicable criteria
+    const { data: allCriteria, error: criteriaError } = await supabase
+      .from('pntp_criteria')
+      .select('id, code, description, classification, criterion_weight, dimension, dimension_weight, applies_to, requires_pdf, verification_items, is_screenshottable, screenshot_selector, screenshot_target')
+      .order('sort_order')
+
+    if (criteriaError) console.error(`[Engine] Criteria load error:`, criteriaError.message)
+    if (!allCriteria || allCriteria.length === 0) throw new Error('Nenhum criterio encontrado')
+
+    console.log(`[Engine] Loaded ${allCriteria.length} total criteria from DB`)
+
+    const criteria = filterApplicableCriteria(allCriteria as PNTPCriterion[], municipality.entity_type)
+    console.log(`[Engine] After entity_type filter (${municipality.entity_type}): ${criteria.length} applicable criteria`)
+
+    // 4. Clean up old auto-discovered URL mappings so AI can re-discover
+    const { data: deletedMappings, error: deleteError } = await supabase
+      .from('url_dictionaries')
+      .delete()
+      .eq('municipality_id', config.municipalityId)
+      .eq('mapped_by', 'engine')
+      .eq('mapped_method', 'auto')
+      .select('criterion_code')
+
+    if (deleteError) {
+      console.warn(`[Engine] Failed to clean old auto-mappings: ${deleteError.message}`)
+    } else if (deletedMappings && deletedMappings.length > 0) {
+      console.log(`[Engine] Cleaned ${deletedMappings.length} old auto-discovered URL mappings — will re-discover with AI`)
+    }
+
+    // 5. Load URL dictionary (only manually-mapped URLs survive cleanup)
+    const { data: urlMappings, error: urlError } = await supabase
+      .from('url_dictionaries')
+      .select('id, criterion_code, url, url_type, content_selector, status')
+      .eq('municipality_id', config.municipalityId)
+      .eq('status', 'active')
+
+    if (urlError) console.error(`[Engine] URL dictionary load error:`, urlError.message)
+
+    const urlMap = new Map<string, UrlMapping>()
+    for (const m of (urlMappings || [])) {
+      urlMap.set(m.criterion_code, m as UrlMapping)
+    }
+
+    console.log(`[Engine] URL dictionary: ${urlMap.size} manual mappings loaded`)
+
+    // Filter criteria based on scope
+    const scopedCriteria = filterByScope(criteria, config.criteriaScope)
+    const totalCriteria = scopedCriteria.length
+
+    // Log mapping coverage
+    let mappedCount = scopedCriteria.filter(c => urlMap.has(c.code)).length
+    let unmappedCount = totalCriteria - mappedCount
+    console.log(`[Engine] Scope '${config.criteriaScope}': ${totalCriteria} criteria (${mappedCount} with URL, ${unmappedCount} without)`)
+
+    // 5. AUTO-CRAWL: discover URLs for unmapped criteria
+    if (unmappedCount > 0 && municipality.portal_url) {
+      await updateProgress(supabase, analysisId, {
+        pct: 3, step: `Descobrindo URLs do portal (${unmappedCount} criterios sem mapeamento)...`, total: totalCriteria, completed: 0, errors: 0
+      })
+
+      console.log(`[Engine] Auto-crawl: ${unmappedCount}/${totalCriteria} criteria without URLs, crawling ${municipality.portal_url}`)
+
+      const unmappedCriteria = scopedCriteria.filter(c => !urlMap.has(c.code))
+      let newMappingsCount = 0
+
+      // Step A: Crawl portal and match links to criteria
+      const { links, error: crawlError } = await crawlPortal(municipality.portal_url)
+
+      if (crawlError) {
+        console.warn(`[Engine] Auto-crawl error: ${crawlError}`)
+      } else {
+        console.log(`[Engine] Auto-crawl found ${links.length} links on portal`)
+
+        // Try AI-powered URL discovery first, fall back to keyword matching
+        let suggestions = await suggestMappingsWithAI(
+          links,
+          unmappedCriteria.map(c => ({ code: c.code, description: c.description, dimension: c.dimension }))
+        )
+
+        if (suggestions.length === 0) {
+          console.log(`[Engine] AI URL discovery returned 0 results, falling back to keyword matching`)
+          suggestions = suggestMappings(
+            links,
+            unmappedCriteria.map(c => ({ code: c.code, description: c.description, dimension: c.dimension }))
+          )
+        }
+
+        // AI suggestions are high confidence; keyword suggestions use original confidence levels
+        const autoAccepted = suggestions.filter(s => s.confidence === 'high')
+        console.log(`[Engine] Auto-crawl: ${suggestions.length} suggestions, ${autoAccepted.length} auto-accepted (high only), ${suggestions.filter(s => s.confidence === 'medium').length} medium skipped`)
+
+        for (const suggestion of autoAccepted) {
+          if (urlMap.has(suggestion.criterionCode)) continue
+
+          // Save to url_dictionaries for future analyses
+          const { error: saveError } = await supabase.from('url_dictionaries').upsert({
+            municipality_id: config.municipalityId,
+            criterion_code: suggestion.criterionCode,
+            url: suggestion.url,
+            url_type: 'direct',
+            status: 'active',
+            mapped_by: 'engine',
+            mapped_method: 'auto',
+          }, { onConflict: 'municipality_id,criterion_code' })
+
+          if (saveError) {
+            console.warn(`[Engine] Auto-crawl save failed for ${suggestion.criterionCode}: ${saveError.message}`)
+          }
+
+          // Add to in-memory map for this analysis
+          urlMap.set(suggestion.criterionCode, {
+            id: 'auto_' + suggestion.criterionCode,
+            criterion_code: suggestion.criterionCode,
+            url: suggestion.url,
+            url_type: 'direct',
+            content_selector: null,
+            status: 'active',
+          })
+          newMappingsCount++
+        }
+      }
+
+      // Step A.5: Validate AI-discovered URLs against CRITERION_PATHS
+      // If AI picked a URL that doesn't match known patterns for that criterion,
+      // override with the correct fallback path from the portal.
+      if (municipality.portal_url) {
+        const origin = new URL(municipality.portal_url).origin
+        let overrideCount = 0
+
+        for (const [code, mapping] of urlMap.entries()) {
+          if (!mapping.id.startsWith('auto_')) continue // Only check auto-discovered
+          const knownPaths = CRITERION_PATHS[code]
+          if (!knownPaths || knownPaths.length === 0) continue
+
+          try {
+            const urlPath = new URL(mapping.url).pathname.toLowerCase()
+            const matchesKnown = knownPaths.some(p => urlPath.includes(p.replace(/^\//, '')))
+
+            if (!matchesKnown) {
+              const newUrl = origin + knownPaths[0]
+              console.log(`[Engine] Override AI URL for ${code}: ${mapping.url} → ${newUrl}`)
+              urlMap.set(code, { ...mapping, url: newUrl })
+
+              // Also update in DB
+              await supabase.from('url_dictionaries').upsert({
+                municipality_id: config.municipalityId,
+                criterion_code: code,
+                url: newUrl,
+                url_type: 'direct',
+                status: 'active',
+                mapped_by: 'engine',
+                mapped_method: 'auto',
+              }, { onConflict: 'municipality_id,criterion_code' })
+
+              overrideCount++
+            }
+          } catch { /* invalid URL, skip */ }
+        }
+
+        if (overrideCount > 0) {
+          console.log(`[Engine] Overrode ${overrideCount} AI URLs with CRITERION_PATHS fallbacks`)
+        }
+      }
+
+      // Step B: Fallback — try common portal paths for still-unmapped criteria
+      const stillUnmapped = scopedCriteria.filter(c => !urlMap.has(c.code))
+      if (stillUnmapped.length > 0 && municipality.portal_url) {
+        const fallbackUrls = generateFallbackUrls(municipality.portal_url, stillUnmapped)
+        console.log(`[Engine] Path fallback: trying ${fallbackUrls.size} common paths for ${stillUnmapped.length} unmapped criteria`)
+
+        for (const [code, fallbackUrl] of fallbackUrls) {
+          if (urlMap.has(code)) continue
+          urlMap.set(code, {
+            id: 'fallback_' + code,
+            criterion_code: code,
+            url: fallbackUrl,
+            url_type: 'direct',
+            content_selector: null,
+            status: 'active',
+          })
+          newMappingsCount++
+        }
+      }
+
+      // Update counts
+      mappedCount = scopedCriteria.filter(c => urlMap.has(c.code)).length
+      unmappedCount = totalCriteria - mappedCount
+      console.log(`[Engine] After auto-discovery: ${mappedCount} with URL (+${newMappingsCount} discovered), ${unmappedCount} still unmapped`)
+    }
+
+    await updateProgress(supabase, analysisId, {
+      pct: 5, step: `Analisando ${totalCriteria} criterios (${mappedCount} com URL)...`, total: totalCriteria, completed: 0, errors: 0
+    })
+
+    // 6. Group criteria by URL to avoid redundant fetches
+    const urlGroups = groupByUrl(scopedCriteria, urlMap)
+
+    // 7. Fetch unique URLs and cache
+    const pageCache = new Map<string, Awaited<ReturnType<typeof fetchPageWithFallback>>>()
+    const uniqueUrls = [...new Set(Array.from(urlMap.values()).map(m => m.url))]
+
+    console.log(`[Engine] Fetching ${uniqueUrls.length} unique URLs...`)
+    let fetchSuccessCount = 0
+    let fetchFailCount = 0
+
+    for (let i = 0; i < uniqueUrls.length; i++) {
+      const url = uniqueUrls[i]
+      const pct = 5 + Math.round((i / uniqueUrls.length) * 30)
+      await updateProgress(supabase, analysisId, {
+        pct, step: `Buscando pagina ${i + 1}/${uniqueUrls.length}...`, total: totalCriteria, completed: 0, errors: 0
+      })
+
+      const result = await fetchPageWithFallback(url)
+      pageCache.set(url, result)
+
+      if (result.status === 200 && !result.error) {
+        fetchSuccessCount++
+      } else {
+        fetchFailCount++
+        console.warn(`[Engine] Fetch FAILED: ${url} → status=${result.status}, error=${result.error || 'HTTP ' + result.status}`)
+      }
+
+      // Cache in DB
+      if (result.html && result.status === 200) {
+        try {
+          await supabase.from('cached_pages').upsert({
+            municipality_id: config.municipalityId,
+            url: url,
+            content_hash: hashContent(result.html),
+            html_snapshot: result.html.substring(0, 500000),
+            cached_at: new Date().toISOString(),
+          }, { onConflict: 'municipality_id,url' })
+        } catch { /* ignore cache errors */ }
+      }
+
+      // Rate limit
+      if (i < uniqueUrls.length - 1) {
+        await sleep(DELAY_BETWEEN_FETCHES_MS)
+      }
+    }
+
+    console.log(`[Engine] Fetch complete: ${fetchSuccessCount} OK, ${fetchFailCount} failed out of ${uniqueUrls.length} URLs`)
+
+    // 7. Analyze each criterion
+    const criteriaResults: CriterionAnalysisResult[] = []
+    const criteriaWithWeights: Array<{
+      code: string; classification: string; criterionWeight: number;
+      dimension: string; dimensionWeight: number; score: number; status: string
+    }> = []
+    let completed = 0
+    let errors = 0
+
+    for (const criterion of scopedCriteria) {
+      completed++
+      const pct = 35 + Math.round((completed / totalCriteria) * 55)
+      await updateProgress(supabase, analysisId, {
+        pct, step: `Criterio ${criterion.code}...`, total: totalCriteria, completed, errors, currentCriterion: criterion.code
+      })
+
+      try {
+        const result = await analyzeCriterion(criterion, urlMap, pageCache, config, totalTokensInput, municipality.portal_url)
+        if (result.aiTokensInput) totalTokensInput += result.aiTokensInput
+        if (result.aiTokensOutput) totalTokensOutput += result.aiTokensOutput
+        criteriaResults.push(result)
+
+        console.log(`[Engine] ${criterion.code}: status=${result.status}, score=${(result.score * 100).toFixed(0)}%, url=${result.sourceUrl || 'none'}`)
+
+        // Store result in DB (with error checking and retry)
+        let storedResult: { id: string } | null = null
+        const insertPayload = {
+          analysis_id: analysisId,
+          criterion_code: criterion.code,
+          status: result.status,
+          score: result.score,
+          source_url: result.sourceUrl,
+          found_via: result.foundVia,
+          page_content_hash: result.pageContentHash,
+          pdf_url: result.pdfUrl || null,
+          pdf_analysis_summary: result.pdfAnalysisSummary || null,
+          evidence_notes: result.evidenceNotes,
+          recommendation: result.recommendation,
+        }
+
+        const { data: insertData, error: insertError } = await supabase
+          .from('analysis_criteria_results')
+          .insert(insertPayload)
+          .select('id')
+          .single()
+
+        if (insertError) {
+          console.error(`[Engine] DB INSERT FAILED for ${criterion.code}:`, insertError.message, insertError.details, insertError.hint)
+          // Retry once after 500ms
+          await sleep(500)
+          const { data: retryData, error: retryError } = await supabase
+            .from('analysis_criteria_results')
+            .insert(insertPayload)
+            .select('id')
+            .single()
+          if (retryError) {
+            console.error(`[Engine] DB INSERT RETRY FAILED for ${criterion.code}:`, retryError.message)
+            errors++
+          } else {
+            storedResult = retryData
+            console.log(`[Engine] DB INSERT RETRY OK for ${criterion.code}`)
+          }
+        } else {
+          storedResult = insertData
+        }
+
+        // Store verification scores
+        if (storedResult && result.verificationScores.length > 0) {
+          const { error: vsError } = await supabase.from('analysis_verification_scores').insert(
+            result.verificationScores.map(v => ({
+              criteria_result_id: storedResult!.id,
+              item_name: v.itemName,
+              item_weight: v.itemWeight,
+              score: v.score,
+              weighted_score: v.weightedScore,
+              evidence: v.evidence,
+            }))
+          )
+          if (vsError) {
+            console.error(`[Engine] Verification scores INSERT FAILED for ${criterion.code}:`, vsError.message)
+          }
+        }
+
+        criteriaWithWeights.push({
+          code: criterion.code,
+          classification: criterion.classification,
+          criterionWeight: criterion.criterion_weight,
+          dimension: criterion.dimension,
+          dimensionWeight: criterion.dimension_weight,
+          score: result.score,
+          status: result.status,
+        })
+      } catch (err) {
+        errors++
+        console.error(`[Engine] EXCEPTION analyzing ${criterion.code}:`, err)
+        criteriaResults.push({
+          criterionCode: criterion.code, status: 'erro', score: 0,
+          sourceUrl: null, foundVia: 'dictionary', verificationScores: [],
+          evidenceNotes: `Erro: ${err instanceof Error ? err.message : 'desconhecido'}`,
+          recommendation: '', error: String(err),
+        })
+        criteriaWithWeights.push({
+          code: criterion.code, classification: criterion.classification,
+          criterionWeight: criterion.criterion_weight, dimension: criterion.dimension,
+          dimensionWeight: criterion.dimension_weight, score: 0, status: 'erro',
+        })
+      }
+    }
+
+    // 8. Calculate final scores
+    await updateProgress(supabase, analysisId, {
+      pct: 92, step: 'Calculando pontuacao final...', total: totalCriteria, completed, errors
+    })
+
+    const finalResult = compileFinalResult(criteriaResults, criteriaWithWeights, startTime, totalTokensInput, totalTokensOutput)
+
+    // 9. Update analysis record
+    await supabase.from('analyses').update({
+      status: 'completed',
+      overall_score: finalResult.overallScore,
+      seal: finalResult.seal,
+      essential_met: finalResult.essentialMet,
+      essential_total: finalResult.essentialTotal,
+      mandatory_met: finalResult.mandatoryMet,
+      recommended_met: finalResult.recommendedMet,
+      criteria_analyzed: finalResult.criteriaAnalyzed,
+      criteria_applicable: finalResult.criteriaApplicable,
+      dimension_scores: finalResult.dimensionScores,
+      duration_seconds: finalResult.durationSeconds,
+      tokens_input: finalResult.tokensInput,
+      tokens_output: finalResult.tokensOutput,
+      estimated_cost_usd: finalResult.estimatedCostUsd,
+      engine_version: ENGINE_VERSION,
+      completed_at: new Date().toISOString(),
+      progress: { pct: 100, step: 'Concluido!', total: totalCriteria, completed, errors },
+    }).eq('id', analysisId)
+
+    // 10. Update municipality score
+    await supabase.from('municipalities').update({
+      current_score: finalResult.overallScore,
+      current_seal: finalResult.seal,
+      last_analysis_id: analysisId,
+      last_analysis_at: new Date().toISOString(),
+    }).eq('id', config.municipalityId)
+
+    // 11. Create Kanban fix cards for failed criteria
+    await updateProgress(supabase, analysisId, {
+      pct: 96, step: 'Criando cards de correcao...', total: totalCriteria, completed, errors
+    })
+
+    const failedResults = criteriaResults.filter(r =>
+      r.status === 'nao_conforme' || r.status === 'nao_encontrado'
+    )
+
+    if (failedResults.length > 0) {
+      const criteriaMap = new Map(scopedCriteria.map(c => [c.code, c]))
+      const fixCards = failedResults.map(r => ({
+        analysis_id: analysisId,
+        criteria_id: criteriaMap.get(r.criterionCode)?.id,
+        municipality_id: config.municipalityId,
+        status: 'pending',
+        notes: r.evidenceNotes,
+      })).filter(c => c.criteria_id)
+
+      if (fixCards.length > 0) {
+        await supabase.from('criteria_fix_cards').insert(fixCards)
+      }
+    }
+
+    console.log(`[Engine] Analysis ${analysisId} completed: score=${finalResult.overallScore}, seal=${finalResult.seal}, duration=${finalResult.durationSeconds}s, criteria=${finalResult.criteriaAnalyzed}, errors=${errors}`)
+
+    // 12. Notify user who triggered the analysis
+    const { data: analysisRecord } = await supabase
+      .from('analyses').select('triggered_by').eq('id', analysisId).single()
+
+    if (analysisRecord?.triggered_by) {
+      await createNotification(supabase, {
+        userId: analysisRecord.triggered_by,
+        type: 'analysis_completed',
+        title: 'Análise concluída',
+        body: `Score: ${finalResult.overallScore.toFixed(1)}% — Selo: ${finalResult.seal}`,
+        metadata: { municipality_id: config.municipalityId, analysis_id: analysisId },
+        link: `/dashboard/municipalities/${config.municipalityId}/analysis/${analysisId}`,
+      })
+    }
+
+  } catch (err) {
+    const duration = Math.round((Date.now() - startTime) / 1000)
+    console.error(`[Engine] Analysis ${analysisId} FATAL ERROR after ${duration}s:`, err)
+    console.error(`[Engine] Error stack:`, err instanceof Error ? err.stack : 'no stack')
+    await supabase.from('analyses').update({
+      status: 'failed',
+      error_message: err instanceof Error ? err.message : 'Erro desconhecido',
+      completed_at: new Date().toISOString(),
+      duration_seconds: duration,
+    }).eq('id', analysisId)
+
+    // Notify user of failure
+    const { data: failedAnalysis } = await supabase
+      .from('analyses').select('triggered_by').eq('id', analysisId).single()
+
+    if (failedAnalysis?.triggered_by) {
+      await createNotification(supabase, {
+        userId: failedAnalysis.triggered_by,
+        type: 'analysis_failed',
+        title: 'Análise falhou',
+        body: err instanceof Error ? err.message : 'Erro desconhecido',
+        metadata: { municipality_id: config.municipalityId, analysis_id: analysisId },
+        link: `/dashboard/municipalities/${config.municipalityId}`,
+      })
+    }
+  }
+}
+
+// ── Analyze Single Criterion ─────────────────────────
+
+const AUTO_PASS_CODES = new Set(['1.1', '1.2', '1.3', '1.4'])
+
+async function analyzeCriterion(
+  criterion: PNTPCriterion,
+  urlMap: Map<string, UrlMapping>,
+  pageCache: Map<string, Awaited<ReturnType<typeof fetchPageWithFallback>>>,
+  config: AnalysisConfig,
+  tokensUsedSoFar: number = 0,
+  portalUrl?: string
+): Promise<CriterionAnalysisResult> {
+  // Auto-pass criteria 1.1-1.4: site/portal existence confirmed by user-provided URL
+  if (AUTO_PASS_CODES.has(criterion.code)) {
+    const mapping = urlMap.get(criterion.code)
+    const sourceUrl = mapping?.url || portalUrl || null
+    const items = criterion.verification_items || { availability: 1.0 }
+    const verificationScores = Object.entries(items).map(([name, weight]) => ({
+      itemName: name as 'availability' | 'recency' | 'historical_series' | 'downloadable_format' | 'search_filter',
+      itemWeight: weight,
+      score: 1,
+      weightedScore: weight,
+      evidence: 'Auto-aprovado: criterio verificado pela existencia da URL do portal',
+    }))
+    return {
+      criterionCode: criterion.code, status: 'conforme', score: 1,
+      sourceUrl, foundVia: 'dictionary', verificationScores,
+      evidenceNotes: 'Auto-aprovado: URL do portal fornecida pelo usuario',
+      recommendation: 'Criterio atendido.',
+    }
+  }
+
+  const mapping = urlMap.get(criterion.code)
+
+  // No URL mapped
+  if (!mapping) {
+    return {
+      criterionCode: criterion.code, status: 'nao_encontrado', score: 0,
+      sourceUrl: null, foundVia: 'dictionary', verificationScores: [],
+      evidenceNotes: 'Nenhuma URL mapeada para este criterio',
+      recommendation: 'Mapear a URL correspondente no Dicionario de URLs',
+    }
+  }
+
+  // Get cached page
+  const fetchResult = pageCache.get(mapping.url)
+  if (!fetchResult) {
+    return {
+      criterionCode: criterion.code, status: 'erro', score: 0,
+      sourceUrl: mapping.url, foundVia: 'dictionary', verificationScores: [],
+      evidenceNotes: 'Pagina nao foi buscada',
+      recommendation: 'Verificar URL e tentar novamente',
+    }
+  }
+
+  // Score verification items — AI-first with regex fallback
+  const useAI = config.includeAiAnalysis && tokensUsedSoFar < MAX_AI_TOKENS_PER_ANALYSIS
+  const verification = await scoreVerificationItems(
+    fetchResult, criterion.code, criterion.description, criterion.verification_items, useAI
+  )
+  const verificationScores = verification.results
+  let score = calculateCriterionScore(verificationScores)
+  let aiTokensInput = verification.aiTokensInput
+  let aiTokensOutput = verification.aiTokensOutput
+  let pdfAnalysisSummary: string | undefined
+
+  // Extra AI analysis for PDF criteria (separate from verification)
+  if (criterion.requires_pdf && config.includeAiAnalysis && fetchResult.html &&
+      (tokensUsedSoFar + aiTokensInput) < MAX_AI_TOKENS_PER_ANALYSIS) {
+    const aiResult = await analyzeWithAI(
+      fetchResult.html.replace(/<[^>]+>/g, ' ').substring(0, 8000),
+      criterion.code,
+      criterion.description,
+      true
+    )
+    pdfAnalysisSummary = aiResult.summary
+    aiTokensInput += aiResult.tokensInput
+    aiTokensOutput += aiResult.tokensOutput
+
+    // AI can boost availability if regex was used and AI confirms
+    if (aiResult.isCompliant && aiResult.confidence >= 0.7) {
+      const availIdx = verificationScores.findIndex(v => v.itemName === 'availability')
+      if (availIdx >= 0 && verificationScores[availIdx].score === 0) {
+        verificationScores[availIdx].score = 1
+        verificationScores[availIdx].weightedScore = verificationScores[availIdx].itemWeight
+        verificationScores[availIdx].evidence = `IA confirmou: ${aiResult.summary}`
+        score = calculateCriterionScore(verificationScores)
+      }
+    }
+  }
+
+  const status = determineCriterionStatus(verificationScores, true)
+  const recommendation = generateRecommendation(criterion, status, verificationScores)
+
+  return {
+    criterionCode: criterion.code, status, score,
+    sourceUrl: mapping.url, foundVia: 'dictionary',
+    verificationScores,
+    evidenceNotes: verificationScores.map(v => `${v.itemName}: ${v.evidence}`).join(' | '),
+    recommendation,
+    pdfUrl: criterion.requires_pdf ? mapping.url : undefined,
+    pdfAnalysisSummary,
+    pageContentHash: fetchResult.html ? hashContent(fetchResult.html) : undefined,
+    aiTokensInput: aiTokensInput > 0 ? aiTokensInput : undefined,
+    aiTokensOutput: aiTokensOutput > 0 ? aiTokensOutput : undefined,
+  }
+}
+
+// ── Helpers ──────────────────────────────────────────
+
+function filterApplicableCriteria(criteria: PNTPCriterion[], entityType: string): PNTPCriterion[] {
+  return criteria.filter(c => {
+    const applies = c.applies_to || ['all']
+    return applies.includes('all') || applies.includes(entityType)
+  })
+}
+
+function filterByScope(criteria: PNTPCriterion[], scope: string): PNTPCriterion[] {
+  if (scope === 'essential') return criteria.filter(c => c.classification === 'essential')
+  if (scope === 'essential_mandatory') return criteria.filter(c => c.classification !== 'recommended')
+  return criteria
+}
+
+function groupByUrl(criteria: PNTPCriterion[], urlMap: Map<string, UrlMapping>): Map<string, PNTPCriterion[]> {
+  const groups = new Map<string, PNTPCriterion[]>()
+  for (const c of criteria) {
+    const mapping = urlMap.get(c.code)
+    const key = mapping?.url || '__unmapped__'
+    if (!groups.has(key)) groups.set(key, [])
+    groups.get(key)!.push(c)
+  }
+  return groups
+}
+
+function generateRecommendation(_criterion: PNTPCriterion, status: string, scores: Array<{itemName: string; score: number}>): string {
+  if (status === 'conforme') return 'Criterio atendido.'
+  const failed = scores.filter(s => s.score === 0).map(s => s.itemName)
+  const tips: Record<string, string> = {
+    availability: 'Verificar se a pagina contem o conteudo exigido',
+    recency: 'Atualizar dados para o ano corrente',
+    historical_series: 'Disponibilizar dados de anos anteriores',
+    downloadable_format: 'Adicionar opcao de download (PDF/CSV/XLS)',
+    search_filter: 'Adicionar filtro ou campo de busca',
+  }
+  return failed.map(f => tips[f] || f).join('; ')
+}
+
+async function updateProgress(supabase: SupabaseClient, analysisId: string, progress: AnalysisProgress) {
+  try {
+    const { error } = await supabase.from('analyses').update({ progress }).eq('id', analysisId)
+    if (error) console.error(`[Engine] Progress update failed:`, error.message)
+  } catch (err) {
+    console.error(`[Engine] Progress update exception:`, err)
+  }
+}
+
+function sleep(ms: number): Promise<void> {
+  return new Promise(resolve => setTimeout(resolve, ms))
+}

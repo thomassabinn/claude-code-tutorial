@@ -84,6 +84,61 @@ export async function deleteMunicipality(id: string) {
   redirect('/dashboard/municipalities')
 }
 
+export async function deleteAnalysis(analysisId: string, municipalityId: string) {
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) return { error: 'Não autenticado' }
+
+  // Check user role — only super_admin and analyst can delete
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('role')
+    .eq('id', user.id)
+    .single()
+
+  if (!profile || (profile.role !== 'super_admin' && profile.role !== 'analyst')) {
+    return { error: 'Sem permissão para excluir análises' }
+  }
+
+  // Delete child records in dependency order before deleting the analysis
+  const { data: criteriaResults } = await supabase
+    .from('analysis_criteria_results')
+    .select('id')
+    .eq('analysis_id', analysisId)
+
+  if (criteriaResults && criteriaResults.length > 0) {
+    const resultIds = criteriaResults.map(r => r.id)
+    const { error: vsError } = await supabase
+      .from('analysis_verification_scores')
+      .delete()
+      .in('criteria_result_id', resultIds)
+    if (vsError) return { error: `Erro ao excluir pontuações: ${vsError.message}` }
+  }
+
+  const { error: crError } = await supabase
+    .from('analysis_criteria_results')
+    .delete()
+    .eq('analysis_id', analysisId)
+  if (crError) return { error: `Erro ao excluir resultados: ${crError.message}` }
+
+  const { error: fcError } = await supabase
+    .from('criteria_fix_cards')
+    .delete()
+    .eq('analysis_id', analysisId)
+  if (fcError) return { error: `Erro ao excluir cards: ${fcError.message}` }
+
+  // Delete the analysis itself
+  const { error } = await supabase
+    .from('analyses')
+    .delete()
+    .eq('id', analysisId)
+
+  if (error) return { error: error.message }
+
+  revalidatePath(`/dashboard/municipalities/${municipalityId}`)
+  return { success: true }
+}
+
 export async function signOut() {
   const supabase = await createClient()
   await supabase.auth.signOut()

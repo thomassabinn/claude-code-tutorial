@@ -109,9 +109,10 @@ export default async function UrlDictionaryPage({
         </div>
       </div>
 
-      {/* Dimensions accordion */}
+      {/* Dimensions accordion with auto-crawl */}
       <UrlDictionaryClient
         municipalityId={id}
+        portalUrl={municipality.portal_url}
         dimensions={dimensions}
         urlMap={urlMap}
         entityType={entityType}

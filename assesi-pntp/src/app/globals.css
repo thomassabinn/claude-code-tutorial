@@ -5,6 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --color-destructive-foreground: var(--destructive-foreground);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
@@ -46,51 +47,52 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 
-  /* Assesi Brand Colors */
-  --color-assesi-yellow: #FFB800;
-  --color-assesi-green: #008751;
-  --color-assesi-blue: #007BFF;
-  --color-assesi-orange: #FF6B00;
-  --color-assesi-red: #DC3545;
-  --color-assesi-gold: #FFB800;
+  /* Assesi Brand Colors — logo palette */
+  --color-assesi-yellow: #FBBC04;
+  --color-assesi-green: #34A853;
+  --color-assesi-blue: #1A73E8;
+  --color-assesi-orange: #EA4335;
+  --color-assesi-red: #EA4335;
+  --color-assesi-gold: #FBBC04;
   --color-assesi-silver: #C0C0C0;
-  --color-assesi-bronze: #CD7F32;
+  --color-assesi-bronze: #FBBC04;
 }
 
 /* Assesi Brasil — Dark Mode Default */
 :root {
-  --background: #1A1A1A;
-  --foreground: #F5F5F5;
-  --card: #222222;
-  --card-foreground: #F5F5F5;
-  --popover: #2B2B2B;
-  --popover-foreground: #F5F5F5;
-  --primary: #007BFF;
+  --destructive-foreground: oklch(1 0 0);
+  --background: #0D0D0D;
+  --foreground: #FFFFFF;
+  --card: #1A1A1A;
+  --card-foreground: #FFFFFF;
+  --popover: #1A1A1A;
+  --popover-foreground: #FFFFFF;
+  --primary: #1A73E8;
   --primary-foreground: #FFFFFF;
-  --secondary: #2B2B2B;
-  --secondary-foreground: #F5F5F5;
-  --muted: #2B2B2B;
-  --muted-foreground: #A0A0A0;
-  --accent: #333333;
-  --accent-foreground: #F5F5F5;
-  --destructive: #DC3545;
-  --border: rgba(255, 255, 255, 0.1);
-  --input: rgba(255, 255, 255, 0.12);
-  --ring: #007BFF;
-  --chart-1: #008751;
-  --chart-2: #FFB800;
-  --chart-3: #FF6B00;
-  --chart-4: #007BFF;
-  --chart-5: #DC3545;
+  --secondary: #1A1A1A;
+  --secondary-foreground: #FFFFFF;
+  --muted: #1A1A1A;
+  --muted-foreground: #8E8E8E;
+  --accent: #222222;
+  --accent-foreground: #FFFFFF;
+  --destructive: #EA4335;
+  --border: rgba(255, 255, 255, 0.05);
+  --input: rgba(255, 255, 255, 0.08);
+  --ring: #1A73E8;
+  --chart-1: #34A853;
+  --chart-2: #FBBC04;
+  --chart-3: #EA4335;
+  --chart-4: #1A73E8;
+  --chart-5: #EA4335;
   --radius: 0.75rem;
-  --sidebar: #1A1A1A;
-  --sidebar-foreground: #F5F5F5;
-  --sidebar-primary: #007BFF;
+  --sidebar: #0D0D0D;
+  --sidebar-foreground: #FFFFFF;
+  --sidebar-primary: #1A73E8;
   --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #2B2B2B;
-  --sidebar-accent-foreground: #F5F5F5;
-  --sidebar-border: rgba(255, 255, 255, 0.08);
-  --sidebar-ring: #007BFF;
+  --sidebar-accent: #1A1A1A;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: rgba(255, 255, 255, 0.05);
+  --sidebar-ring: #1A73E8;
 }
 
 @layer base {
@@ -99,24 +101,25 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-sans), 'Oswald', sans-serif;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
   html {
-    @apply font-sans;
+    font-family: var(--font-sans), 'Oswald', sans-serif;
   }
 }
 
 /* Assesi Custom Utilities */
 @layer utilities {
   .text-gradient-assesi {
-    background: linear-gradient(135deg, #FFB800 0%, #FF6B00 50%, #007BFF 100%);
+    background: linear-gradient(135deg, #FBBC04 0%, #EA4335 50%, #1A73E8 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
-  
+
   .bg-gradient-assesi {
-    background: linear-gradient(135deg, #007BFF 0%, #008751 100%);
+    background: linear-gradient(135deg, #1A73E8 0%, #34A853 100%);
   }
 
   .bg-card-hover {
@@ -128,12 +131,12 @@
   }
 
   .glow-green {
-    box-shadow: 0 0 20px rgba(0, 135, 81, 0.3);
+    box-shadow: 0 0 20px rgba(52, 168, 83, 0.3);
   }
   .glow-blue {
-    box-shadow: 0 0 20px rgba(0, 123, 255, 0.3);
+    box-shadow: 0 0 20px rgba(26, 115, 232, 0.3);
   }
   .glow-yellow {
-    box-shadow: 0 0 20px rgba(255, 184, 0, 0.3);
+    box-shadow: 0 0 20px rgba(251, 188, 4, 0.3);
   }
 }

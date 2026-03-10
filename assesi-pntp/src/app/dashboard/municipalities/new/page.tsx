@@ -168,7 +168,7 @@ export default function NewMunicipalityPage() {
             <div className="flex items-center gap-3 pt-2">
               <Button
                 type="submit"
-                className="bg-assesi-green hover:bg-assesi-green/90 text-white font-semibold transition-all duration-200"
+                variant="green"
                 disabled={loading}
               >
                 {loading ? 'Salvando...' : 'Cadastrar Município'}

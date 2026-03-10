@@ -17,6 +17,15 @@ export async function saveUrlMapping(formData: FormData) {
     return { error: 'Dados obrigatórios não preenchidos' }
   }
 
+  try {
+    const parsed = new URL(url)
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+      return { error: 'URL deve começar com http:// ou https://' }
+    }
+  } catch {
+    return { error: 'URL inválida — use o formato https://...' }
+  }
+
   if (existingId) {
     // Update existing mapping
     const { error } = await supabase

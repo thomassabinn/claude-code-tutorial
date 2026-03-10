@@ -5,7 +5,7 @@ const sealConfig: Record<string, { label: string; emoji: string; color: string }
   diamante: { label: 'Diamante', emoji: '💎', color: 'text-assesi-blue' },
   ouro: { label: 'Ouro', emoji: '🥇', color: 'text-assesi-yellow' },
   prata: { label: 'Prata', emoji: '🥈', color: 'text-gray-400' },
-  bronze: { label: 'Bronze', emoji: '🥉', color: 'text-orange-400' },
+  bronze: { label: 'Bronze', emoji: '🥉', color: 'text-assesi-yellow' },
   inexistente: { label: 'Sem selo', emoji: '⚫', color: 'text-muted-foreground' },
 }
 

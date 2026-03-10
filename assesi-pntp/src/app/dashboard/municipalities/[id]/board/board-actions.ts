@@ -2,6 +2,7 @@
 
 import { createClient } from '@/lib/supabase/server'
 import { revalidatePath } from 'next/cache'
+import { notifyMunicipalityMembers } from '@/lib/notifications'
 
 export async function updateCardStatus(
   cardId: string,
@@ -39,7 +40,7 @@ export async function updateCardStatus(
     details: { from_status: null, to_status: newStatus },
   })
 
-  // Get municipality_id for revalidation
+  // Get municipality_id for revalidation + notifications
   const { data: card } = await supabase
     .from('criteria_fix_cards')
     .select('municipality_id')
@@ -48,6 +49,18 @@ export async function updateCardStatus(
 
   if (card) {
     revalidatePath(`/dashboard/municipalities/${card.municipality_id}/board`)
+
+    // Notify other municipality members
+    const statusLabels: Record<string, string> = {
+      pending: 'Pendente', in_progress: 'Em Andamento', fixed: 'Corrigido', verified: 'Verificado'
+    }
+    await notifyMunicipalityMembers(supabase, card.municipality_id, user.id, {
+      type: 'card_status_changed',
+      title: 'Card atualizado no Kanban',
+      body: `Critério movido para "${statusLabels[newStatus] || newStatus}"`,
+      metadata: { municipality_id: card.municipality_id, card_id: cardId },
+      link: `/dashboard/municipalities/${card.municipality_id}/board`,
+    })
   }
 
   return { success: true }
