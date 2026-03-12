@@ -14,7 +14,7 @@ const FIRECRAWL_POLL_INTERVAL = 2000 // ms
 const JS_HEAVY_PATTERNS = /scpiweb|e-cidade|ecidade|betha|fiorilli|ipm/i
 
 /** BR geolocation for all Firecrawl requests — ensures pages render in pt-BR */
-export const BR_LOCATION = { country: 'BR', languages: ['pt-BR'] } as const
+export const BR_LOCATION: { country: string; languages: string[] } = { country: 'BR', languages: ['pt-BR'] }
 
 /**
  * Check if a URL belongs to a known JS-heavy portal system.
@@ -196,6 +196,7 @@ export async function fetchPagesWithFirecrawl(
       options: {
         formats: ['markdown', 'html', { type: 'screenshot' as const, fullPage: true }],
         waitFor: 3000, // Wait 3s for JS rendering
+        location: BR_LOCATION,
       },
     })
 
@@ -262,6 +263,97 @@ export async function fetchPagesWithFirecrawl(
   } catch (err) {
     console.error('[Firecrawl] Batch fetch error:', err instanceof Error ? err.message : err)
     return results
+  }
+}
+
+/**
+ * Fetch a single JS-heavy page via Firecrawl scrapeUrl with actions.
+ * Uses wait + scroll + wait actions to trigger JS rendering of data tables.
+ * Validates content after fetch — returns status 0 if content appears unrendered.
+ *
+ * This function is used by the engine for URLs classified as JS-heavy by isJsHeavyUrl().
+ * It uses scrapeUrl (individual) instead of batchScrape for action support.
+ */
+export async function fetchJsHeavyPage(url: string): Promise<PageFetchResult> {
+  const fetchedAt = new Date().toISOString()
+  const client = getFirecrawlClient()
+
+  if (!client) {
+    return {
+      url,
+      status: 0,
+      html: '',
+      contentLength: 0,
+      error: 'Firecrawl: FIRECRAWL_API_KEY nao configurada',
+      fetchedAt,
+    }
+  }
+
+  try {
+    console.log(`[Firecrawl] JS-heavy fetch for: ${url}`)
+
+    const result = await client.scrape(url, {
+      formats: ['markdown', 'html'],
+      waitFor: 5000, // 5s initial wait for JS to render
+      timeout: 60000, // 60s max
+      location: BR_LOCATION,
+      actions: [
+        { type: 'wait', milliseconds: 5000 },
+        { type: 'scroll', direction: 'down' },
+        { type: 'wait', milliseconds: 3000 },
+      ],
+    })
+
+    const markdown = (result.markdown as string) || ''
+    const html = (result.html as string) || ''
+
+    // Validate rendered content
+    if (!validateJsHeavyContent(markdown) && markdown.length < 500) {
+      console.warn(`[Firecrawl] JS-heavy content validation failed for: ${url} (${markdown.length} chars)`)
+      return {
+        url,
+        status: 0,
+        html: '',
+        contentLength: markdown.length,
+        error: 'JS-heavy: conteudo nao renderizado (sem tabelas/dados)',
+        fetchedAt,
+        sourceFormat: 'markdown',
+      }
+    }
+
+    // Extract structured data from markdown
+    const tables = extractTablesFromMarkdown(markdown)
+    const downloadLinks = extractDownloadLinksFromMarkdown(markdown)
+    const datesFound = extractDatesFromMarkdown(markdown)
+
+    console.log(`[Firecrawl] JS-heavy fetch success: ${url} (${markdown.length} chars, ${tables.length} tables)`)
+
+    return {
+      url,
+      status: 200,
+      html: html || markdown,
+      contentLength: (html || markdown).length,
+      fetchedAt,
+      sourceFormat: 'markdown',
+      structuredData: {
+        markdown,
+        cleanText: markdown.substring(0, 50000),
+        tables,
+        downloadLinks,
+        datesFound,
+      },
+    }
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err)
+    console.error(`[Firecrawl] JS-heavy fetch error for ${url}: ${message}`)
+    return {
+      url,
+      status: 0,
+      html: '',
+      contentLength: 0,
+      error: `Firecrawl JS-heavy: ${message}`,
+      fetchedAt,
+    }
   }
 }
 

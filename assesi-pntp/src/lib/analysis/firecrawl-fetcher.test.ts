@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { isJsHeavyUrl, validateJsHeavyContent } from './firecrawl-fetcher'
+import { isJsHeavyUrl, validateJsHeavyContent, BR_LOCATION } from './firecrawl-fetcher'
 
 describe('isJsHeavyUrl', () => {
   // JS-heavy systems should return true
@@ -76,5 +76,17 @@ describe('validateJsHeavyContent', () => {
     const boilerplate = 'Portal de Transparencia. Menu principal. Inicio. Contato.'
     expect(boilerplate.length).toBeLessThan(500)
     expect(validateJsHeavyContent(boilerplate)).toBe(false)
+  })
+})
+
+describe('BR_LOCATION', () => {
+  it('exports BR geolocation config with country BR and pt-BR language', () => {
+    expect(BR_LOCATION).toEqual({ country: 'BR', languages: ['pt-BR'] })
+  })
+
+  it('has correct structure for Firecrawl location config', () => {
+    expect(BR_LOCATION.country).toBe('BR')
+    expect(BR_LOCATION.languages).toContain('pt-BR')
+    expect(BR_LOCATION.languages).toHaveLength(1)
   })
 })
