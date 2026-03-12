@@ -56,10 +56,11 @@ Plans:
   2. Engine classifies URLs into standard (batch) vs JS-heavy (individual with actions) and fetches each group appropriately
   3. Firecrawl requests include BR geolocation for portal access that requires Brazilian IP
   4. `npm run eval` shows improvement on dimensions previously failing due to SCPIWEB fetch failures
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 03-01: TBD
+- [ ] 03-01-PLAN.md -- Add JS-heavy URL classification, content validation, fetchJsHeavyPage with actions, BR geolocation, and unit tests
+- [ ] 03-02-PLAN.md -- Wire split-fetch into engine orchestration, credit tracking with DB persistence, integration validation
 
 ### Phase 4: AI Accuracy Sprint
 **Goal**: AI verification matches human expert analysis at 85%+ accuracy across all ground truth municipalities
@@ -114,7 +115,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 / 6 (5 and 6 can run in p
 |-------|----------------|--------|-----------|
 | 1. Data Pipeline Foundation | 0/1 | Planning complete | - |
 | 2. Fetcher Simplification | 0/1 | Planning complete | - |
-| 3. Firecrawl JS Rendering | 0/0 | Not started | - |
+| 3. Firecrawl JS Rendering | 0/2 | Planning complete | - |
 | 4. AI Accuracy Sprint | 0/0 | Not started | - |
 | 5. Review and Evidence | 0/0 | Not started | - |
 | 6. Tutorials and Chatbot | 0/0 | Not started | - |
