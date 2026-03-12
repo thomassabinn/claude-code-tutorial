@@ -42,10 +42,10 @@ Plans:
   1. `apify-fetcher.ts` is deleted and `apify-client`, `playwright-core`, `@sparticuz/chromium` are removed from package.json
   2. Engine runs a complete analysis without any Apify or Playwright imports or references
   3. `npm run eval` produces results at least equal to baseline (Firecrawl + HTTP covers what Apify provided)
-**Plans**: TBD
+**Plans**: 1 plan
 
 Plans:
-- [ ] 02-01: TBD
+- [ ] 02-01-PLAN.md -- Delete Apify/Playwright/Chromium files and deps, rewire engine to Firecrawl + HTTP only, update settings UI, validate build and tests
 
 ### Phase 3: Firecrawl JS Rendering
 **Goal**: JS-heavy portals (SCPIWEB, e-Cidade, Betha) are fetched reliably with proper wait times, actions, and Brazilian geolocation
@@ -113,7 +113,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 / 6 (5 and 6 can run in p
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Data Pipeline Foundation | 0/1 | Planning complete | - |
-| 2. Fetcher Simplification | 0/0 | Not started | - |
+| 2. Fetcher Simplification | 0/1 | Planning complete | - |
 | 3. Firecrawl JS Rendering | 0/0 | Not started | - |
 | 4. AI Accuracy Sprint | 0/0 | Not started | - |
 | 5. Review and Evidence | 0/0 | Not started | - |
