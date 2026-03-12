@@ -10,9 +10,9 @@
 
 import { callClaude } from './ai-analyzer'
 import type { VerificationResult, PageFetchResult } from './types'
-import { AiVerificationSchema, sanitizeForPrompt, parseAiJson } from './ai-schemas'
+import { AiVerificationSchema, sanitizeForPrompt, parseAiJson, extractParecerFromRaw } from './ai-schemas'
 
-const AI_VERIFY_MAX_TOKENS = 800
+const AI_VERIFY_MAX_TOKENS = 1500
 const AI_VERIFY_MAX_CONTENT_CHARS = 25000 // Increased from 10k — cleaner text from Firecrawl
 const AI_VERIFY_TIMEOUT_MS = 30000
 
@@ -302,8 +302,8 @@ function buildStructuredContext(fetchResult: PageFetchResult): string {
 
 /**
  * Verify a criterion's sub-items using Claude AI.
- * Returns VerificationResult[] on success, or null if AI fails
- * (caller should fall back to regex checkers).
+ * Returns { results, parecer } on success, or null if AI fails
+ * (caller should fall back to revisao_pendente).
  */
 export async function verifyWithAI(
   pageHtml: string,
@@ -313,7 +313,7 @@ export async function verifyWithAI(
   pageUrl: string,
   fetchResult?: PageFetchResult,
   orientacaoVerificacao?: string
-): Promise<VerificationResult[] | null> {
+): Promise<{ results: VerificationResult[]; parecer?: string } | null> {
   if (!pageHtml || pageHtml.length < 50) return null
 
   // Use clean text from structured data if available, otherwise strip HTML
@@ -347,16 +347,16 @@ export async function verifyWithAI(
 
   const safeContent = sanitizeForPrompt(truncated)
 
-  // Inject orientacao_verificacao from cartilha (truncated to 1500 chars for token efficiency)
+  // Inject full orientacao_verificacao from cartilha (max ~2012 chars, no truncation needed)
   const orientacao = orientacaoVerificacao
-    ? sanitizeForPrompt(orientacaoVerificacao.substring(0, 1500))
+    ? sanitizeForPrompt(orientacaoVerificacao)
     : ''
 
   const userPrompt =
     `CRITERIO ${criterionCode}: "${sanitizeForPrompt(criterionDescription)}"\n` +
     `DIMENSAO: ${dimName}\n\n` +
-    (orientacao ? `ORIENTACAO DE VERIFICACAO (Cartilha PNTP 2025):\n${orientacao}\n\n` : '') +
-    (dimensionInstruction ? `CONTEXTO DA DIMENSAO:\n${dimensionInstruction}\n\n` : '') +
+    (orientacao ? `ORIENTACAO OFICIAL (Cartilha PNTP 2025):\n${orientacao}\n\n` : '') +
+    (dimensionInstruction ? `CONTEXTO ADICIONAL DA DIMENSAO:\n${dimensionInstruction}\n\n` : '') +
     `CONTEUDO DA PAGINA (${pageUrl}):\n---\n${safeContent}\n---\n` +
     structuredContext + '\n\n' +
     `AVALIE os seguintes sub-itens:\n${subItemInstructions}\n\n` +
@@ -369,7 +369,10 @@ export async function verifyWithAI(
     `3. NAO de credito para paginas que apenas MENCIONAM o assunto sem apresentar dados.\n` +
     `4. Seja PRECISO: se a informacao esta claramente la, marque true. Se nao esta, marque false.\n\n` +
     `Responda APENAS em JSON valido:\n` +
-    `{${subItemKeys.map(k => `"${k}":{"pass":true/false,"evidence":"explicacao breve"}`).join(',')}}`
+    `{\n` +
+    `  ${subItemKeys.map(k => `"${k}":{"pass":true/false,"evidence":"explicacao breve"}`).join(',\n  ')},\n` +
+    `  "parecer": "Se TODOS os sub-itens forem pass=true: 'Em conformidade.' Se QUALQUER sub-item for pass=false: 3-5 frases descrevendo (1) o que foi encontrado na pagina, (2) o que esta faltando segundo o criterio PNTP, (3) recomendacao especifica para regularizar."\n` +
+    `}`
 
   try {
     const controller = new AbortController()
@@ -378,20 +381,32 @@ export async function verifyWithAI(
     const result = await callClaude(userPrompt, AI_VERIFY_MAX_TOKENS, systemPrompt)
     clearTimeout(timeout)
 
-    // Parse and validate JSON response with Zod
-    const validated = parseAiJson(result.text, AiVerificationSchema, `AI-Verifier:${criterionCode}`)
+    // Extract parecer from raw JSON BEFORE Zod validation
+    // (extractParecerFromRaw removes the parecer key in-place so Zod only sees sub-item entries)
+    const jsonMatch = result.text.match(/\{[\s\S]*\}/)
+    if (!jsonMatch) {
+      console.warn(`[AI-Verifier] No JSON found in response for ${criterionCode}`)
+      return null
+    }
+
+    let rawParsed: Record<string, unknown>
+    try {
+      rawParsed = JSON.parse(jsonMatch[0])
+    } catch {
+      console.warn(`[AI-Verifier] JSON parse failed for ${criterionCode}: ${result.text.substring(0, 100)}`)
+      return null
+    }
+
+    const parecer = extractParecerFromRaw(rawParsed)
+
+    // Validate the remaining object (without parecer) through Zod
+    const validated = parseAiJson(JSON.stringify(rawParsed), AiVerificationSchema, `AI-Verifier:${criterionCode}`)
     if (validated.error) {
       console.warn(`[AI-Verifier] ${validated.error}`)
       return null
     }
 
-    let parsed: AIVerificationOutput
-    try {
-      parsed = validated.data as AIVerificationOutput
-    } catch {
-      console.warn(`[AI-Verifier] JSON parse failed for ${criterionCode}: ${result.text.substring(0, 100)}`)
-      return null
-    }
+    const parsed = validated.data as AIVerificationOutput
 
     // Convert to VerificationResult[]
     const results: VerificationResult[] = []
@@ -438,7 +453,7 @@ export async function verifyWithAI(
       (results[0] as VerificationResult & { _tokensInput?: number; _tokensOutput?: number })._tokensOutput = result.tokensOutput
     }
 
-    return results
+    return { results, parecer }
   } catch (err) {
     console.error(`[AI-Verifier] Error for ${criterionCode}:`, err instanceof Error ? err.message : err)
     return null
