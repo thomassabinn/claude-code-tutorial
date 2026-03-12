@@ -17,10 +17,10 @@ Requirements for milestone v1.1 -- Engine Accuracy v3.1. Each maps to roadmap ph
 
 ### Analise IA
 
-- [ ] **AIVF-01**: Expandir orientacao_verificacao de 1500 para 3000+ chars no prompt da IA
+- [x] **AIVF-01**: Expandir orientacao_verificacao de 1500 para 3000+ chars no prompt da IA
 - [x] **AIVF-02**: Remover cap de 100k tokens -- IA roda em todos os criterios sem fallback pra regex
 - [x] **AIVF-03**: Auto-pass incondicional para gravacao_de_relatorio e downloadable_format (sem verificacao)
-- [ ] **AIVF-04**: Pareceres personalizados por criterio (IA gera texto especifico ao problema, nao template generico)
+- [x] **AIVF-04**: Pareceres personalizados por criterio (IA gera texto especifico ao problema, nao template generico)
 
 ### Revisao Pos-Analise
 
@@ -83,10 +83,10 @@ Deferred to future release. Tracked but not in current roadmap.
 | SCRP-03 | Phase 3 | Complete |
 | SCRP-04 | Phase 3 | Complete |
 | SCRP-05 | Phase 3 | Complete |
-| AIVF-01 | Phase 4 | Pending |
+| AIVF-01 | Phase 4 | Complete |
 | AIVF-02 | Phase 4 | Complete |
 | AIVF-03 | Phase 4 | Complete |
-| AIVF-04 | Phase 4 | Pending |
+| AIVF-04 | Phase 4 | Complete |
 | REVW-01 | Phase 5 | Pending |
 | REVW-02 | Phase 5 | Pending |
 | REVW-03 | Phase 5 | Pending |
