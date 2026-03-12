@@ -13,7 +13,7 @@ import type { VerificationResult, PageFetchResult } from './types'
 import { AiVerificationSchema, sanitizeForPrompt, parseAiJson } from './ai-schemas'
 
 const AI_VERIFY_MAX_TOKENS = 800
-const AI_VERIFY_MAX_CONTENT_CHARS = 25000 // Increased from 10k — cleaner text from Apify
+const AI_VERIFY_MAX_CONTENT_CHARS = 25000 // Increased from 10k — cleaner text from Firecrawl
 const AI_VERIFY_TIMEOUT_MS = 30000
 
 interface AIVerificationOutput {
@@ -263,7 +263,7 @@ function buildSubItemInstructions(requiredItems: Record<string, number>, criteri
 }
 
 /**
- * Build enhanced context from cloud scraper structured data (Firecrawl or Apify).
+ * Build enhanced context from cloud scraper structured data (Firecrawl).
  */
 function buildStructuredContext(fetchResult: PageFetchResult): string {
   const data = fetchResult.structuredData

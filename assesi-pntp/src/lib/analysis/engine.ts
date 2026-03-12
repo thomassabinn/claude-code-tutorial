@@ -11,8 +11,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { AnalysisConfig, AnalysisProgress, CriterionAnalysisResult, PageFetchResult, PNTPCriterion, UrlMapping } from './types'
 import { fetchPageWithFallback, scoreVerificationItems, hashContent } from './scraper'
-import { needsBrowserFetch } from './browser-fetcher'
-import { fetchPagesWithApify, isApifyAvailable } from './apify-fetcher'
 import { fetchPagesWithFirecrawl, isFirecrawlAvailable } from './firecrawl-fetcher'
 import { calculateCriterionScore, determineCriterionStatus, compileFinalResult } from './scorer'
 import { analyzeWithAI } from './ai-analyzer'
@@ -265,7 +263,7 @@ export async function runAnalysis(
     // 6. Group criteria by URL to avoid redundant fetches
     const urlGroups = groupByUrl(scopedCriteria, urlMap)
 
-    // 7. Fetch unique URLs — Apify batch (preferred) or sequential HTTP fallback
+    // 7. Fetch unique URLs — Firecrawl batch (preferred) or sequential HTTP fallback
     const pageCache = new Map<string, PageFetchResult>()
     const uniqueUrls = [...new Set(Array.from(urlMap.values()).map(m => m.url))]
 
@@ -274,7 +272,6 @@ export async function runAnalysis(
     let fetchFailCount = 0
 
     const useFirecrawl = isFirecrawlAvailable() && !config.forceRefreshPages
-    const useApify = !useFirecrawl && isApifyAvailable() && !config.forceRefreshPages
 
     if (useFirecrawl) {
       // ── Firecrawl batch fetch (cloud) — preferred ──
@@ -323,56 +320,9 @@ export async function runAnalysis(
           await sleep(DELAY_BETWEEN_FETCHES_MS)
         }
       }
-    } else if (useApify) {
-      // ── Apify batch fetch (cloud) ──
-      await updateProgress(supabase, analysisId, {
-        pct: 5, step: `Buscando ${uniqueUrls.length} paginas via Apify (cloud)...`, total: totalCriteria, completed: 0, errors: 0
-      })
-
-      console.log(`[Engine] Using Apify cloud scraping for ${uniqueUrls.length} URLs`)
-      const apifyResults = await fetchPagesWithApify(uniqueUrls)
-
-      if (apifyResults.size > 0) {
-        for (const [url, result] of apifyResults) {
-          pageCache.set(url, result)
-          if (result.status === 200 && !result.error) {
-            fetchSuccessCount++
-          } else {
-            fetchFailCount++
-          }
-
-          // Cache in DB
-          if (result.html && result.status === 200) {
-            try {
-              await supabase.from('cached_pages').upsert({
-                municipality_id: config.municipalityId,
-                url,
-                content_hash: hashContent(result.html),
-                html_snapshot: result.html.substring(0, 500000),
-                cached_at: new Date().toISOString(),
-                structured_data: result.structuredData || null,
-              }, { onConflict: 'municipality_id,url' })
-            } catch { /* ignore cache errors */ }
-          }
-        }
-        console.log(`[Engine] Apify batch: ${fetchSuccessCount} OK, ${fetchFailCount} failed`)
-      }
-
-      // Fetch any URLs that Apify missed via HTTP fallback
-      const missingUrls = uniqueUrls.filter(u => !pageCache.has(u) || (pageCache.get(u)!.status === 0))
-      if (missingUrls.length > 0) {
-        console.log(`[Engine] Apify missed ${missingUrls.length} URLs — fetching via HTTP fallback`)
-        for (const url of missingUrls) {
-          const result = await fetchPageWithFallback(url)
-          pageCache.set(url, result)
-          if (result.status === 200 && !result.error) fetchSuccessCount++
-          else fetchFailCount++
-          await sleep(DELAY_BETWEEN_FETCHES_MS)
-        }
-      }
     } else {
-      // ── Sequential HTTP + browser fallback (original behavior) ──
-      console.log(`[Engine] Using HTTP fetch (Firecrawl: ${isFirecrawlAvailable() ? 'available' : 'not configured'}, Apify: ${isApifyAvailable() ? 'available' : 'not configured'}${config.forceRefreshPages ? ', forceRefresh=true' : ''})`)
+      // ── Sequential HTTP fallback (Firecrawl not configured) ──
+      console.log(`[Engine] Using HTTP fetch (Firecrawl: not configured${config.forceRefreshPages ? ', forceRefresh=true' : ''})`)
 
       for (let i = 0; i < uniqueUrls.length; i++) {
         const url = uniqueUrls[i]
@@ -381,9 +331,9 @@ export async function runAnalysis(
           pct, step: `Buscando pagina ${i + 1}/${uniqueUrls.length}...`, total: totalCriteria, completed: 0, errors: 0
         })
 
-        // Try cached page first for JS-heavy URLs
+        // Try cached page first
         let result: PageFetchResult | null = null
-        if (!config.forceRefreshPages && needsBrowserFetch(url, 0)) {
+        if (!config.forceRefreshPages) {
           result = await loadCachedPage(supabase, config.municipalityId, url, 24)
         }
         if (!result) {

@@ -1,7 +1,7 @@
 // ============================================
 // Analysis Engine — Firecrawl Cloud Scraping
 // ============================================
-// Alternative to Apify: simpler API, predictable pricing (1 credit/page),
+// Primary cloud scraper: simpler API, predictable pricing (1 credit/page),
 // returns markdown + screenshots. Falls back to HTTP if FIRECRAWL_API_KEY not set.
 
 import FirecrawlApp from '@mendable/firecrawl-js'

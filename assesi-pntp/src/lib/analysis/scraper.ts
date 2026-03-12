@@ -4,7 +4,68 @@
 
 import { PageFetchResult, VerificationResult } from './types'
 import { verifyWithAI } from './ai-verifier'
-import { needsBrowserFetch, fetchPageWithBrowser } from './browser-fetcher'
+
+// ── Verification items per criterion (PNTP standard weights from Atricon) ──
+// disponibilidade: 30%, atualidade: 30%, série histórica: 20%, gravação: 10%, filtro: 10%
+// When items are N/A, scorer normalizes by totalWeight (proportional redistribution)
+
+const _ALL_5 = { availability: 0.3, recency: 0.3, historical_series: 0.2, downloadable_format: 0.1, search_filter: 0.1 }
+const _AVAIL = { availability: 1.0 }
+const _AV_RE = { availability: 0.5, recency: 0.5 }
+const _NO_HS = { availability: 0.3, recency: 0.3, downloadable_format: 0.1, search_filter: 0.1 }
+const _NO_DL = { availability: 0.3, recency: 0.3, historical_series: 0.2, search_filter: 0.1 }
+
+export const CRITERION_VERIFICATION_ITEMS: Record<string, Record<string, number>> = {
+  // 1.x: auto-pass, availability only
+  '1.1': _AVAIL, '1.2': _AVAIL, '1.3': _AVAIL, '1.4': _AVAIL,
+  // 2.x: Informações Institucionais
+  '2.1': _AV_RE, '2.2': _AV_RE, '2.3': _AV_RE, '2.4': _AV_RE, '2.5': _AV_RE,
+  '2.6': _NO_DL, '2.7': _NO_DL, '2.8': _NO_DL, '2.9': _NO_DL,
+  // 3.x: Receita — all 5
+  '3.1': _ALL_5, '3.2': _ALL_5, '3.3': _ALL_5,
+  // 4.x: Despesa — all 5
+  '4.1': _ALL_5, '4.2': _ALL_5, '4.3': _ALL_5,
+  // 5.x: Convênios — all 5
+  '5.1': _ALL_5, '5.2': _ALL_5, '5.3': _ALL_5,
+  // 6.x: Recursos Humanos — all 5, except 6.6 (no historical_series)
+  '6.1': _ALL_5, '6.2': _ALL_5, '6.3': _ALL_5, '6.4': _ALL_5, '6.5': _ALL_5,
+  '6.6': _NO_HS,
+  // 7.x: Diárias — all 5, except 7.2 (no downloadable_format)
+  '7.1': _ALL_5, '7.2': _NO_DL,
+  // 8.x: Licitações — all 5, exceptions for 8.4-8.6
+  '8.1': _ALL_5, '8.2': _ALL_5, '8.3': _ALL_5,
+  '8.4': _NO_DL, '8.5': _NO_DL,
+  '8.6': _AV_RE,
+  '8.7': _ALL_5, '8.8': _ALL_5,
+  // 9.x: Contratos — all 5
+  '9.1': _ALL_5, '9.2': _ALL_5, '9.3': _ALL_5, '9.4': _ALL_5,
+  // 10.x: Obras — no historical_series
+  '10.1': _NO_HS, '10.2': _NO_HS, '10.3': _NO_HS, '10.4': _NO_HS,
+  // 11.x: Planejamento — availability only, except 11.1-11.3/11.5/11.6 (avail+recency)
+  '11.1': _AV_RE, '11.2': _AV_RE, '11.3': _AV_RE,
+  '11.4': _AVAIL,
+  '11.5': _AV_RE, '11.6': _AV_RE,
+  '11.7': _AVAIL, '11.8': _AVAIL, '11.9': _AVAIL, '11.10': _AVAIL,
+  // 12.x: SIC — avail+recency, except 12.4 (avail only)
+  '12.1': _AV_RE, '12.2': _AV_RE, '12.3': _AV_RE,
+  '12.4': _AVAIL,
+  '12.5': _AV_RE, '12.6': _AV_RE, '12.7': _AV_RE, '12.8': _AV_RE, '12.9': _AV_RE,
+  // 13.x: Acessibilidade — availability only
+  '13.1': _AVAIL, '13.2': _AVAIL, '13.3': _AVAIL, '13.4': _AVAIL, '13.5': _AVAIL,
+  // 14.x: Ouvidoria — avail+recency
+  '14.1': _AV_RE, '14.2': _AV_RE, '14.3': _AV_RE,
+  // 15.x: LGPD — availability only
+  '15.1': _AVAIL, '15.2': _AVAIL, '15.3': _AVAIL, '15.4': _AVAIL, '15.5': _AVAIL, '15.6': _AVAIL,
+  // 16-19.x: avail+recency
+  '16.1': _AV_RE, '16.2': _AV_RE, '16.3': _AV_RE, '16.4': _AV_RE,
+  '17.1': _AV_RE, '17.2': _AV_RE,
+  '18.1': _AV_RE, '18.2': _AV_RE, '18.3': _AV_RE, '18.4': _AV_RE, '18.5': _AV_RE,
+  '19.1': _AV_RE, '19.2': _AV_RE,
+  // 20.x: Atividades Legislativo — all 5, except 20.5 (no historical_series)
+  '20.1': _ALL_5, '20.2': _ALL_5, '20.3': _ALL_5, '20.4': _ALL_5,
+  '20.5': _NO_HS,
+  '20.6': _ALL_5, '20.7': _ALL_5, '20.8': _ALL_5, '20.9': _ALL_5, '20.10': _ALL_5, '20.11': _ALL_5,
+}
 
 const DEFAULT_TIMEOUT_MS = 15000
 const EXTENDED_TIMEOUT_MS = 25000
@@ -301,8 +362,8 @@ export function checkRecency(fetchResult: PageFetchResult, criterionCode?: strin
   const dimCode = criterionCode?.split('.')[0]
   let maxDays = 30
   if (dimCode === '11') {
-    // Planejamento: RGF/RREO are quarterly reports
-    maxDays = 90
+    // Planejamento: PPA/LDO/LOA are annual, RGF/RREO quarterly — 365-day window
+    maxDays = 365
   } else if (dimCode === '2') {
     // Informações Institucionais: static content — if page has content, consider current
     const visibleText = stripHtml(fetchResult.html)
@@ -438,9 +499,11 @@ export function scoreVerificationItemsRegex(
   requiredItems?: Record<string, number>,
   criterionCode?: string
 ): VerificationResult[] {
-  const items = requiredItems && Object.keys(requiredItems).length > 0
+  // When requiredItems is explicitly provided (e.g., from auto-pass filtering), use it directly.
+  // Only fall back to CRITERION_VERIFICATION_ITEMS or _ALL_5 when requiredItems is not provided.
+  const items = (requiredItems && Object.keys(requiredItems).length > 0)
     ? requiredItems
-    : { availability: 0.3, recency: 0.3, historical_series: 0.2, downloadable_format: 0.1, search_filter: 0.1 }
+    : (criterionCode && CRITERION_VERIFICATION_ITEMS[criterionCode]) || _ALL_5
 
   const results: VerificationResult[] = []
   for (const [itemName, weight] of Object.entries(items)) {
@@ -460,72 +523,142 @@ export interface VerificationOutput {
   aiTokensOutput: number
 }
 
+// Sub-items that are auto-passed in the Assesi system ONLY when disponibilidade=true.
+// Human experts mark these as true for portals that have real content.
+const ASSESI_AUTO_PASS_ITEMS = new Set(['downloadable_format', 'search_filter'])
+
 export async function scoreVerificationItems(
   fetchResult: PageFetchResult,
   criterionCode: string,
   criterionDescription: string,
   requiredItems?: Record<string, number>,
-  useAI: boolean = true
+  useAI: boolean = true,
+  orientacaoVerificacao?: string
 ): Promise<VerificationOutput> {
-  const items = requiredItems && Object.keys(requiredItems).length > 0
+  // DB items (from cartilha) take priority over hardcoded fallback
+  const items = (requiredItems && Object.keys(requiredItems).length > 0)
     ? requiredItems
-    : { availability: 0.3, recency: 0.3, historical_series: 0.2, downloadable_format: 0.1, search_filter: 0.1 }
+    : CRITERION_VERIFICATION_ITEMS[criterionCode] || _ALL_5
 
   let aiTokensInput = 0
   let aiTokensOutput = 0
 
-  // Try AI verification first
+  // ── PNTP Rule: If page is clearly unavailable, ALL items = 0 immediately ──
+  // No need to call AI or check anything else
+  const pageUnavailable = !fetchResult.html
+    || fetchResult.status === 0
+    || !!fetchResult.error
+    || fetchResult.status >= 400
+    || fetchResult.contentLength < MIN_CONTENT_LENGTH
+
+  if (pageUnavailable) {
+    const reason = fetchResult.error
+      || (fetchResult.status >= 400 ? `HTTP ${fetchResult.status}` : '')
+      || (fetchResult.contentLength < MIN_CONTENT_LENGTH ? `Conteudo insuficiente (${fetchResult.contentLength} chars)` : '')
+      || 'Pagina indisponivel'
+    return {
+      results: Object.entries(items).map(([name, weight]) => ({
+        itemName: name as VerificationResult['itemName'],
+        itemWeight: weight,
+        score: 0,
+        weightedScore: 0,
+        evidence: `Indisponivel: ${reason}`,
+      })),
+      aiTokensInput: 0,
+      aiTokensOutput: 0,
+    }
+  }
+
+  // ── Separate auto-pass items from items that need verification ──
+  const autoPassItems: [string, number][] = []
+  const aiItems: Record<string, number> = {}
+
+  for (const [itemName, weight] of Object.entries(items)) {
+    if (ASSESI_AUTO_PASS_ITEMS.has(itemName)) {
+      autoPassItems.push([itemName, weight])
+    } else {
+      aiItems[itemName] = weight
+    }
+  }
+
+  // If all items are auto-pass only (no availability to check), return immediately
+  if (Object.keys(aiItems).length === 0) {
+    return {
+      results: autoPassItems.map(([name, weight]) => ({
+        itemName: name as VerificationResult['itemName'],
+        itemWeight: weight,
+        score: 1,
+        weightedScore: weight,
+        evidence: 'Auto-aprovado: padrao Assesi',
+      })),
+      aiTokensInput: 0,
+      aiTokensOutput: 0,
+    }
+  }
+
+  // ── AI verification for content-dependent items ──
+  let verificationResults: VerificationResult[] | null = null
+
   if (useAI && fetchResult.html && fetchResult.status === 200) {
     const aiResults = await verifyWithAI(
       fetchResult.html,
       criterionCode,
       criterionDescription,
-      items,
-      fetchResult.url
+      aiItems,
+      fetchResult.url,
+      fetchResult,
+      orientacaoVerificacao
     )
 
     if (aiResults && aiResults.length > 0) {
-      // Extract token usage from first result (attached by ai-verifier)
       const first = aiResults[0] as VerificationResult & { _tokensInput?: number; _tokensOutput?: number }
       aiTokensInput = first._tokensInput || 0
       aiTokensOutput = first._tokensOutput || 0
       delete first._tokensInput
       delete first._tokensOutput
-
-      return { results: aiResults, aiTokensInput, aiTokensOutput }
+      verificationResults = aiResults
+    } else {
+      console.log(`[Scraper] AI verification failed for ${criterionCode}, falling back to regex`)
     }
-
-    console.log(`[Scraper] AI verification failed for ${criterionCode}, falling back to regex`)
   }
 
-  // Fallback to regex checkers
-  const results = scoreVerificationItemsRegex(fetchResult, criterionDescription, items, criterionCode)
-  return { results, aiTokensInput: 0, aiTokensOutput: 0 }
-}
+  // Fallback to regex if AI didn't produce results
+  if (!verificationResults) {
+    verificationResults = scoreVerificationItemsRegex(fetchResult, criterionDescription, aiItems, criterionCode)
+  }
 
-// ── Browser-enhanced page fetching ──────────────────
+  // ── PNTP Rule: If disponibilidade = false, ALL other items = 0 ──
+  // "Se não há informação disponível, não precisa verificar os demais itens"
+  const availResult = verificationResults.find(r => r.itemName === 'availability')
+  const isAvailable = availResult ? availResult.score > 0 : true
 
-export async function fetchPageWithFallback(url: string): Promise<PageFetchResult> {
-  // First try normal HTTP fetch
-  const result = await fetchPage(url)
+  const autoPassResults: VerificationResult[] = autoPassItems.map(([name, weight]) => ({
+    itemName: name as VerificationResult['itemName'],
+    itemWeight: weight,
+    score: isAvailable ? 1 : 0,
+    weightedScore: isAvailable ? weight : 0,
+    evidence: isAvailable
+      ? 'Auto-aprovado: padrao Assesi'
+      : 'Indisponivel: conteudo nao encontrado na pagina',
+  }))
 
-  // If content is too small and URL looks like a JS-heavy site, try browser
-  if (needsBrowserFetch(url, result.contentLength)) {
-    console.log(`[Scraper] Thin content (${result.contentLength} chars) + JS-heavy URL pattern — trying browser fetch: ${url}`)
-    const browserResult = await fetchPageWithBrowser(url)
-
-    // Use browser result only if it got meaningfully more content
-    if (browserResult.contentLength > result.contentLength && browserResult.status !== 0) {
-      // Verify the browser content has actual text, not just expanded HTML/scripts
-      const strippedBrowser = stripHtml(browserResult.html)
-      if (strippedBrowser.length > 500) {
-        console.log(`[Scraper] Browser fetch better: ${browserResult.contentLength} vs ${result.contentLength} chars (${strippedBrowser.length} text chars)`)
-        return browserResult
-      } else {
-        console.log(`[Scraper] Browser fetch larger but no real content (${strippedBrowser.length} text chars) — keeping HTTP result`)
+  if (!isAvailable) {
+    // Override all non-availability items to 0
+    for (const r of verificationResults) {
+      if (r.itemName !== 'availability') {
+        r.score = 0
+        r.weightedScore = 0
+        r.evidence = 'Indisponivel: conteudo nao encontrado na pagina'
       }
     }
   }
 
-  return result
+  return { results: [...verificationResults, ...autoPassResults], aiTokensInput, aiTokensOutput }
+}
+
+// ── Page fetching with fallback ──────────────────
+
+export async function fetchPageWithFallback(url: string): Promise<PageFetchResult> {
+  // HTTP fetch only — browser rendering removed (Phase 3 adds Firecrawl JS actions)
+  return fetchPage(url)
 }
