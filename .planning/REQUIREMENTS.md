@@ -13,7 +13,7 @@ Requirements for milestone v1.1 -- Engine Accuracy v3.1. Each maps to roadmap ph
 - [x] **SCRP-02**: Remover Apify + Playwright + Chromium do projeto (~15MB de dependencias)
 - [x] **SCRP-03**: Firecrawl com waitFor dinamico e actions para sites JS-heavy (SCPIWEB)
 - [x] **SCRP-04**: Geolocalizacao BR no Firecrawl para acesso a portais municipais
-- [ ] **SCRP-05**: Split-fetch: batch para URLs normais, individual com actions para JS-heavy
+- [x] **SCRP-05**: Split-fetch: batch para URLs normais, individual com actions para JS-heavy
 
 ### Analise IA
 
@@ -82,7 +82,7 @@ Deferred to future release. Tracked but not in current roadmap.
 | SCRP-02 | Phase 2 | Complete |
 | SCRP-03 | Phase 3 | Complete |
 | SCRP-04 | Phase 3 | Complete |
-| SCRP-05 | Phase 3 | Pending |
+| SCRP-05 | Phase 3 | Complete |
 | AIVF-01 | Phase 4 | Pending |
 | AIVF-02 | Phase 4 | Pending |
 | AIVF-03 | Phase 4 | Pending |

@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [ ] **Phase 1: Data Pipeline Foundation** - Replace non-enumerable property hacks with typed StructuredPageData interface
 - [ ] **Phase 2: Fetcher Simplification** - Remove Apify, Playwright, and Chromium; simplify to Firecrawl + HTTP fallback
-- [ ] **Phase 3: Firecrawl JS Rendering** - Configure Firecrawl for JS-heavy portals with actions, geolocation, and split-fetch
+- [x] **Phase 3: Firecrawl JS Rendering** - Configure Firecrawl for JS-heavy portals with actions, geolocation, and split-fetch (completed 2026-03-12)
 - [ ] **Phase 4: AI Accuracy Sprint** - Fix all 5 root causes at the verification layer with reformed prompts and auto-pass logic
 - [ ] **Phase 5: Review and Evidence** - Post-analysis review interface with manual overrides and screenshot architecture
 - [ ] **Phase 6: Tutorials and Chatbot** - YouTube tutorial links per pendency type and Assesinho RAG chatbot
@@ -115,7 +115,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 / 6 (5 and 6 can run in p
 |-------|----------------|--------|-----------|
 | 1. Data Pipeline Foundation | 0/1 | Planning complete | - |
 | 2. Fetcher Simplification | 0/1 | Planning complete | - |
-| 3. Firecrawl JS Rendering | 0/2 | Planning complete | - |
+| 3. Firecrawl JS Rendering | 2/2 | Complete   | 2026-03-12 |
 | 4. AI Accuracy Sprint | 0/0 | Not started | - |
 | 5. Review and Evidence | 0/0 | Not started | - |
 | 6. Tutorials and Chatbot | 0/0 | Not started | - |
