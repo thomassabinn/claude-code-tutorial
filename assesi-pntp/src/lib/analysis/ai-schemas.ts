@@ -31,6 +31,26 @@ export const AiVerificationSchema = z.record(z.string(), SubItemResultSchema)
 
 export type AiVerificationResponse = z.infer<typeof AiVerificationSchema>
 
+/**
+ * Extracts and removes the `parecer` key from a raw AI response object
+ * BEFORE Zod validation. This prevents Zod from trying to parse the
+ * parecer string as a SubItemResultSchema object.
+ *
+ * @param raw - The raw parsed JSON object from AI response
+ * @returns The parecer string if present, or undefined
+ */
+export function extractParecerFromRaw(raw: unknown): string | undefined {
+  if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+    const obj = raw as Record<string, unknown>
+    if (typeof obj.parecer === 'string') {
+      const parecer = obj.parecer
+      delete obj.parecer
+      return parecer
+    }
+  }
+  return undefined
+}
+
 // ── Content Analysis Response ────────────────
 
 export const AiAnalysisSchema = z.object({

@@ -42,13 +42,14 @@ export interface VerificationResult {
 
 export interface CriterionAnalysisResult {
   criterionCode: string
-  status: 'conforme' | 'nao_conforme' | 'nao_encontrado' | 'nao_aplicavel' | 'erro'
+  status: 'conforme' | 'nao_conforme' | 'nao_encontrado' | 'nao_aplicavel' | 'erro' | 'revisao_pendente'
   score: number // 0-1
   sourceUrl: string | null
   foundVia: 'dictionary' | 'hybrid' | 'ai_fallback' | 'manual'
   verificationScores: VerificationResult[]
   evidenceNotes: string
   recommendation: string
+  parecer?: string
   pdfUrl?: string
   pdfAnalysisSummary?: string
   pageContentHash?: string
