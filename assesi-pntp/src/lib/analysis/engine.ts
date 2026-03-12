@@ -19,7 +19,6 @@ import { createNotification } from '@/lib/notifications'
 
 export const ENGINE_VERSION = '3.0.0'
 const DELAY_BETWEEN_FETCHES_MS = 500
-const MAX_AI_TOKENS_PER_ANALYSIS = 100_000
 const FIRECRAWL_CREDIT_WARNING_THRESHOLD = 60
 
 // ── Main Entry Point ─────────────────────────────────
@@ -277,10 +276,16 @@ export async function runAnalysis(
     const useFirecrawl = isFirecrawlAvailable() && !config.forceRefreshPages
 
     if (useFirecrawl) {
-      // ── Firecrawl split-fetch: standard (batch) + JS-heavy (individual with actions) ──
-      const standardUrls = uniqueUrls.filter(u => !isJsHeavyUrl(u))
-      const jsHeavyUrls = uniqueUrls.filter(u => isJsHeavyUrl(u))
-      console.log(`[Engine v${ENGINE_VERSION}] URL classification: ${standardUrls.length} standard, ${jsHeavyUrls.length} JS-heavy`)
+      // ── Firecrawl split-fetch: standard (batch) + JS-heavy (individual) + IP:port (HTTP only) ──
+      // IP:port URLs (SCPIWEB self-hosted) can't be resolved by Firecrawl cloud — skip to HTTP fallback
+      const isIpPortUrl = (u: string): boolean => {
+        try { const p = new URL(u); return /^\d+\.\d+\.\d+\.\d+$/.test(p.hostname) && !!p.port } catch { return false }
+      }
+      const ipPortUrls = uniqueUrls.filter(u => isIpPortUrl(u))
+      const firecrawlUrls = uniqueUrls.filter(u => !isIpPortUrl(u))
+      const standardUrls = firecrawlUrls.filter(u => !isJsHeavyUrl(u))
+      const jsHeavyUrls = firecrawlUrls.filter(u => isJsHeavyUrl(u))
+      console.log(`[Engine v${ENGINE_VERSION}] URL classification: ${standardUrls.length} standard, ${jsHeavyUrls.length} JS-heavy, ${ipPortUrls.length} IP:port (HTTP-only)`)
 
       // A. Batch fetch standard URLs
       if (standardUrls.length > 0) {
@@ -355,7 +360,20 @@ export async function runAnalysis(
         }
       }
 
-      // C. HTTP fallback for ALL missed URLs (both standard and JS-heavy)
+      // C. IP:port URLs go straight to HTTP (Firecrawl can't resolve private IPs)
+      if (ipPortUrls.length > 0) {
+        console.log(`[Engine] Fetching ${ipPortUrls.length} IP:port URLs via HTTP (Firecrawl can't resolve)`)
+        for (const url of ipPortUrls) {
+          const result = await fetchPageWithFallback(url)
+          pageCache.set(url, result)
+          creditsBreakdown.http_fallback += 1
+          if (result.status === 200 && !result.error) fetchSuccessCount++
+          else fetchFailCount++
+          await sleep(DELAY_BETWEEN_FETCHES_MS)
+        }
+      }
+
+      // E. HTTP fallback for ALL missed URLs (both standard and JS-heavy)
       const missingUrls = uniqueUrls.filter(u => !pageCache.has(u) || (pageCache.get(u)!.status === 0))
       if (missingUrls.length > 0) {
         console.log(`[Engine] ${missingUrls.length} URLs missed by Firecrawl — fetching via HTTP fallback`)
@@ -369,7 +387,7 @@ export async function runAnalysis(
         }
       }
 
-      // D. Credit logging
+      // F. Credit logging
       firecrawlCreditsUsed = creditsBreakdown.batch + creditsBreakdown.js_heavy
       console.log(`[Engine] Firecrawl credits: ~${firecrawlCreditsUsed} (batch: ${creditsBreakdown.batch}, JS-heavy: ${creditsBreakdown.js_heavy}, HTTP fallback: ${creditsBreakdown.http_fallback})`)
       if (firecrawlCreditsUsed > FIRECRAWL_CREDIT_WARNING_THRESHOLD) {
@@ -442,7 +460,7 @@ export async function runAnalysis(
       })
 
       try {
-        const result = await analyzeCriterion(criterion, urlMap, pageCache, config, totalTokensInput, municipality.portal_url)
+        const result = await analyzeCriterion(criterion, urlMap, pageCache, config, municipality.portal_url)
         if (result.aiTokensInput) totalTokensInput += result.aiTokensInput
         if (result.aiTokensOutput) totalTokensOutput += result.aiTokensOutput
         criteriaResults.push(result)
@@ -463,6 +481,7 @@ export async function runAnalysis(
           pdf_analysis_summary: result.pdfAnalysisSummary || null,
           evidence_notes: result.evidenceNotes,
           recommendation: result.recommendation,
+          parecer: result.parecer || null,
         }
 
         const { data: insertData, error: insertError } = await supabase
@@ -534,6 +553,11 @@ export async function runAnalysis(
       }
     }
 
+    // Cost warning for high token usage
+    if (totalTokensInput > 500_000) {
+      console.warn(`[Engine] High token usage: ${totalTokensInput} input tokens ($${(totalTokensInput * 0.00000025).toFixed(4)})`)
+    }
+
     // 8. Calculate final scores
     await updateProgress(supabase, analysisId, {
       pct: 92, step: 'Calculando pontuacao final...', total: totalCriteria, completed, errors
@@ -584,7 +608,7 @@ export async function runAnalysis(
     })
 
     const failedResults = criteriaResults.filter(r =>
-      r.status === 'nao_conforme' || r.status === 'nao_encontrado'
+      r.status === 'nao_conforme' || r.status === 'nao_encontrado' || r.status === 'revisao_pendente'
     )
 
     const criteriaCodeToId = new Map(scopedCriteria.map(c => [c.code, c.id]))
@@ -688,7 +712,6 @@ async function analyzeCriterion(
   urlMap: Map<string, UrlMapping>,
   pageCache: Map<string, Awaited<ReturnType<typeof fetchPageWithFallback>>>,
   config: AnalysisConfig,
-  tokensUsedSoFar: number = 0,
   portalUrl?: string
 ): Promise<CriterionAnalysisResult> {
   // Auto-pass criteria 1.1-1.4: site/portal existence confirmed by user-provided URL
@@ -734,8 +757,8 @@ async function analyzeCriterion(
     }
   }
 
-  // Score verification items — AI-first with regex fallback
-  const useAI = config.includeAiAnalysis && tokensUsedSoFar < MAX_AI_TOKENS_PER_ANALYSIS
+  // Score verification items — AI-first with revisao_pendente fallback
+  const useAI = config.includeAiAnalysis
   const verification = await scoreVerificationItems(
     fetchResult, criterion.code, criterion.description, criterion.verification_items, useAI, criterion.orientacao_verificacao
   )
@@ -746,8 +769,7 @@ async function analyzeCriterion(
   let pdfAnalysisSummary: string | undefined
 
   // Extra AI analysis for PDF criteria (separate from verification)
-  if (criterion.requires_pdf && config.includeAiAnalysis && fetchResult.html &&
-      (tokensUsedSoFar + aiTokensInput) < MAX_AI_TOKENS_PER_ANALYSIS) {
+  if (criterion.requires_pdf && config.includeAiAnalysis && fetchResult.html) {
     const aiResult = await analyzeWithAI(
       fetchResult.html.replace(/<[^>]+>/g, ' ').substring(0, 8000),
       criterion.code,

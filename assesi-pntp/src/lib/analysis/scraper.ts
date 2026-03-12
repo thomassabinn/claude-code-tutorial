@@ -483,7 +483,8 @@ export function checkSearchFilter(fetchResult: PageFetchResult): VerificationRes
   return { itemName: 'search_filter', itemWeight: weight, score: 0, weightedScore: 0, evidence: 'Sem mecanismo de busca/filtro' }
 }
 
-// ── Score verification items — Regex fallback ────────
+// ── Score verification items — Regex checkers ────────
+// Regex checkers kept for backward compatibility (eval system) but no longer called from main pipeline
 
 const checkerMap: Record<string, (fetchResult: PageFetchResult, desc: string, weight: number, criterionCode?: string) => VerificationResult> = {
   availability: (fr, desc, w) => { const r = checkAvailability(fr, desc); r.itemWeight = w; r.weightedScore = r.score * w; return r },
@@ -515,7 +516,7 @@ export function scoreVerificationItemsRegex(
   return results
 }
 
-// ── Score verification items — AI-first with regex fallback ────────
+// ── Score verification items — AI-first with revisao_pendente fallback ────────
 
 export interface VerificationOutput {
   results: VerificationResult[]
@@ -525,6 +526,7 @@ export interface VerificationOutput {
 
 // Sub-items that are auto-passed in the Assesi system ONLY when disponibilidade=true.
 // Human experts mark these as true for portals that have real content.
+// downloadable_format = gravacao_de_relatorio in PNTP terminology
 const ASSESI_AUTO_PASS_ITEMS = new Set(['downloadable_format', 'search_filter'])
 
 export async function scoreVerificationItems(
@@ -618,13 +620,19 @@ export async function scoreVerificationItems(
       delete first._tokensOutput
       verificationResults = aiResults
     } else {
-      console.log(`[Scraper] AI verification failed for ${criterionCode}, falling back to regex`)
+      console.warn(`[Scraper] AI verification failed for ${criterionCode}, marking as revisao_pendente`)
     }
   }
 
-  // Fallback to regex if AI didn't produce results
+  // AI failure or AI disabled -- mark as revisao_pendente (score=0 until manual review)
   if (!verificationResults) {
-    verificationResults = scoreVerificationItemsRegex(fetchResult, criterionDescription, aiItems, criterionCode)
+    verificationResults = Object.entries(aiItems).map(([name, weight]) => ({
+      itemName: name as VerificationResult['itemName'],
+      itemWeight: weight,
+      score: 0,
+      weightedScore: 0,
+      evidence: '[REVISAO] IA nao conseguiu verificar -- revisao manual necessaria',
+    }))
   }
 
   // ── PNTP Rule: If disponibilidade = false, ALL other items = 0 ──

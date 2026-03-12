@@ -18,11 +18,15 @@ export function calculateCriterionScore(verificationScores: VerificationResult[]
 export function determineCriterionStatus(
   verificationScores: VerificationResult[],
   hasUrl: boolean
-): 'conforme' | 'nao_conforme' | 'nao_encontrado' {
+): 'conforme' | 'nao_conforme' | 'nao_encontrado' | 'revisao_pendente' {
   if (!hasUrl) return 'nao_encontrado'
   // Binary: conforme only if ALL required sub-items pass
   const allPassed = verificationScores.length > 0 && verificationScores.every(v => v.score >= 1)
-  return allPassed ? 'conforme' : 'nao_conforme'
+  if (allPassed) return 'conforme'
+  // If any verification result has [REVISAO] tag, it means AI failed -- needs manual review
+  const hasRevisao = verificationScores.some(v => v.evidence.includes('[REVISAO]'))
+  if (hasRevisao) return 'revisao_pendente'
+  return 'nao_conforme'
 }
 
 // ── Per-Dimension Scoring ────────────────────────────
@@ -81,10 +85,14 @@ export function calculateOverallScore(dimensionScores: Record<string, DimensionS
 // ── Seal Determination ───────────────────────────────
 
 export function determineSeal(overallScore: number, essentialsMet: number, essentialsTotal: number): SealLevel {
-  if (overallScore >= 90 && essentialsMet >= essentialsTotal) return 'diamante'
-  if (overallScore >= 70 && essentialsMet >= essentialsTotal) return 'ouro'
-  if (overallScore >= 50 && essentialsMet >= Math.min(8, essentialsTotal)) return 'prata'
-  if (overallScore >= 30) return 'bronze'
+  const allEssentials = essentialsMet >= essentialsTotal
+  if (overallScore >= 95 && allEssentials) return 'diamante'
+  if (overallScore >= 85 && allEssentials) return 'ouro'
+  if (overallScore >= 75 && allEssentials) return 'prata'
+  if (overallScore >= 75) return 'elevado'        // ≥75 but missing some essentials
+  if (overallScore >= 50) return 'intermediario'
+  if (overallScore >= 30) return 'basico'
+  if (overallScore >= 1) return 'inicial'
   return 'inexistente'
 }
 
