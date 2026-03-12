@@ -1,45 +1,45 @@
 # Requirements: Assesi PNTP
 
 **Defined:** 2026-03-12
-**Core Value:** A análise automatizada deve ser tão precisa quanto um avaliador humano do TCE/Atricon
+**Core Value:** A analise automatizada deve ser tao precisa quanto um avaliador humano do TCE/Atricon
 
 ## v1.1 Requirements
 
-Requirements for milestone v1.1 — Engine Accuracy v3.1. Each maps to roadmap phases.
+Requirements for milestone v1.1 -- Engine Accuracy v3.1. Each maps to roadmap phases.
 
 ### Scraping
 
-- [ ] **SCRP-01**: Firecrawl como scraper único com typed StructuredPageData (substituir non-enumerable properties)
-- [ ] **SCRP-02**: Remover Apify + Playwright + Chromium do projeto (~15MB de dependências)
-- [ ] **SCRP-03**: Firecrawl com waitFor dinâmico e actions para sites JS-heavy (SCPIWEB)
-- [ ] **SCRP-04**: Geolocalização BR no Firecrawl para acesso a portais municipais
+- [ ] **SCRP-01**: Firecrawl como scraper unico com typed StructuredPageData (substituir non-enumerable properties)
+- [ ] **SCRP-02**: Remover Apify + Playwright + Chromium do projeto (~15MB de dependencias)
+- [ ] **SCRP-03**: Firecrawl com waitFor dinamico e actions para sites JS-heavy (SCPIWEB)
+- [ ] **SCRP-04**: Geolocalizacao BR no Firecrawl para acesso a portais municipais
 - [ ] **SCRP-05**: Split-fetch: batch para URLs normais, individual com actions para JS-heavy
 
-### Análise IA
+### Analise IA
 
 - [ ] **AIVF-01**: Expandir orientacao_verificacao de 1500 para 3000+ chars no prompt da IA
-- [ ] **AIVF-02**: Remover cap de 100k tokens — IA roda em todos os critérios sem fallback pra regex
-- [ ] **AIVF-03**: Auto-pass incondicional para gravacao_de_relatorio e downloadable_format (sem verificação)
-- [ ] **AIVF-04**: Pareceres personalizados por critério (IA gera texto específico ao problema, não template genérico)
+- [ ] **AIVF-02**: Remover cap de 100k tokens -- IA roda em todos os criterios sem fallback pra regex
+- [ ] **AIVF-03**: Auto-pass incondicional para gravacao_de_relatorio e downloadable_format (sem verificacao)
+- [ ] **AIVF-04**: Pareceres personalizados por criterio (IA gera texto especifico ao problema, nao template generico)
 
-### Revisão Pós-Análise
+### Revisao Pos-Analise
 
-- [ ] **REVW-01**: Interface de revisão onde admin/funcionário Assesi edita resultados após análise da IA
-- [ ] **REVW-02**: Edição de URLs mapeadas por critério na interface de revisão
-- [ ] **REVW-03**: Checkbox para marcar/desmarcar conformidade de cada critério manualmente
-- [ ] **REVW-04**: Seleção e agrupamento de tópicos/dimensões na revisão (inspirado no Avalia Atricon)
+- [ ] **REVW-01**: Interface de revisao onde admin/funcionario Assesi edita resultados apos analise da IA
+- [ ] **REVW-02**: Edicao de URLs mapeadas por criterio na interface de revisao
+- [ ] **REVW-03**: Checkbox para marcar/desmarcar conformidade de cada criterio manualmente
+- [ ] **REVW-04**: Selecao e agrupamento de topicos/dimensoes na revisao (inspirado no Avalia Atricon)
 
 ### Tutoriais
 
-- [ ] **TUTR-01**: Admin/funcionário Assesi cadastra links de vídeo YouTube por tipo de pendência
-- [ ] **TUTR-02**: Gestor municipal vê link do tutorial relevante ao visualizar cada pendência
+- [ ] **TUTR-01**: Admin/funcionario Assesi cadastra links de video YouTube por tipo de pendencia
+- [ ] **TUTR-02**: Gestor municipal ve link do tutorial relevante ao visualizar cada pendencia
 
 ### Chatbot Assesinho
 
 - [ ] **CHAT-01**: Chatbot RAG com conhecimento da cartilha PNTP 2025 (JSON completo)
-- [ ] **CHAT-02**: Assesinho conhece funcionalidades do sistema Assesi e guia o gestor a resolver pendências
-- [ ] **CHAT-03**: Custo baixo de tokens (Claude Haiku + busca por trechos relevantes, não contexto inteiro)
-- [ ] **CHAT-04**: Admin pode alimentar base de conhecimento do Assesinho com novos conteúdos
+- [ ] **CHAT-02**: Assesinho conhece funcionalidades do sistema Assesi e guia o gestor a resolver pendencias
+- [ ] **CHAT-03**: Custo baixo de tokens (Claude Haiku + busca por trechos relevantes, nao contexto inteiro)
+- [ ] **CHAT-04**: Admin pode alimentar base de conhecimento do Assesinho com novos conteudos
 
 ### Screenshots
 
@@ -49,61 +49,61 @@ Requirements for milestone v1.1 — Engine Accuracy v3.1. Each maps to roadmap p
 
 Deferred to future release. Tracked but not in current roadmap.
 
-### Screenshots Avançados
+### Screenshots Avancados
 
-- **SCRN-02**: Captura automática de screenshots durante análise com retângulo vermelho nas pendências
-- **SCRN-03**: Screenshots salvos no Supabase Storage e embutidos nos relatórios PDF
+- **SCRN-02**: Captura automatica de screenshots durante analise com retangulo vermelho nas pendencias
+- **SCRN-03**: Screenshots salvos no Supabase Storage e embutidos nos relatorios PDF
 
-### Relatórios Avançados
+### Relatorios Avancados
 
-- **REPT-01**: Comparativo entre análises (evolução temporal do município)
-- **REPT-02**: Relatório consolidado multi-município para o TCE
+- **REPT-01**: Comparativo entre analises (evolucao temporal do municipio)
+- **REPT-02**: Relatorio consolidado multi-municipio para o TCE
 
-### Assesinho Avançado
+### Assesinho Avancado
 
-- **CHAT-05**: Assesinho sugere ações específicas baseado nos resultados da última análise do município
-- **CHAT-06**: Histórico de conversas do gestor com o Assesinho
+- **CHAT-05**: Assesinho sugere acoes especificas baseado nos resultados da ultima analise do municipio
+- **CHAT-06**: Historico de conversas do gestor com o Assesinho
 
 ## Out of Scope
 
 | Feature | Reason |
 |---------|--------|
 | Mobile app | Web-first, mobile depois |
-| Real-time chat entre gestores | Não é core — foco em auditoria |
-| Multi-tenant (múltiplos TCEs simultâneos) | Foco em um TCE primeiro |
-| Treinar modelo de IA customizado | RAG com Haiku é mais barato e preciso para este caso |
+| Real-time chat entre gestores | Nao e core -- foco em auditoria |
+| Multi-tenant (multiplos TCEs simultaneos) | Foco em um TCE primeiro |
+| Treinar modelo de IA customizado | RAG com Haiku e mais barato e preciso para este caso |
 | OAuth / login social | Email/password suficiente para v1 |
 
 ## Traceability
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| SCRP-01 | — | Pending |
-| SCRP-02 | — | Pending |
-| SCRP-03 | — | Pending |
-| SCRP-04 | — | Pending |
-| SCRP-05 | — | Pending |
-| AIVF-01 | — | Pending |
-| AIVF-02 | — | Pending |
-| AIVF-03 | — | Pending |
-| AIVF-04 | — | Pending |
-| REVW-01 | — | Pending |
-| REVW-02 | — | Pending |
-| REVW-03 | — | Pending |
-| REVW-04 | — | Pending |
-| TUTR-01 | — | Pending |
-| TUTR-02 | — | Pending |
-| CHAT-01 | — | Pending |
-| CHAT-02 | — | Pending |
-| CHAT-03 | — | Pending |
-| CHAT-04 | — | Pending |
-| SCRN-01 | — | Pending |
+| SCRP-01 | Phase 1 | Pending |
+| SCRP-02 | Phase 2 | Pending |
+| SCRP-03 | Phase 3 | Pending |
+| SCRP-04 | Phase 3 | Pending |
+| SCRP-05 | Phase 3 | Pending |
+| AIVF-01 | Phase 4 | Pending |
+| AIVF-02 | Phase 4 | Pending |
+| AIVF-03 | Phase 4 | Pending |
+| AIVF-04 | Phase 4 | Pending |
+| REVW-01 | Phase 5 | Pending |
+| REVW-02 | Phase 5 | Pending |
+| REVW-03 | Phase 5 | Pending |
+| REVW-04 | Phase 5 | Pending |
+| TUTR-01 | Phase 6 | Pending |
+| TUTR-02 | Phase 6 | Pending |
+| CHAT-01 | Phase 6 | Pending |
+| CHAT-02 | Phase 6 | Pending |
+| CHAT-03 | Phase 6 | Pending |
+| CHAT-04 | Phase 6 | Pending |
+| SCRN-01 | Phase 5 | Pending |
 
 **Coverage:**
 - v1.1 requirements: 20 total
-- Mapped to phases: 0
-- Unmapped: 20 ⚠️
+- Mapped to phases: 20
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-03-12*
-*Last updated: 2026-03-12 after initial definition*
+*Last updated: 2026-03-12 after roadmap creation*
