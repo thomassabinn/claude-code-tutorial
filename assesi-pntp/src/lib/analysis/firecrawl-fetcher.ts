@@ -10,6 +10,62 @@ import type { PageFetchResult } from './types'
 const FIRECRAWL_BATCH_SIZE = 80
 const FIRECRAWL_POLL_INTERVAL = 2000 // ms
 
+// JS-heavy portal systems that require actions (wait + scroll) to render content
+const JS_HEAVY_PATTERNS = /scpiweb|e-cidade|ecidade|betha|fiorilli|ipm/i
+
+/** BR geolocation for all Firecrawl requests — ensures pages render in pt-BR */
+export const BR_LOCATION = { country: 'BR', languages: ['pt-BR'] } as const
+
+/**
+ * Check if a URL belongs to a known JS-heavy portal system.
+ * These portals require extended wait times and scroll actions to render data tables.
+ * Matches known system names in URL AND IP:port patterns (common for SCPIWEB installs).
+ */
+export function isJsHeavyUrl(url: string): boolean {
+  // Check known JS-heavy system patterns in URL path/hostname
+  if (JS_HEAVY_PATTERNS.test(url)) {
+    return true
+  }
+
+  // Check IP:port pattern (common for SCPIWEB and similar self-hosted systems)
+  try {
+    const parsed = new URL(url)
+    const isIpAddress = /^\d+\.\d+\.\d+\.\d+$/.test(parsed.hostname)
+    if (isIpAddress && parsed.port) {
+      return true
+    }
+  } catch {
+    // Invalid URL — not JS-heavy
+  }
+
+  return false
+}
+
+/**
+ * Validate that JS-heavy page content was actually rendered (not empty boilerplate).
+ * Checks for: tables with data rows, Brazilian currency/date patterns in longer content.
+ * Returns false if content appears to be unrendered (no tables, no data patterns, short text).
+ */
+export function validateJsHeavyContent(markdown: string): boolean {
+  // Check for markdown tables with data rows
+  const tables = extractTablesFromMarkdown(markdown)
+  const hasTablesWithData = tables.some(t => t.rows.length > 0)
+  if (hasTablesWithData) {
+    return true
+  }
+
+  // For longer content, check for Brazilian data patterns (dates, currency, formatted numbers)
+  if (markdown.length > 500) {
+    const brDataPattern = /\d{2}\/\d{2}\/\d{4}|R\$\s*[\d.,]+|\d+\.\d{3}[.,]\d{2}/i
+    if (brDataPattern.test(markdown)) {
+      return true
+    }
+  }
+
+  // Short content without tables or data patterns = likely unrendered boilerplate
+  return false
+}
+
 export interface FirecrawlPageData {
   url: string
   markdown: string
