@@ -522,6 +522,7 @@ export interface VerificationOutput {
   results: VerificationResult[]
   aiTokensInput: number
   aiTokensOutput: number
+  parecer?: string  // AI-generated assessment per criterion
 }
 
 // Sub-items that are auto-passed in the Assesi system ONLY when disponibilidade=true.
@@ -544,6 +545,7 @@ export async function scoreVerificationItems(
 
   let aiTokensInput = 0
   let aiTokensOutput = 0
+  let parecer: string | undefined
 
   // ── PNTP Rule: If page is clearly unavailable, ALL items = 0 immediately ──
   // No need to call AI or check anything else
@@ -568,6 +570,7 @@ export async function scoreVerificationItems(
       })),
       aiTokensInput: 0,
       aiTokensOutput: 0,
+      parecer: 'Pagina indisponivel -- nao foi possivel verificar o criterio.',
     }
   }
 
@@ -602,7 +605,7 @@ export async function scoreVerificationItems(
   let verificationResults: VerificationResult[] | null = null
 
   if (useAI && fetchResult.html && fetchResult.status === 200) {
-    const aiResults = await verifyWithAI(
+    const aiResponse = await verifyWithAI(
       fetchResult.html,
       criterionCode,
       criterionDescription,
@@ -612,13 +615,14 @@ export async function scoreVerificationItems(
       orientacaoVerificacao
     )
 
-    if (aiResults && aiResults.length > 0) {
-      const first = aiResults[0] as VerificationResult & { _tokensInput?: number; _tokensOutput?: number }
+    if (aiResponse && aiResponse.results.length > 0) {
+      const first = aiResponse.results[0] as VerificationResult & { _tokensInput?: number; _tokensOutput?: number }
       aiTokensInput = first._tokensInput || 0
       aiTokensOutput = first._tokensOutput || 0
       delete first._tokensInput
       delete first._tokensOutput
-      verificationResults = aiResults
+      verificationResults = aiResponse.results
+      parecer = aiResponse.parecer
     } else {
       console.warn(`[Scraper] AI verification failed for ${criterionCode}, marking as revisao_pendente`)
     }
@@ -633,6 +637,7 @@ export async function scoreVerificationItems(
       weightedScore: 0,
       evidence: '[REVISAO] IA nao conseguiu verificar -- revisao manual necessaria',
     }))
+    parecer = '[REVISAO] Verificacao automatica nao foi possivel. Revisao manual necessaria pela equipe Assesi.'
   }
 
   // ── PNTP Rule: If disponibilidade = false, ALL other items = 0 ──
@@ -661,7 +666,7 @@ export async function scoreVerificationItems(
     }
   }
 
-  return { results: [...verificationResults, ...autoPassResults], aiTokensInput, aiTokensOutput }
+  return { results: [...verificationResults, ...autoPassResults], aiTokensInput, aiTokensOutput, parecer }
 }
 
 // ── Page fetching with fallback ──────────────────

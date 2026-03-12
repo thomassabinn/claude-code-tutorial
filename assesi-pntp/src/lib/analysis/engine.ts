@@ -731,6 +731,7 @@ async function analyzeCriterion(
       sourceUrl, foundVia: 'dictionary', verificationScores,
       evidenceNotes: 'Auto-aprovado: URL do portal fornecida pelo usuario',
       recommendation: 'Criterio atendido.',
+      parecer: 'Em conformidade.',
     }
   }
 
@@ -743,6 +744,7 @@ async function analyzeCriterion(
       sourceUrl: null, foundVia: 'dictionary', verificationScores: [],
       evidenceNotes: 'Nenhuma URL mapeada para este criterio',
       recommendation: 'Mapear a URL correspondente no Dicionario de URLs',
+      parecer: 'Nenhuma URL mapeada para este criterio. Mapear a URL correspondente no Dicionario de URLs.',
     }
   }
 
@@ -763,6 +765,7 @@ async function analyzeCriterion(
     fetchResult, criterion.code, criterion.description, criterion.verification_items, useAI, criterion.orientacao_verificacao
   )
   const verificationScores = verification.results
+  let parecer = verification.parecer
   let score = calculateCriterionScore(verificationScores)
   let aiTokensInput = verification.aiTokensInput
   let aiTokensOutput = verification.aiTokensOutput
@@ -801,6 +804,7 @@ async function analyzeCriterion(
     verificationScores,
     evidenceNotes: verificationScores.map(v => `${v.itemName}: ${v.evidence}`).join(' | '),
     recommendation,
+    parecer,
     pdfUrl: criterion.requires_pdf ? mapping.url : undefined,
     pdfAnalysisSummary,
     pageContentHash: fetchResult.html ? hashContent(fetchResult.html) : undefined,
