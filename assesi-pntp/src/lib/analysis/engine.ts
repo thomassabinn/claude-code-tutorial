@@ -492,19 +492,36 @@ export async function runAnalysis(
 
         if (insertError) {
           console.error(`[Engine] DB INSERT FAILED for ${criterion.code}:`, insertError.message, insertError.details, insertError.hint)
-          // Retry once after 500ms
-          await sleep(500)
-          const { data: retryData, error: retryError } = await supabase
-            .from('analysis_criteria_results')
-            .insert(insertPayload)
-            .select('id')
-            .single()
-          if (retryError) {
-            console.error(`[Engine] DB INSERT RETRY FAILED for ${criterion.code}:`, retryError.message)
-            errors++
+          // If the error is about a missing column (e.g., parecer not yet migrated), retry without it
+          if (insertError.message?.includes('parecer')) {
+            const { parecer: _dropped, ...payloadWithoutParecer } = insertPayload
+            const { data: retryData, error: retryError } = await supabase
+              .from('analysis_criteria_results')
+              .insert(payloadWithoutParecer)
+              .select('id')
+              .single()
+            if (retryError) {
+              console.error(`[Engine] DB INSERT RETRY (no parecer) FAILED for ${criterion.code}:`, retryError.message)
+              errors++
+            } else {
+              storedResult = retryData
+              console.log(`[Engine] DB INSERT OK (without parecer) for ${criterion.code}`)
+            }
           } else {
-            storedResult = retryData
-            console.log(`[Engine] DB INSERT RETRY OK for ${criterion.code}`)
+            // Retry once after 500ms for other errors
+            await sleep(500)
+            const { data: retryData, error: retryError } = await supabase
+              .from('analysis_criteria_results')
+              .insert(insertPayload)
+              .select('id')
+              .single()
+            if (retryError) {
+              console.error(`[Engine] DB INSERT RETRY FAILED for ${criterion.code}:`, retryError.message)
+              errors++
+            } else {
+              storedResult = retryData
+              console.log(`[Engine] DB INSERT RETRY OK for ${criterion.code}`)
+            }
           }
         } else {
           storedResult = insertData
