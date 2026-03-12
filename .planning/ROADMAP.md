@@ -29,10 +29,10 @@ Decimal phases appear between their surrounding integers in numeric order.
   1. PageFetchResult carries an enumerable `structuredData` field that survives JSON.stringify, DB caching, and object spread
   2. AI verifier receives structured data (tables, metadata) from cached pages identically to fresh fetches
   3. Running `npm run eval` produces results at least equal to current baseline (no regression from data migration)
-**Plans**: TBD
+**Plans**: 1 plan
 
 Plans:
-- [ ] 01-01: TBD
+- [ ] 01-01-PLAN.md -- Define StructuredPageData interface, migrate fetchers/engine/verifier, add DB JSONB column, validate no eval regression
 
 ### Phase 2: Fetcher Simplification
 **Goal**: The engine uses only Firecrawl (cloud) or HTTP (fallback) to fetch pages, with no Apify/Playwright code remaining
@@ -112,7 +112,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 / 6 (5 and 6 can run in p
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Data Pipeline Foundation | 0/0 | Not started | - |
+| 1. Data Pipeline Foundation | 0/1 | Planning complete | - |
 | 2. Fetcher Simplification | 0/0 | Not started | - |
 | 3. Firecrawl JS Rendering | 0/0 | Not started | - |
 | 4. AI Accuracy Sprint | 0/0 | Not started | - |
