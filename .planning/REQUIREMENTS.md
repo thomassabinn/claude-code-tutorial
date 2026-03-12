@@ -10,7 +10,7 @@ Requirements for milestone v1.1 -- Engine Accuracy v3.1. Each maps to roadmap ph
 ### Scraping
 
 - [x] **SCRP-01**: Firecrawl como scraper unico com typed StructuredPageData (substituir non-enumerable properties)
-- [ ] **SCRP-02**: Remover Apify + Playwright + Chromium do projeto (~15MB de dependencias)
+- [x] **SCRP-02**: Remover Apify + Playwright + Chromium do projeto (~15MB de dependencias)
 - [ ] **SCRP-03**: Firecrawl com waitFor dinamico e actions para sites JS-heavy (SCPIWEB)
 - [ ] **SCRP-04**: Geolocalizacao BR no Firecrawl para acesso a portais municipais
 - [ ] **SCRP-05**: Split-fetch: batch para URLs normais, individual com actions para JS-heavy
@@ -79,7 +79,7 @@ Deferred to future release. Tracked but not in current roadmap.
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | SCRP-01 | Phase 1 | Complete |
-| SCRP-02 | Phase 2 | Pending |
+| SCRP-02 | Phase 2 | Complete |
 | SCRP-03 | Phase 3 | Pending |
 | SCRP-04 | Phase 3 | Pending |
 | SCRP-05 | Phase 3 | Pending |
