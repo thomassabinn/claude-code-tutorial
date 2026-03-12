@@ -9,14 +9,17 @@
 // 5. Store results + create Kanban fix cards
 
 import type { SupabaseClient } from '@supabase/supabase-js'
-import type { AnalysisConfig, AnalysisProgress, CriterionAnalysisResult, PNTPCriterion, UrlMapping } from './types'
+import type { AnalysisConfig, AnalysisProgress, CriterionAnalysisResult, PageFetchResult, PNTPCriterion, UrlMapping } from './types'
 import { fetchPageWithFallback, scoreVerificationItems, hashContent } from './scraper'
+import { needsBrowserFetch } from './browser-fetcher'
+import { fetchPagesWithApify, isApifyAvailable } from './apify-fetcher'
+import { fetchPagesWithFirecrawl, isFirecrawlAvailable } from './firecrawl-fetcher'
 import { calculateCriterionScore, determineCriterionStatus, compileFinalResult } from './scorer'
 import { analyzeWithAI } from './ai-analyzer'
-import { crawlPortal, suggestMappings, suggestMappingsWithAI, generateFallbackUrls, CRITERION_PATHS } from './crawler'
+import { crawlPortal, suggestMappings, suggestMappingsWithAI, generateFallbackUrls, CRITERION_PATHS, isBlockedDomain } from './crawler'
 import { createNotification } from '@/lib/notifications'
 
-export const ENGINE_VERSION = '2.0.0'
+export const ENGINE_VERSION = '3.0.0'
 const DELAY_BETWEEN_FETCHES_MS = 500
 const MAX_AI_TOKENS_PER_ANALYSIS = 100_000
 
@@ -53,7 +56,7 @@ export async function runAnalysis(
     // 3. Load applicable criteria
     const { data: allCriteria, error: criteriaError } = await supabase
       .from('pntp_criteria')
-      .select('id, code, description, classification, criterion_weight, dimension, dimension_weight, applies_to, requires_pdf, verification_items, is_screenshottable, screenshot_selector, screenshot_target')
+      .select('id, code, description, classification, criterion_weight, dimension, dimension_weight, applies_to, requires_pdf, verification_items, is_screenshottable, screenshot_selector, screenshot_target, base_legal, orientacao_verificacao, atualidade_detalhe, dimension_numero')
       .order('sort_order')
 
     if (criteriaError) console.error(`[Engine] Criteria load error:`, criteriaError.message)
@@ -182,9 +185,24 @@ export async function runAnalysis(
         for (const [code, mapping] of urlMap.entries()) {
           if (!mapping.id.startsWith('auto_')) continue // Only check auto-discovered
           const knownPaths = CRITERION_PATHS[code]
-          if (!knownPaths || knownPaths.length === 0) continue
 
           try {
+            // First: reject blocked domains (atricon, radardatransparencia, etc.)
+            if (isBlockedDomain(mapping.url, code)) {
+              if (knownPaths && knownPaths.length > 0) {
+                const newUrl = origin + knownPaths[0]
+                console.log(`[Engine] Override blocked domain for ${code}: ${mapping.url} → ${newUrl}`)
+                urlMap.set(code, { ...mapping, url: newUrl })
+              } else {
+                console.log(`[Engine] Removing blocked domain URL for ${code}: ${mapping.url}`)
+                urlMap.delete(code)
+              }
+              overrideCount++
+              continue
+            }
+
+            if (!knownPaths || knownPaths.length === 0) continue
+
             const urlPath = new URL(mapping.url).pathname.toLowerCase()
             const matchesKnown = knownPaths.some(p => urlPath.includes(p.replace(/^\//, '')))
 
@@ -247,47 +265,156 @@ export async function runAnalysis(
     // 6. Group criteria by URL to avoid redundant fetches
     const urlGroups = groupByUrl(scopedCriteria, urlMap)
 
-    // 7. Fetch unique URLs and cache
-    const pageCache = new Map<string, Awaited<ReturnType<typeof fetchPageWithFallback>>>()
+    // 7. Fetch unique URLs — Apify batch (preferred) or sequential HTTP fallback
+    const pageCache = new Map<string, PageFetchResult>()
     const uniqueUrls = [...new Set(Array.from(urlMap.values()).map(m => m.url))]
 
-    console.log(`[Engine] Fetching ${uniqueUrls.length} unique URLs...`)
+    console.log(`[Engine v${ENGINE_VERSION}] Fetching ${uniqueUrls.length} unique URLs...`)
     let fetchSuccessCount = 0
     let fetchFailCount = 0
 
-    for (let i = 0; i < uniqueUrls.length; i++) {
-      const url = uniqueUrls[i]
-      const pct = 5 + Math.round((i / uniqueUrls.length) * 30)
+    const useFirecrawl = isFirecrawlAvailable() && !config.forceRefreshPages
+    const useApify = !useFirecrawl && isApifyAvailable() && !config.forceRefreshPages
+
+    if (useFirecrawl) {
+      // ── Firecrawl batch fetch (cloud) — preferred ──
       await updateProgress(supabase, analysisId, {
-        pct, step: `Buscando pagina ${i + 1}/${uniqueUrls.length}...`, total: totalCriteria, completed: 0, errors: 0
+        pct: 5, step: `Buscando ${uniqueUrls.length} paginas via Firecrawl (cloud)...`, total: totalCriteria, completed: 0, errors: 0
       })
 
-      const result = await fetchPageWithFallback(url)
-      pageCache.set(url, result)
+      console.log(`[Engine] Using Firecrawl cloud scraping for ${uniqueUrls.length} URLs`)
+      const firecrawlResults = await fetchPagesWithFirecrawl(uniqueUrls)
 
-      if (result.status === 200 && !result.error) {
-        fetchSuccessCount++
-      } else {
-        fetchFailCount++
-        console.warn(`[Engine] Fetch FAILED: ${url} → status=${result.status}, error=${result.error || 'HTTP ' + result.status}`)
+      if (firecrawlResults.size > 0) {
+        for (const [url, result] of firecrawlResults) {
+          pageCache.set(url, result)
+          if (result.status === 200 && !result.error) {
+            fetchSuccessCount++
+          } else {
+            fetchFailCount++
+          }
+
+          // Cache in DB
+          if (result.html && result.status === 200) {
+            try {
+              await supabase.from('cached_pages').upsert({
+                municipality_id: config.municipalityId,
+                url,
+                content_hash: hashContent(result.html),
+                html_snapshot: result.html.substring(0, 500000),
+                cached_at: new Date().toISOString(),
+                structured_data: result.structuredData || null,
+              }, { onConflict: 'municipality_id,url' })
+            } catch { /* ignore cache errors */ }
+          }
+        }
+        console.log(`[Engine] Firecrawl batch: ${fetchSuccessCount} OK, ${fetchFailCount} failed`)
       }
 
-      // Cache in DB
-      if (result.html && result.status === 200) {
-        try {
-          await supabase.from('cached_pages').upsert({
-            municipality_id: config.municipalityId,
-            url: url,
-            content_hash: hashContent(result.html),
-            html_snapshot: result.html.substring(0, 500000),
-            cached_at: new Date().toISOString(),
-          }, { onConflict: 'municipality_id,url' })
-        } catch { /* ignore cache errors */ }
+      // Fetch any URLs that Firecrawl missed via HTTP fallback
+      const missingUrls = uniqueUrls.filter(u => !pageCache.has(u) || (pageCache.get(u)!.status === 0))
+      if (missingUrls.length > 0) {
+        console.log(`[Engine] Firecrawl missed ${missingUrls.length} URLs — fetching via HTTP fallback`)
+        for (const url of missingUrls) {
+          const result = await fetchPageWithFallback(url)
+          pageCache.set(url, result)
+          if (result.status === 200 && !result.error) fetchSuccessCount++
+          else fetchFailCount++
+          await sleep(DELAY_BETWEEN_FETCHES_MS)
+        }
+      }
+    } else if (useApify) {
+      // ── Apify batch fetch (cloud) ──
+      await updateProgress(supabase, analysisId, {
+        pct: 5, step: `Buscando ${uniqueUrls.length} paginas via Apify (cloud)...`, total: totalCriteria, completed: 0, errors: 0
+      })
+
+      console.log(`[Engine] Using Apify cloud scraping for ${uniqueUrls.length} URLs`)
+      const apifyResults = await fetchPagesWithApify(uniqueUrls)
+
+      if (apifyResults.size > 0) {
+        for (const [url, result] of apifyResults) {
+          pageCache.set(url, result)
+          if (result.status === 200 && !result.error) {
+            fetchSuccessCount++
+          } else {
+            fetchFailCount++
+          }
+
+          // Cache in DB
+          if (result.html && result.status === 200) {
+            try {
+              await supabase.from('cached_pages').upsert({
+                municipality_id: config.municipalityId,
+                url,
+                content_hash: hashContent(result.html),
+                html_snapshot: result.html.substring(0, 500000),
+                cached_at: new Date().toISOString(),
+                structured_data: result.structuredData || null,
+              }, { onConflict: 'municipality_id,url' })
+            } catch { /* ignore cache errors */ }
+          }
+        }
+        console.log(`[Engine] Apify batch: ${fetchSuccessCount} OK, ${fetchFailCount} failed`)
       }
 
-      // Rate limit
-      if (i < uniqueUrls.length - 1) {
-        await sleep(DELAY_BETWEEN_FETCHES_MS)
+      // Fetch any URLs that Apify missed via HTTP fallback
+      const missingUrls = uniqueUrls.filter(u => !pageCache.has(u) || (pageCache.get(u)!.status === 0))
+      if (missingUrls.length > 0) {
+        console.log(`[Engine] Apify missed ${missingUrls.length} URLs — fetching via HTTP fallback`)
+        for (const url of missingUrls) {
+          const result = await fetchPageWithFallback(url)
+          pageCache.set(url, result)
+          if (result.status === 200 && !result.error) fetchSuccessCount++
+          else fetchFailCount++
+          await sleep(DELAY_BETWEEN_FETCHES_MS)
+        }
+      }
+    } else {
+      // ── Sequential HTTP + browser fallback (original behavior) ──
+      console.log(`[Engine] Using HTTP fetch (Firecrawl: ${isFirecrawlAvailable() ? 'available' : 'not configured'}, Apify: ${isApifyAvailable() ? 'available' : 'not configured'}${config.forceRefreshPages ? ', forceRefresh=true' : ''})`)
+
+      for (let i = 0; i < uniqueUrls.length; i++) {
+        const url = uniqueUrls[i]
+        const pct = 5 + Math.round((i / uniqueUrls.length) * 30)
+        await updateProgress(supabase, analysisId, {
+          pct, step: `Buscando pagina ${i + 1}/${uniqueUrls.length}...`, total: totalCriteria, completed: 0, errors: 0
+        })
+
+        // Try cached page first for JS-heavy URLs
+        let result: PageFetchResult | null = null
+        if (!config.forceRefreshPages && needsBrowserFetch(url, 0)) {
+          result = await loadCachedPage(supabase, config.municipalityId, url, 24)
+        }
+        if (!result) {
+          result = await fetchPageWithFallback(url)
+        }
+        pageCache.set(url, result)
+
+        if (result.status === 200 && !result.error) {
+          fetchSuccessCount++
+        } else {
+          fetchFailCount++
+          console.warn(`[Engine] Fetch FAILED: ${url} → status=${result.status}, error=${result.error || 'HTTP ' + result.status}`)
+        }
+
+        // Cache in DB
+        if (result.html && result.status === 200) {
+          try {
+            await supabase.from('cached_pages').upsert({
+              municipality_id: config.municipalityId,
+              url,
+              content_hash: hashContent(result.html),
+              html_snapshot: result.html.substring(0, 500000),
+              cached_at: new Date().toISOString(),
+              structured_data: result.structuredData || null,
+            }, { onConflict: 'municipality_id,url' })
+          } catch { /* ignore cache errors */ }
+        }
+
+        if (i < uniqueUrls.length - 1) {
+          await sleep(DELAY_BETWEEN_FETCHES_MS)
+        }
       }
     }
 
@@ -410,7 +537,7 @@ export async function runAnalysis(
     const finalResult = compileFinalResult(criteriaResults, criteriaWithWeights, startTime, totalTokensInput, totalTokensOutput)
 
     // 9. Update analysis record
-    await supabase.from('analyses').update({
+    const { error: updateError } = await supabase.from('analyses').update({
       status: 'completed',
       overall_score: finalResult.overallScore,
       seal: finalResult.seal,
@@ -430,6 +557,10 @@ export async function runAnalysis(
       progress: { pct: 100, step: 'Concluido!', total: totalCriteria, completed, errors },
     }).eq('id', analysisId)
 
+    if (updateError) {
+      console.error(`[Engine] FAILED to update analysis record: ${updateError.message}`, updateError)
+    }
+
     // 10. Update municipality score
     await supabase.from('municipalities').update({
       current_score: finalResult.overallScore,
@@ -438,29 +569,63 @@ export async function runAnalysis(
       last_analysis_at: new Date().toISOString(),
     }).eq('id', config.municipalityId)
 
-    // 11. Create Kanban fix cards for failed criteria
+    // 11. Kanban fix cards — dedup logic
+    // Preserve cards in in_progress/fixed/verified (collaborative work).
+    // Delete old "pending" cards and recreate from this analysis only.
     await updateProgress(supabase, analysisId, {
-      pct: 96, step: 'Criando cards de correcao...', total: totalCriteria, completed, errors
+      pct: 96, step: 'Atualizando quadro de correcoes...', total: totalCriteria, completed, errors
     })
 
     const failedResults = criteriaResults.filter(r =>
       r.status === 'nao_conforme' || r.status === 'nao_encontrado'
     )
 
-    if (failedResults.length > 0) {
-      const criteriaMap = new Map(scopedCriteria.map(c => [c.code, c]))
-      const fixCards = failedResults.map(r => ({
-        analysis_id: analysisId,
-        criteria_id: criteriaMap.get(r.criterionCode)?.id,
-        municipality_id: config.municipalityId,
-        status: 'pending',
-        notes: r.evidenceNotes,
-      })).filter(c => c.criteria_id)
+    const criteriaCodeToId = new Map(scopedCriteria.map(c => [c.code, c.id]))
+    const failedCriteriaIds = failedResults
+      .map(r => criteriaCodeToId.get(r.criterionCode))
+      .filter((id): id is string => !!id)
 
-      if (fixCards.length > 0) {
-        await supabase.from('criteria_fix_cards').insert(fixCards)
+    const { data: existingCards } = await supabase
+      .from('criteria_fix_cards')
+      .select('id, criteria_id, status')
+      .eq('municipality_id', config.municipalityId)
+
+    const existingFixCards = existingCards || []
+
+    const activeCardCriteriaIds = new Set(
+      existingFixCards
+        .filter(c => c.status === 'in_progress' || c.status === 'fixed' || c.status === 'verified')
+        .map(c => c.criteria_id)
+    )
+
+    const pendingCardIds = existingFixCards.filter(c => c.status === 'pending').map(c => c.id)
+    if (pendingCardIds.length > 0) {
+      for (let i = 0; i < pendingCardIds.length; i += 200) {
+        const batch = pendingCardIds.slice(i, i + 200)
+        await supabase.from('criteria_fix_cards').delete().in('id', batch)
       }
     }
+
+    const newFailedIds = failedCriteriaIds.filter(id => !activeCardCriteriaIds.has(id))
+
+    if (newFailedIds.length > 0) {
+      const notesMap = new Map(
+        failedResults.map(r => [criteriaCodeToId.get(r.criterionCode), r.evidenceNotes])
+      )
+      const fixCards = newFailedIds.map(cid => ({
+        analysis_id: analysisId,
+        criteria_id: cid,
+        municipality_id: config.municipalityId,
+        status: 'pending' as const,
+        notes: notesMap.get(cid) || null,
+      }))
+
+      for (let i = 0; i < fixCards.length; i += 200) {
+        await supabase.from('criteria_fix_cards').insert(fixCards.slice(i, i + 200))
+      }
+    }
+
+    console.log(`[Engine] Fix cards: deleted ${pendingCardIds.length} old pending, preserved ${activeCardCriteriaIds.size} active, created ${newFailedIds.length} new`)
 
     console.log(`[Engine] Analysis ${analysisId} completed: score=${finalResult.overallScore}, seal=${finalResult.seal}, duration=${finalResult.durationSeconds}s, criteria=${finalResult.criteriaAnalyzed}, errors=${errors}`)
 
@@ -565,7 +730,7 @@ async function analyzeCriterion(
   // Score verification items — AI-first with regex fallback
   const useAI = config.includeAiAnalysis && tokensUsedSoFar < MAX_AI_TOKENS_PER_ANALYSIS
   const verification = await scoreVerificationItems(
-    fetchResult, criterion.code, criterion.description, criterion.verification_items, useAI
+    fetchResult, criterion.code, criterion.description, criterion.verification_items, useAI, criterion.orientacao_verificacao
   )
   const verificationScores = verification.results
   let score = calculateCriterionScore(verificationScores)
@@ -660,6 +825,43 @@ async function updateProgress(supabase: SupabaseClient, analysisId: string, prog
     if (error) console.error(`[Engine] Progress update failed:`, error.message)
   } catch (err) {
     console.error(`[Engine] Progress update exception:`, err)
+  }
+}
+
+async function loadCachedPage(
+  supabase: SupabaseClient,
+  municipalityId: string,
+  url: string,
+  maxAgeHours: number = 24
+): Promise<PageFetchResult | null> {
+  try {
+    const { data, error } = await supabase
+      .from('cached_pages')
+      .select('html_snapshot, cached_at, structured_data')
+      .eq('municipality_id', municipalityId)
+      .eq('url', url)
+      .single()
+
+    if (error || !data?.html_snapshot) return null
+
+    const cachedAt = new Date(data.cached_at)
+    const ageHours = (Date.now() - cachedAt.getTime()) / (1000 * 60 * 60)
+    if (ageHours > maxAgeHours) {
+      console.log(`[Engine] Cache stale for ${url} (${ageHours.toFixed(1)}h > ${maxAgeHours}h)`)
+      return null
+    }
+
+    console.log(`[Engine] Using cached page for ${url} (${ageHours.toFixed(1)}h old, ${data.html_snapshot.length} chars)`)
+    return {
+      url,
+      status: 200,
+      html: data.html_snapshot,
+      contentLength: data.html_snapshot.length,
+      fetchedAt: data.cached_at,
+      structuredData: data.structured_data ?? undefined,
+    }
+  } catch {
+    return null
   }
 }
 

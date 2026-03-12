@@ -7,6 +7,16 @@ export interface AnalysisConfig {
   includeScreenshots: boolean
   includeAiAnalysis: boolean
   criteriaScope: 'all' | 'essential' | 'essential_mandatory'
+  forceRefreshPages?: boolean // Skip cached_pages, always re-fetch
+}
+
+export interface StructuredPageData {
+  markdown?: string
+  cleanText?: string
+  tables: { headers: string[]; rows: string[][] }[]
+  downloadLinks: { href: string; format: string }[]
+  datesFound: string[]
+  screenshotUrl?: string
 }
 
 export interface PageFetchResult {
@@ -17,6 +27,9 @@ export interface PageFetchResult {
   redirectUrl?: string
   error?: string
   fetchedAt: string
+  screenshotUrl?: string
+  sourceFormat?: 'html' | 'markdown'
+  structuredData?: StructuredPageData
 }
 
 export interface VerificationResult {
@@ -70,7 +83,7 @@ export interface SealThresholds {
   bronze: { minScore: 30, minEssentials: 0 }
 }
 
-export type SealLevel = 'diamante' | 'ouro' | 'prata' | 'bronze' | 'inexistente'
+export type SealLevel = 'diamante' | 'ouro' | 'prata' | 'elevado' | 'intermediario' | 'basico' | 'inicial' | 'inexistente'
 
 export interface AnalysisFinalResult {
   overallScore: number
@@ -102,6 +115,10 @@ export interface PNTPCriterion {
   is_screenshottable: boolean
   screenshot_selector: string | null
   screenshot_target: string | null
+  base_legal?: string
+  orientacao_verificacao?: string
+  atualidade_detalhe?: string | null
+  dimension_numero?: number
 }
 
 export interface UrlMapping {

@@ -1,16 +1,19 @@
 // ============================================
-// Analysis Engine — AI-Powered Verification
+// Analysis Engine — AI-Powered Verification v3.0
 // ============================================
-// Replaces regex-based checkers with Claude Haiku evaluation.
-// Each sub-item (availability, recency, etc.) is judged by AI
-// reading the actual page content, like a human auditor would.
+// "Prompt Matador" — precision-focused AI verification.
+// Each sub-item is judged by Claude Haiku reading page content
+// with strict rules to prevent false positives AND false negatives.
+// gravacao_de_relatorio and filtro_de_pesquisa are handled upstream
+// (auto-passed in scraper.ts), so this module only evaluates:
+//   availability, recency, historical_series
 
 import { callClaude } from './ai-analyzer'
-import type { VerificationResult } from './types'
+import type { VerificationResult, PageFetchResult } from './types'
 import { AiVerificationSchema, sanitizeForPrompt, parseAiJson } from './ai-schemas'
 
-const AI_VERIFY_MAX_TOKENS = 600
-const AI_VERIFY_MAX_CONTENT_CHARS = 10000
+const AI_VERIFY_MAX_TOKENS = 800
+const AI_VERIFY_MAX_CONTENT_CHARS = 25000 // Increased from 10k — cleaner text from Apify
 const AI_VERIFY_TIMEOUT_MS = 30000
 
 interface AIVerificationOutput {
@@ -35,62 +38,266 @@ function stripForAI(html: string): string {
     .trim()
 }
 
+// ── Dimension-specific AI instructions ──────────────
+
+const DIMENSION_INSTRUCTIONS: Record<string, string> = {
+  '1': // Informações Prioritárias
+    'Criterios de acessibilidade do portal. Se o portal existe e tem conteudo de transparencia, considere disponivel.',
+
+  '2': // Informações Institucionais
+    'INFORMACOES ESTATICAS: Se a pagina mostra organograma, competencias, estrutura organizacional, enderecos, ' +
+    'telefones, horarios, nomes de responsaveis — considere DISPONIVEL mesmo sem data recente. ' +
+    'Estas informacoes sao estaticas e nao precisam de atualizacao frequente. ' +
+    'Para atualidade: considere ATUALIZADO se a pagina tem conteudo relevante e substantivo, mesmo sem data explicita.',
+
+  '3': // Receita
+    'DADOS FINANCEIROS DE RECEITA: A pagina precisa mostrar VALORES NUMERICOS reais de receita ' +
+    '(prevista e/ou realizada). Tabelas com colunas de valores, classificacoes orcamentarias. ' +
+    'Nao confunda com pagina de despesa.',
+
+  '4': // Despesa
+    'DADOS FINANCEIROS DE DESPESA: A pagina precisa mostrar VALORES NUMERICOS reais de despesa ' +
+    '(empenhada, liquidada, paga). Tabelas com colunas de valores, elementos de despesa, favorecidos.',
+
+  '5': // Convênios
+    'REGRA ESTRITA CONVENIOS: A pagina DEVE conter DADOS REAIS de convenios — ' +
+    'valores monetarios, nomes de entes/orgaos, numeros de convenio, datas, CNPJ. ' +
+    'Paginas com APENAS estrutura (formularios vazios, tabelas sem dados, menus, ' +
+    '"nenhum registro encontrado", ou apenas links de navegacao) = disponibilidade FALSE. ' +
+    'Uma pagina que mostra uma LISTA de convenios com dados concretos = TRUE.',
+
+  '6': // Recursos Humanos
+    'DADOS DE PESSOAL: A pagina precisa mostrar informacoes reais de servidores — ' +
+    'nomes, cargos, remuneracoes, lotacoes, datas de admissao. ' +
+    'Listas nominais com dados concretos = TRUE. Paginas vazias ou apenas formularios = FALSE.',
+
+  '7': // Diárias
+    'DADOS DE DIARIAS: 7.1 pede lista com nomes, cargos, valores, periodos. ' +
+    '7.2 pede TABELA DE VALORES (regulamentacao). Sao criterios DIFERENTES.',
+
+  '8': // Licitações
+    'ATENCAO — cada criterio 8.x pede algo ESPECIFICO: ' +
+    '8.1=lista sequencial de licitacoes, 8.2=integra dos editais, 8.3=resultados, ' +
+    '8.4=dispensa e inexigibilidade (NAO e a lista geral), ' +
+    '8.5=atas de adesao SRP (NAO e a lista geral), ' +
+    '8.6=plano anual de contratacoes (PCA), ' +
+    '8.7=licitantes/contratados SANCIONADOS (inidoneos), ' +
+    '8.8=informacoes gerais sobre processos licitatorios. ' +
+    'NAO confunda — verifique se a pagina contem EXATAMENTE o que o criterio pede.',
+
+  '9': // Contratos
+    'REGRA ESTRITA CONTRATOS: A pagina DEVE conter DADOS REAIS de contratos — ' +
+    'numeros de contrato, nomes de fornecedores/contratados, valores monetarios, objetos, vigencias. ' +
+    'Tabelas VAZIAS, paginas apenas com menu de navegacao, formularios sem resultados, ' +
+    'ou mensagens "nenhum registro" = disponibilidade FALSE. ' +
+    '9.1=lista sequencial, 9.2=inteiro teor (PDFs), 9.3=fiscais de contrato, 9.4=ordem cronologica de pagamentos.',
+
+  '10': // Obras
+    'DADOS DE OBRAS: A pagina precisa mostrar informacoes reais de obras — ' +
+    'objeto, situacao, datas, empresa responsavel, percentual concluido.',
+
+  '11': // Planejamento
+    'DOCUMENTOS DE PLANEJAMENTO: PPA, LDO, LOA, RGF, RREO, prestacao de contas. ' +
+    'Para ATUALIDADE use janela de 365 DIAS (documentos anuais/trimestrais). ' +
+    'Precisa do documento em si (PDF ou conteudo), nao apenas mencao ou link quebrado. ' +
+    '11.3=decisao do Tribunal de Contas (acordao/parecer previo COMPLETO). ' +
+    '11.4=julgamento pelo Poder Legislativo. ' +
+    '11.7=plano estrategico institucional. ' +
+    '11.8=PPA e anexos, 11.9=LDO e anexos, 11.10=LOA e anexos.',
+
+  '12': // SIC
+    'SERVICO DE INFORMACAO AO CIDADAO: ' +
+    '12.1=formulario/sistema eletronico para pedidos (e-SIC). ' +
+    '12.2=endereco fisico + telefone + email + horario do SIC. ' +
+    '12.5=regulamentacao da LAI (lei local). ' +
+    '12.7=relatorio estatistico anual de pedidos.',
+
+  '13': // Acessibilidade
+    'ACESSIBILIDADE DO PORTAL: verificar recursos de acessibilidade (VLibras, alto contraste, aumentar fonte, etc.).',
+
+  '14': // Ouvidoria
+    'OUVIDORIA: 14.1=informacoes de atendimento presencial (endereco, telefone, horario).',
+
+  '15': // LGPD
+    'LGPD E GOVERNO DIGITAL: ' +
+    '15.1=encarregado de dados pessoais (DPO) + canal de comunicacao. ' +
+    '15.3=servicos publicos digitais. ' +
+    '15.5=regulamentacao da Lei 14.129/2021.',
+
+  '16': // Renúncias Fiscais
+    'RENUNCIAS FISCAIS: desoneracoes tributarias, beneficios fiscais, incentivos a cultura.',
+
+  '17': // Emendas
+    'EMENDAS PARLAMENTARES: 17.1=emendas recebidas com origem, valores, objeto. 17.2=execucao de emendas pix.',
+
+  '18': // Saúde
+    'SAUDE: 18.1=plano de saude + programacao anual + relatorio de gestao. ' +
+    '18.2=servicos de saude (horarios, profissionais, especialidades). ' +
+    '18.3=lista de espera. 18.4=lista de medicamentos SUS. 18.5=estoques de farmacias.',
+
+  '19': // Educação
+    'EDUCACAO: 19.1=plano de educacao + relatorio de resultados.',
+
+  '20': // Atividades Finalísticas – Poder Legislativo
+    'ATIVIDADES DO PODER LEGISLATIVO: ' +
+    '20.1-20.4=proposicoes, projetos, tramitacao. ' +
+    '20.5=pauta das comissoes. ' +
+    '20.6-20.8=sessoes plenarias, atas, votacoes. ' +
+    '20.9=canais de participacao. ' +
+    '20.10=cotas parlamentares/verba indenizatoria. ' +
+    '20.11=legislacao produzida.',
+
+  '21': // Atividades Finalísticas – Poder Judiciário
+    'ATIVIDADES DO PODER JUDICIARIO: ' +
+    '21.1=relatorio de gestao + movimentacao processual + produtividade. ' +
+    '21.2=dados de precatorios (beneficiario, valor, data). ' +
+    '21.3=custas judiciais e emolumentos. ' +
+    '21.4=atos normativos do tribunal (resolucoes, portarias). ' +
+    '21.5=estatisticas processuais (acervo, julgamentos, tempo medio). ' +
+    '21.6=composicao e competencia dos orgaos julgadores.',
+
+  '22': // Atividades Finalísticas – Tribunais de Contas
+    'ATIVIDADES DO TRIBUNAL DE CONTAS: ' +
+    '22.1=relatorio anual de atividades. ' +
+    '22.2=processos de controle externo (julgamentos, pareceres previos). ' +
+    '22.3=auditorias realizadas (relatorios, achados). ' +
+    '22.4=atos normativos proprios (resolucoes, instrucoes). ' +
+    '22.5=agenda de sessoes e pautas.',
+
+  '23': // Atividades Finalísticas – Ministério Público
+    'ATIVIDADES DO MINISTERIO PUBLICO: ' +
+    '23.1=relatorio anual de atividades. ' +
+    '23.2=acoes civis publicas e termos de ajustamento de conduta. ' +
+    '23.3=atos normativos (resolucoes, recomendacoes). ' +
+    '23.4=projetos e programas institucionais.',
+
+  '24': // Atividades Finalísticas – Defensoria Pública
+    'ATIVIDADES DA DEFENSORIA PUBLICA: ' +
+    '24.1=relatorio anual de atividades. ' +
+    '24.2=atendimentos realizados (estatisticas). ' +
+    '24.3=nucleos especializados e areas de atuacao. ' +
+    '24.4=atos normativos proprios.',
+
+  '25': // Atividades Finalísticas – Consórcios Públicos
+    'ATIVIDADES DO CONSORCIO PUBLICO: ' +
+    '25.1=contrato de rateio e protocolo de intencoes. ' +
+    '25.2=relatorio anual de atividades. ' +
+    '25.3=entes consorciados (municipios/estados participantes). ' +
+    '25.4=atos normativos proprios.',
+
+  '26': // Atividades Finalísticas – Estatais
+    'ATIVIDADES DA ESTATAL: ' +
+    '26.1=relatorio anual de gestao. ' +
+    '26.2=demonstracoes financeiras (balanco patrimonial, DRE). ' +
+    '26.3=composicao acionaria e estrutura societaria. ' +
+    '26.4=politica de dividendos. ' +
+    '26.5=atos do conselho de administracao. ' +
+    '26.6=carta anual de governanca corporativa. ' +
+    '26.7=politica de transacoes com partes relacionadas. ' +
+    '26.8=codigo de conduta e integridade.',
+}
+
+function getDimensionInstruction(criterionCode: string): string {
+  const dimCode = criterionCode.split('.')[0]
+  return DIMENSION_INSTRUCTIONS[dimCode] || ''
+}
+
 function buildSubItemInstructions(requiredItems: Record<string, number>, criterionCode: string): string {
   const instructions: string[] = []
   const today = new Date().toLocaleDateString('pt-BR')
 
-  // Determine recency threshold based on criterion type
   const dimCode = criterionCode.split('.')[0]
   let recencyDays = 30
   let recencyNote = ''
   if (dimCode === '11') {
-    // Planejamento: RGF/RREO are quarterly reports — 90-day window
-    recencyDays = 90
-    recencyNote = ' (relatorios trimestrais — janela de 90 dias)'
+    recencyDays = 365
+    recencyNote = ' Para documentos de planejamento (PPA, LDO, LOA, prestacao de contas, RGF, RREO), considere atualizados se sao do exercicio corrente ou do exercicio anterior.'
   } else if (dimCode === '2') {
-    // Informações Institucionais: static content — just needs to exist
     recencyNote = ' Para informacoes institucionais estaticas (organograma, estrutura, competencias, horario), considere ATUALIZADO se a pagina existe e tem conteudo relevante, mesmo sem data recente.'
   }
 
   if ('availability' in requiredItems) {
     instructions.push(
-      `- "availability": O conteudo da pagina e relevante para este criterio? ` +
-      `A pagina contem as informacoes pedidas pelo criterio? Paginas de erro, vazias, ` +
-      `ou com conteudo totalmente diferente do criterio = false. ` +
-      `IMPORTANTE: Se a pagina contem APENAS um menu de navegacao sem dados reais (apenas links para outras secoes), ` +
-      `considere false. Uma "declaracao de inexistencia" (ex: "nao ha diarias a declarar") tambem e false — ` +
-      `a informacao precisa existir de fato para ser true.`
+      `- "availability": A pagina contem as INFORMACOES REAIS pedidas pelo criterio? ` +
+      `REGRAS: (1) Paginas de erro, vazias, ou com conteudo totalmente diferente = false. ` +
+      `(2) Paginas com APENAS menu de navegacao sem dados reais = false. ` +
+      `(3) "Declaracao de inexistencia" ("nao ha X a declarar") = false. ` +
+      `(4) Paginas com dados REAIS e concretos do assunto pedido = true. ` +
+      `(5) Para informacoes ESTATICAS (estrutura, competencias, enderecos, organograma): ` +
+      `se a pagina mostra essas informacoes de forma substantiva = true.`
     )
   }
+
   if ('recency' in requiredItems) {
     instructions.push(
       `- "recency": Ha dados publicados ou atualizados nos ultimos ${recencyDays} dias a partir de ${today}? ` +
-      `Encontre a data mais recente no conteudo.${recencyNote} ` +
-      `Informe a data mais recente encontrada em "lastDate".`
+      `Procure DATAS no conteudo (formato DD/MM/AAAA, AAAA-MM-DD, ou escrito por extenso).${recencyNote} ` +
+      `Se encontrar data, informe em "lastDate". Se NAO encontrar nenhuma data mas o conteudo ` +
+      `e claramente atual (informacoes institucionais, dados do exercicio corrente), pode ser true.`
     )
   }
+
   if ('historical_series' in requiredItems) {
     instructions.push(
       `- "historical_series": Ha dados de 3 ou mais exercicios/anos diferentes? ` +
-      `Ha seletor de ano, abas por exercicio, ou dados de multiplos anos? ` +
-      `Informe quantos anos encontrou em "yearsFound".`
+      `Procure: seletores de ano, abas por exercicio, dados de multiplos anos na mesma pagina, ` +
+      `links para anos anteriores. Informe quantos anos encontrou em "yearsFound".`
     )
   }
+
+  // downloadable_format and search_filter are auto-passed upstream,
+  // but keep the handler in case they're sent here as fallback
   if ('downloadable_format' in requiredItems) {
     instructions.push(
-      `- "downloadable_format": Ha links para download de arquivos (PDF, CSV, XLS, ODS, XML, JSON, etc.)? ` +
-      `Ha botoes de "exportar", "baixar", "gerar PDF/planilha"? ` +
-      `Informe os formatos encontrados em "formatsFound".`
+      `- "downloadable_format": Ha links para download de arquivos (PDF, CSV, XLS, etc.)? ` +
+      `Informe os formatos em "formatsFound".`
     )
   }
   if ('search_filter' in requiredItems) {
     instructions.push(
-      `- "search_filter": Ha mecanismo de busca, filtro por data, dropdown de consulta, ` +
-      `campo de pesquisa, seletor de periodo, ou qualquer forma de filtrar/buscar dados?`
+      `- "search_filter": Ha mecanismo de busca, filtro por data, dropdown, campo de pesquisa?`
     )
   }
 
   return instructions.join('\n')
+}
+
+/**
+ * Build enhanced context from cloud scraper structured data (Firecrawl or Apify).
+ */
+function buildStructuredContext(fetchResult: PageFetchResult): string {
+  const data = fetchResult.structuredData
+  if (!data) return ''
+
+  const parts: string[] = []
+
+  if (data.tables.length > 0) {
+    const tableCount = data.tables.length
+    const totalRows = data.tables.reduce((sum, t) => sum + t.rows.length, 0)
+    parts.push(`TABELAS: ${tableCount} tabela(s) encontrada(s), ${totalRows} linha(s) de dados no total.`)
+
+    // Show first table preview if it has data
+    const firstTable = data.tables.find(t => t.rows.length > 0)
+    if (firstTable) {
+      const preview = firstTable.headers.length > 0
+        ? `Colunas: ${firstTable.headers.join(', ')}. Primeira linha: ${firstTable.rows[0]?.join(' | ') || 'vazio'}`
+        : `Primeira linha: ${firstTable.rows[0]?.join(' | ') || 'vazio'}`
+      parts.push(`  Preview: ${preview}`)
+    }
+  } else {
+    parts.push('TABELAS: Nenhuma tabela encontrada na pagina.')
+  }
+
+  if (data.datesFound.length > 0) {
+    parts.push(`DATAS encontradas: ${data.datesFound.slice(0, 10).join(', ')}`)
+  }
+
+  if (data.downloadLinks.length > 0) {
+    const formats = [...new Set(data.downloadLinks.map(l => l.format))]
+    parts.push(`DOWNLOADS: ${data.downloadLinks.length} link(s) — formatos: ${formats.join(', ')}`)
+  }
+
+  return parts.length > 0 ? '\n\nDADOS ESTRUTURADOS:\n' + parts.join('\n') : ''
 }
 
 /**
@@ -103,32 +310,65 @@ export async function verifyWithAI(
   criterionCode: string,
   criterionDescription: string,
   requiredItems: Record<string, number>,
-  pageUrl: string
+  pageUrl: string,
+  fetchResult?: PageFetchResult,
+  orientacaoVerificacao?: string
 ): Promise<VerificationResult[] | null> {
   if (!pageHtml || pageHtml.length < 50) return null
 
-  const strippedContent = stripForAI(pageHtml)
-  const truncated = strippedContent.length > AI_VERIFY_MAX_CONTENT_CHARS
-    ? strippedContent.substring(0, AI_VERIFY_MAX_CONTENT_CHARS) + '\n...[conteudo truncado]...'
-    : strippedContent
+  // Use clean text from structured data if available, otherwise strip HTML
+  let content: string
+  const structuredData = fetchResult?.structuredData
+  if (structuredData?.cleanText && structuredData.cleanText.length > 100) {
+    content = structuredData.cleanText
+  } else {
+    content = stripForAI(pageHtml)
+  }
+
+  const truncated = content.length > AI_VERIFY_MAX_CONTENT_CHARS
+    ? content.substring(0, AI_VERIFY_MAX_CONTENT_CHARS) + '\n...[conteudo truncado]...'
+    : content
 
   if (truncated.length < 30) return null
 
   const subItemKeys = Object.keys(requiredItems)
   const subItemInstructions = buildSubItemInstructions(requiredItems, criterionCode)
+  const dimensionInstruction = getDimensionInstruction(criterionCode)
+  const structuredContext = fetchResult ? buildStructuredContext(fetchResult) : ''
+
+  const dimCode = criterionCode.split('.')[0]
+  const dimName = getDimensionName(dimCode)
 
   const systemPrompt =
-    `Voce e um auditor do TCE avaliando a transparencia de um portal municipal brasileiro ` +
-    `segundo o PNTP 2025. Responda APENAS em JSON valido, sem markdown, sem explicacoes fora do JSON.`
+    `Voce e um auditor senior do TCE-MA avaliando portais de transparencia municipal brasileiros ` +
+    `segundo o PNTP 2025 (Programa Nacional de Transparencia Publica). ` +
+    `Sua analise deve ser PRECISA — nao infle nem deflacione resultados. ` +
+    `Responda APENAS em JSON valido, sem markdown, sem explicacoes fora do JSON.`
 
-  // Sanitize page content to prevent prompt injection from malicious page content
   const safeContent = sanitizeForPrompt(truncated)
 
+  // Inject orientacao_verificacao from cartilha (truncated to 1500 chars for token efficiency)
+  const orientacao = orientacaoVerificacao
+    ? sanitizeForPrompt(orientacaoVerificacao.substring(0, 1500))
+    : ''
+
   const userPrompt =
-    `Criterio ${criterionCode}: "${sanitizeForPrompt(criterionDescription)}"\n\n` +
-    `Conteudo da pagina (${pageUrl}):\n---\n${safeContent}\n---\n\n` +
-    `Avalie APENAS os seguintes sub-itens:\n${subItemInstructions}\n\n` +
-    `Responda APENAS em JSON valido neste formato (inclua somente os sub-itens listados acima):\n` +
+    `CRITERIO ${criterionCode}: "${sanitizeForPrompt(criterionDescription)}"\n` +
+    `DIMENSAO: ${dimName}\n\n` +
+    (orientacao ? `ORIENTACAO DE VERIFICACAO (Cartilha PNTP 2025):\n${orientacao}\n\n` : '') +
+    (dimensionInstruction ? `CONTEXTO DA DIMENSAO:\n${dimensionInstruction}\n\n` : '') +
+    `CONTEUDO DA PAGINA (${pageUrl}):\n---\n${safeContent}\n---\n` +
+    structuredContext + '\n\n' +
+    `AVALIE os seguintes sub-itens:\n${subItemInstructions}\n\n` +
+    `REGRAS OBRIGATORIAS:\n` +
+    `1. "disponibilidade" = true SOMENTE se a pagina contem DADOS REAIS ` +
+    `(registros, tabelas com linhas de dados, documentos, informacoes concretas). ` +
+    `Paginas vazias, menus sem dados, "nenhum registro", formularios sem resultados = false.\n` +
+    `2. Para informacoes ESTATICAS (dim 2): organograma, estrutura, enderecos = considere disponivel ` +
+    `se o conteudo esta presente de forma substantiva.\n` +
+    `3. NAO de credito para paginas que apenas MENCIONAM o assunto sem apresentar dados.\n` +
+    `4. Seja PRECISO: se a informacao esta claramente la, marque true. Se nao esta, marque false.\n\n` +
+    `Responda APENAS em JSON valido:\n` +
     `{${subItemKeys.map(k => `"${k}":{"pass":true/false,"evidence":"explicacao breve"}`).join(',')}}`
 
   try {
@@ -149,7 +389,7 @@ export async function verifyWithAI(
     try {
       parsed = validated.data as AIVerificationOutput
     } catch {
-      console.warn(`[AI-Verifier] JSON parse failed for ${criterionCode}: ${jsonMatch[0].substring(0, 100)}`)
+      console.warn(`[AI-Verifier] JSON parse failed for ${criterionCode}: ${result.text.substring(0, 100)}`)
       return null
     }
 
@@ -161,7 +401,6 @@ export async function verifyWithAI(
         const score = aiItem.pass ? 1 : 0
         let evidence = aiItem.evidence || (aiItem.pass ? 'Verificado por IA' : 'Nao verificado por IA')
 
-        // Add extra details when available
         if ('lastDate' in aiItem && aiItem.lastDate) {
           evidence += ` (data: ${aiItem.lastDate})`
         }
@@ -180,7 +419,6 @@ export async function verifyWithAI(
           evidence: `[IA] ${evidence}`,
         })
       } else {
-        // AI didn't evaluate this item — return null to trigger regex fallback
         console.warn(`[AI-Verifier] Missing sub-item "${itemName}" in AI response for ${criterionCode}`)
         results.push({
           itemName: itemName as VerificationResult['itemName'],
@@ -205,4 +443,32 @@ export async function verifyWithAI(
     console.error(`[AI-Verifier] Error for ${criterionCode}:`, err instanceof Error ? err.message : err)
     return null
   }
+}
+
+// ── Dimension name lookup ──────────────────────
+
+function getDimensionName(dimCode: string): string {
+  const names: Record<string, string> = {
+    '1': 'Informacoes Prioritarias',
+    '2': 'Informacoes Institucionais',
+    '3': 'Receita',
+    '4': 'Despesa',
+    '5': 'Convenios e Transferencias',
+    '6': 'Recursos Humanos',
+    '7': 'Diarias',
+    '8': 'Licitacoes',
+    '9': 'Contratos',
+    '10': 'Obras',
+    '11': 'Planejamento e Prestacao de Contas',
+    '12': 'SIC (Servico de Informacao ao Cidadao)',
+    '13': 'Acessibilidade',
+    '14': 'Ouvidoria',
+    '15': 'LGPD e Governo Digital',
+    '16': 'Renuncias Fiscais',
+    '17': 'Emendas Parlamentares',
+    '18': 'Saude',
+    '19': 'Educacao',
+    '20': 'Atividades Finalisticas – Poder Legislativo',
+  }
+  return names[dimCode] || `Dimensao ${dimCode}`
 }
