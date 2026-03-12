@@ -4,17 +4,17 @@ milestone: v3.1
 milestone_name: milestone
 current_phase: 3
 current_phase_name: firecrawl js rendering
-current_plan: Not started
-status: planning
-stopped_at: Phase 3 context gathered
+current_plan: 2
+status: executing
+stopped_at: Completed 03-01-PLAN.md
 last_updated: "2026-03-12T08:44:16.655Z"
 last_activity: 2026-03-12
 progress:
   total_phases: 6
   completed_phases: 2
-  total_plans: 2
-  completed_plans: 2
-  percent: 100
+  total_plans: 4
+  completed_plans: 3
+  percent: 75
 ---
 
 # Project State
@@ -31,11 +31,11 @@ See: .planning/PROJECT.md (updated 2026-03-12)
 **Current Phase:** 3
 **Current Phase Name:** firecrawl js rendering
 **Total Phases:** 6
-**Current Plan:** Not started
-**Total Plans in Phase:** TBD
-**Status:** Ready to plan
+**Current Plan:** 2 of 2
+**Total Plans in Phase:** 2
+**Status:** Executing
 **Last Activity:** 2026-03-12
-**Progress:** [██████████] 100%
+**Progress:** [███████░░░] 75%
 
 ## Performance Metrics
 
@@ -57,6 +57,7 @@ See: .planning/PROJECT.md (updated 2026-03-12)
 *Updated after each plan completion*
 | Phase 01 P01 | 5min | 2 tasks | 6 files |
 | Phase 02 P01 | 6min | 2 tasks | 15 files |
+| Phase 03 P01 | 5min | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -73,6 +74,9 @@ Recent decisions affecting current work:
 - [Phase 01]: Used JSONB column type for structured_data in cached_pages to preserve full fidelity of extracted page data
 - [Phase 02]: Kept fetchPageWithFallback as thin wrapper for API stability
 - [Phase 02]: ENGINE_VERSION stays 3.0.0 -- semantic decision left to user
+- [Phase 03]: BR_LOCATION typed explicitly (not as-const) for Firecrawl SDK compatibility
+- [Phase 03]: Firecrawl SDK uses scrape() not scrapeUrl() -- corrected from plan
+- [Phase 03]: JS_HEAVY_PATTERNS duplicated in firecrawl-fetcher.ts to keep fetcher self-contained
 
 ### Context from v3.0
 
@@ -94,6 +98,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-12T08:44:16.653Z
-Stopped at: Phase 3 context gathered
-Resume file: .planning/phases/03-firecrawl-js-rendering/03-CONTEXT.md
+Last session: 2026-03-12T09:09:04Z
+Stopped at: Completed 03-01-PLAN.md
+Resume file: .planning/phases/03-firecrawl-js-rendering/03-01-SUMMARY.md
