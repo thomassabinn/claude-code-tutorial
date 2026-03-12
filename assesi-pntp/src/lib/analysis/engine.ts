@@ -11,7 +11,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { AnalysisConfig, AnalysisProgress, CriterionAnalysisResult, PageFetchResult, PNTPCriterion, UrlMapping } from './types'
 import { fetchPageWithFallback, scoreVerificationItems, hashContent } from './scraper'
-import { fetchPagesWithFirecrawl, isFirecrawlAvailable } from './firecrawl-fetcher'
+import { fetchPagesWithFirecrawl, isFirecrawlAvailable, isJsHeavyUrl, fetchJsHeavyPage } from './firecrawl-fetcher'
 import { calculateCriterionScore, determineCriterionStatus, compileFinalResult } from './scorer'
 import { analyzeWithAI } from './ai-analyzer'
 import { crawlPortal, suggestMappings, suggestMappingsWithAI, generateFallbackUrls, CRITERION_PATHS, isBlockedDomain } from './crawler'
@@ -20,6 +20,7 @@ import { createNotification } from '@/lib/notifications'
 export const ENGINE_VERSION = '3.0.0'
 const DELAY_BETWEEN_FETCHES_MS = 500
 const MAX_AI_TOKENS_PER_ANALYSIS = 100_000
+const FIRECRAWL_CREDIT_WARNING_THRESHOLD = 60
 
 // ── Main Entry Point ─────────────────────────────────
 
@@ -31,6 +32,8 @@ export async function runAnalysis(
   const startTime = Date.now()
   let totalTokensInput = 0
   let totalTokensOutput = 0
+  let firecrawlCreditsUsed = 0
+  const creditsBreakdown = { batch: 0, js_heavy: 0, http_fallback: 0 }
 
   console.log(`\n${'='.repeat(60)}`)
   console.log(`[Engine v${ENGINE_VERSION}] STARTING ANALYSIS ${analysisId}`)
@@ -274,24 +277,68 @@ export async function runAnalysis(
     const useFirecrawl = isFirecrawlAvailable() && !config.forceRefreshPages
 
     if (useFirecrawl) {
-      // ── Firecrawl batch fetch (cloud) — preferred ──
-      await updateProgress(supabase, analysisId, {
-        pct: 5, step: `Buscando ${uniqueUrls.length} paginas via Firecrawl (cloud)...`, total: totalCriteria, completed: 0, errors: 0
-      })
+      // ── Firecrawl split-fetch: standard (batch) + JS-heavy (individual with actions) ──
+      const standardUrls = uniqueUrls.filter(u => !isJsHeavyUrl(u))
+      const jsHeavyUrls = uniqueUrls.filter(u => isJsHeavyUrl(u))
+      console.log(`[Engine v${ENGINE_VERSION}] URL classification: ${standardUrls.length} standard, ${jsHeavyUrls.length} JS-heavy`)
 
-      console.log(`[Engine] Using Firecrawl cloud scraping for ${uniqueUrls.length} URLs`)
-      const firecrawlResults = await fetchPagesWithFirecrawl(uniqueUrls)
+      // A. Batch fetch standard URLs
+      if (standardUrls.length > 0) {
+        await updateProgress(supabase, analysisId, {
+          pct: 5, step: `Buscando ${standardUrls.length} paginas via Firecrawl batch...`, total: totalCriteria, completed: 0, errors: 0
+        })
 
-      if (firecrawlResults.size > 0) {
-        for (const [url, result] of firecrawlResults) {
+        console.log(`[Engine] Using Firecrawl batch for ${standardUrls.length} standard URLs`)
+        const firecrawlResults = await fetchPagesWithFirecrawl(standardUrls)
+        creditsBreakdown.batch = standardUrls.length
+        firecrawlCreditsUsed += standardUrls.length
+
+        if (firecrawlResults.size > 0) {
+          for (const [url, result] of firecrawlResults) {
+            pageCache.set(url, result)
+            if (result.status === 200 && !result.error) {
+              fetchSuccessCount++
+            } else {
+              fetchFailCount++
+            }
+
+            // Cache in DB
+            if (result.html && result.status === 200) {
+              try {
+                await supabase.from('cached_pages').upsert({
+                  municipality_id: config.municipalityId,
+                  url,
+                  content_hash: hashContent(result.html),
+                  html_snapshot: result.html.substring(0, 500000),
+                  cached_at: new Date().toISOString(),
+                  structured_data: result.structuredData || null,
+                }, { onConflict: 'municipality_id,url' })
+              } catch { /* ignore cache errors */ }
+            }
+          }
+          console.log(`[Engine] Firecrawl batch: ${fetchSuccessCount} OK, ${fetchFailCount} failed`)
+        }
+      }
+
+      // B. Individual fetch JS-heavy URLs with actions (wait + scroll)
+      if (jsHeavyUrls.length > 0) {
+        await updateProgress(supabase, analysisId, {
+          pct: 15, step: `Buscando ${jsHeavyUrls.length} paginas JS-heavy individualmente...`, total: totalCriteria, completed: 0, errors: 0
+        })
+
+        console.log(`[Engine] Fetching ${jsHeavyUrls.length} JS-heavy URLs individually with actions...`)
+        for (const url of jsHeavyUrls) {
+          const result = await fetchJsHeavyPage(url)
+          firecrawlCreditsUsed += 1
+          creditsBreakdown.js_heavy += 1
           pageCache.set(url, result)
           if (result.status === 200 && !result.error) {
             fetchSuccessCount++
           } else {
             fetchFailCount++
+            console.warn(`[Engine] JS-heavy fetch: ${url} → status=${result.status}, error=${result.error || 'empty'}`)
           }
-
-          // Cache in DB
+          // Cache in DB (same pattern as batch results)
           if (result.html && result.status === 200) {
             try {
               await supabase.from('cached_pages').upsert({
@@ -304,21 +351,29 @@ export async function runAnalysis(
               }, { onConflict: 'municipality_id,url' })
             } catch { /* ignore cache errors */ }
           }
+          await sleep(1000) // Rate limit: 1s between individual calls
         }
-        console.log(`[Engine] Firecrawl batch: ${fetchSuccessCount} OK, ${fetchFailCount} failed`)
       }
 
-      // Fetch any URLs that Firecrawl missed via HTTP fallback
+      // C. HTTP fallback for ALL missed URLs (both standard and JS-heavy)
       const missingUrls = uniqueUrls.filter(u => !pageCache.has(u) || (pageCache.get(u)!.status === 0))
       if (missingUrls.length > 0) {
-        console.log(`[Engine] Firecrawl missed ${missingUrls.length} URLs — fetching via HTTP fallback`)
+        console.log(`[Engine] ${missingUrls.length} URLs missed by Firecrawl — fetching via HTTP fallback`)
         for (const url of missingUrls) {
           const result = await fetchPageWithFallback(url)
           pageCache.set(url, result)
+          creditsBreakdown.http_fallback += 1
           if (result.status === 200 && !result.error) fetchSuccessCount++
           else fetchFailCount++
           await sleep(DELAY_BETWEEN_FETCHES_MS)
         }
+      }
+
+      // D. Credit logging
+      firecrawlCreditsUsed = creditsBreakdown.batch + creditsBreakdown.js_heavy
+      console.log(`[Engine] Firecrawl credits: ~${firecrawlCreditsUsed} (batch: ${creditsBreakdown.batch}, JS-heavy: ${creditsBreakdown.js_heavy}, HTTP fallback: ${creditsBreakdown.http_fallback})`)
+      if (firecrawlCreditsUsed > FIRECRAWL_CREDIT_WARNING_THRESHOLD) {
+        console.warn(`[Engine] WARNING: Firecrawl credit usage (${firecrawlCreditsUsed}) exceeds threshold (${FIRECRAWL_CREDIT_WARNING_THRESHOLD})`)
       }
     } else {
       // ── Sequential HTTP fallback (Firecrawl not configured) ──
@@ -503,6 +558,8 @@ export async function runAnalysis(
       tokens_output: finalResult.tokensOutput,
       estimated_cost_usd: finalResult.estimatedCostUsd,
       engine_version: ENGINE_VERSION,
+      firecrawl_credits_used: firecrawlCreditsUsed,
+      firecrawl_credits_breakdown: creditsBreakdown,
       completed_at: new Date().toISOString(),
       progress: { pct: 100, step: 'Concluido!', total: totalCriteria, completed, errors },
     }).eq('id', analysisId)
