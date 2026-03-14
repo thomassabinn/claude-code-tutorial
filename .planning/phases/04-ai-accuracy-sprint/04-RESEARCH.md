@@ -1,44 +1,59 @@
-# Phase 4: AI Accuracy Sprint - Research
+# Phase 4: AI Accuracy Sprint - Research (Plans 03 + 04)
 
-**Researched:** 2026-03-12
-**Domain:** AI verification pipeline, prompt engineering, Claude Haiku integration, eval-driven accuracy tuning
+**Researched:** 2026-03-14
+**Domain:** Deep crawling (sub-link navigation, PDF extraction), autoresearch (iterative prompt optimization against PMQ ground truth)
 **Confidence:** HIGH
 
 ## Summary
 
-Phase 4 transforms the AI verification layer from a regex-backed system to an AI-only pipeline with full cartilha-sourced verification instructions and personalized pareceres. The codebase is well-structured for this change: `ai-verifier.ts` (prompt + AI call), `scraper.ts` (orchestration + auto-pass + regex fallback), and `engine.ts` (token cap + orchestrator) are the three files that need modification, with a DB migration for the new `parecer` column and a type expansion for `revisao_pendente` status.
+Plans 01-02 (COMPLETED) delivered the AI verification foundation: full orientacao_verificacao text, regex removal, revisao_pendente fallback, and personalized parecer. Plans 03 and 04 are the accuracy validation and optimization layer that sits on top of this foundation.
 
-The cartilha data is already integrated -- all 176 criteria have `orientacao_verificacao` text (min 49 chars, max 2012 chars, avg 454 chars, median 301 chars). None exceed 3000 chars. Removing the 1500-char truncation in `ai-verifier.ts:352` sends full text at a modest token cost increase (~113 extra tokens per criterion on average). The 100k token cap in `engine.ts:22` is the primary gating factor that causes criteria to fall back to regex. With Haiku 4.5's 200k input context, the cap is unnecessarily restrictive.
+**Plan 03 (Deep Crawling)** addresses content completeness -- the AI verifier can only be as good as the content it sees. Current scraping fetches only the main page for each criterion URL. A human auditor clicks sub-links (e.g., "Visualizar" buttons for individual officials), downloads and reads PDFs, and cross-references data across sources. The deep crawler must replicate this behavior, giving the AI verifier the same comprehensive view a human would have.
 
-Current eval baseline (v3.0): Alto Alegre 57%/5-of-13 dims, Bacuri 57.3%/5-of-8 dims, Godofredo 41.7%/6-of-11 dims. Target is 85%+ dimension accuracy across all three. The five diagnosed root causes are: SCPIWEB fetch (fixed in Phase 3), auto-pass inflation, regex permissivo, regex restritivo, social media fetch. Three of five are regex-related, so removing regex as co-equal path should significantly improve accuracy.
+**Plan 04 (Autoresearch)** addresses interpretation accuracy -- with complete content captured, the iterative prompt optimization loop (adapted from Karpathy's autoresearch pattern) systematically tunes DIMENSION_INSTRUCTIONS and system prompts by comparing AI outputs to PMQ criterion-level ground truth. The loop runs autonomously: modify prompt -> run AI on cached HTML -> compare to PMQ -> keep/discard -> repeat. Budget: $5 for ~50-100 iterations with Haiku.
 
-**Primary recommendation:** Remove the regex fallback path entirely, expand orientacao to full text, add parecer to the AI response schema, and implement `revisao_pendente` as the failure mode when AI cannot verify. Use iterative eval runs to tune per-dimension accuracy.
+**Primary recommendation:** Build deep crawling first (prerequisite -- fixes input quality), then autoresearch (optimizes interpretation). Both share the scraping ground truth dataset (manual sub-link table + screenshots).
 
 <user_constraints>
 ## User Constraints (from CONTEXT.md)
 
 ### Locked Decisions
-- AI failure handling: Retry once, then mark as `revisao_pendente` (score=0, warning badge in UI)
-- Parecer format: 3-5 sentence paragraph, generated in same AI call, stored in new `parecer` TEXT column on `analysis_criteria_results`, only non-conforme and revisao_pendente criteria get personalized text
-- AI max_tokens increased from 800 to 1500 to accommodate parecer
-- Auto-pass: Add `gravacao_de_relatorio` to ASSESI_AUTO_PASS_ITEMS set
-- Auto-pass: Unconditional when disponibilidade is conforme, unavailable cascade still applies
-- Token cap: Remove or significantly raise MAX_AI_TOKENS_PER_ANALYSIS (currently 100k)
-- Full orientacao_verificacao: Remove 1500 char truncation
+
+**Plan 03 -- Deep Crawling:**
+- Scraper must navigate sub-links within portal pages (e.g., "Visualizar" buttons)
+- Each sub-page scraped individually to verify content completeness
+- PDF download and text extraction from linked PDFs
+- Cross-reference site content with PDF content
+- SCPIWEB JS tables with full data rendering
+- Per-entity verification (check each official's page individually)
+- Scraping ground truth: manual table of expected sub-links + screenshots (shared with Plan 04)
+- Deep crawler measures completude vs expected sub-links
+
+**Plan 04 -- Autoresearch:**
+- Adapted from karpathy/autoresearch: agent modifies prompts -> runs AI on cached HTML -> compares to PMQ -> keep/discard -> repeat
+- Deep crawling FIRST, then autoresearch (isolation principle: one variable at a time)
+- PMQ reports (relatorios_transparencia_merged.json) as criterion-level ground truth
+- Screenshots as multimodal evidence bank for error diagnosis
+- Primary metric: % of sub-items correct vs PMQ (disponibilidade, atualidade, etc.)
+- Progressive scope: Level 1 (prompts only) -> Level 2 (analysis logic) -> Level 3 (pipeline)
+- NEVER modify: function signatures, data flow, scoring weights, cartilha orientacao text
+- Start with Alto Alegre (13 dims), validate on Bacuri + Godofredo
+- Budget: $5 initial (~50-100 iterations with Haiku)
+- HTML caching: scrape once, reuse in all iterations
+- program.md defines what agent CAN/CANNOT modify
+- Preparation first: build comparator script + organize ground truth + create program.md BEFORE running loop
 
 ### Claude's Discretion
-- Retry prompt strategy (identical vs simplified on retry)
-- Circuit breaker adaptation for no-regex world
-- AI error logging approach (separate table vs console-only)
-- Token cap removal strategy (remove entirely vs raise significantly)
-- DIMENSION_INSTRUCTIONS fate (keep as complementary vs replace with orientacao)
-- Orientacao trim strategy (always full vs smart trim)
-- Regex code removal scope (delete entirely vs keep for reference)
-- Eval success metric definition (how to measure "85%+ dimension accuracy")
-- Content length limit adjustment (AI_VERIFY_MAX_CONTENT_CHARS with longer prompts)
+- Comparator script implementation details
+- program.md exact content (based on decisions above)
+- Cache storage format (filesystem vs DB)
+- How to present autoresearch results to user
 
 ### Deferred Ideas (OUT OF SCOPE)
-None -- discussion stayed within phase scope.
+- Automated screenshot capture (for now: manual)
+- Sonnet/Opus for complex criteria (test after Haiku accuracy characterized)
+- Expand ground truth beyond current 3 municipalities
+- Integrate screenshots in production pipeline (Phase 5 SCRN-01)
 </user_constraints>
 
 <phase_requirements>
@@ -46,352 +61,585 @@ None -- discussion stayed within phase scope.
 
 | ID | Description | Research Support |
 |----|-------------|-----------------|
-| AIVF-01 | Expandir orientacao_verificacao de 1500 para 3000+ chars no prompt da IA | Cartilha analysis shows max is 2012 chars -- removing truncation sends full text. Only 6 criteria exceed 1500 chars. Integration point: `ai-verifier.ts:352`. |
-| AIVF-02 | Remover cap de 100k tokens -- IA roda em todos os criterios sem fallback pra regex | Token cap at `engine.ts:22`, gate at `engine.ts:757`. Estimated total per analysis: ~750k-1M input tokens (well within Haiku's 200k context per call). Regex fallback at `scraper.ts:626-628`. |
-| AIVF-03 | Auto-pass incondicional para gravacao_de_relatorio e downloadable_format (sem verificacao) | Auto-pass set at `scraper.ts:528`. Add `gravacao_de_relatorio` to the Set. Cascade behavior unchanged. |
-| AIVF-04 | Pareceres personalizados por criterio (IA gera texto especifico ao problema, nao template generico) | New `parecer` field in AI JSON response schema, new DB column, Zod schema update in `ai-schemas.ts`. max_tokens 800->1500. |
+| AIVF-01 | Full orientacao_verificacao (3000+ chars) | COMPLETED in Plan 02. Deep crawling provides more content for AI to verify against orientacao. |
+| AIVF-02 | All 176 criteria AI-verified, no regex fallback | COMPLETED in Plan 01. Autoresearch validates accuracy of AI-only pipeline. |
+| AIVF-03 | Unconditional auto-pass for gravacao/downloadable_format | COMPLETED in Plan 01. No changes needed. |
+| AIVF-04 | Personalized parecer per criterion | COMPLETED in Plan 02. Autoresearch may improve parecer quality via prompt tuning. |
+
+Plans 03-04 are accuracy validation/optimization work. All AIVF requirements are already satisfied by Plans 01-02. Plans 03-04 pursue the 85%+ dimension accuracy target in the Phase 4 success criteria.
 </phase_requirements>
 
 ## Standard Stack
 
-### Core
+### Core (Already in Project)
 | Library | Version | Purpose | Why Standard |
 |---------|---------|---------|--------------|
-| Claude Haiku 4.5 | claude-haiku-4-5-20251001 | AI verification + parecer | Already in use, temperature=0, 200k context, 64k output max |
-| Zod | (installed) | AI response validation | Already used in ai-schemas.ts for structured parsing |
-| Supabase | (installed) | DB storage for parecer column | Already used for all data storage |
+| @mendable/firecrawl-js | ^4.15.4 | Cloud scraping with actions, links format, PDF parsing | Already primary scraper; has crawl endpoint, link extraction, PDF OCR |
+| Claude Haiku | claude-haiku-4-5-20251001 | AI verification (temperature=0) | Already in pipeline; cheapest Claude model for high-volume iteration |
 
-### Supporting
+### Supporting (New for Plans 03-04)
 | Library | Version | Purpose | When to Use |
 |---------|---------|---------|-------------|
-| tsx | (installed) | Eval runner | `npm run eval` triggers analysis + ground truth comparison |
-| vitest | (installed) | Unit tests | `npm run test` for scorer/schema unit tests |
+| pdf-parse | ^2.4.5 | Local PDF text extraction from downloaded buffers | When Firecrawl PDF extraction is unavailable or for cross-referencing |
+| unpdf | latest | Modern alternative to pdf-parse with better TypeScript support | If pdf-parse has issues; better type definitions |
+| fs/path (Node built-in) | - | HTML cache storage on filesystem | Autoresearch iteration cache -- faster than DB for rapid reads |
 
 ### Alternatives Considered
 | Instead of | Could Use | Tradeoff |
 |------------|-----------|----------|
-| Haiku 4.5 for verification | Sonnet 4 | 10x more expensive, marginally better for structured JSON; Haiku is sufficient at temperature=0 |
-| Zod for response validation | Manual JSON parse | Zod already in place, provides type safety + clear error messages |
+| Firecrawl crawl endpoint | Manual link extraction + individual scrape calls | Crawl endpoint is simpler but may over-fetch; manual extraction gives precise control over which sub-links to follow |
+| pdf-parse | Firecrawl PDF parsing | Firecrawl handles PDFs natively on scrape -- try Firecrawl first, pdf-parse as fallback for downloaded files |
+| Filesystem cache | Supabase cached_pages table | Filesystem is faster for autoresearch iteration (no network); DB better for production persistence |
 
 ## Architecture Patterns
 
-### Recommended Project Structure
+### Plan 03: Deep Crawling Architecture
+
+#### Current Crawl Flow (Shallow)
+```
+Portal URL -> crawlPortal() -> extractLinks() -> suggestMappingsWithAI() -> one URL per criterion
+             [crawler.ts]     [regex on <a>]    [Claude maps links]         [single page fetch]
+```
+
+#### Target Deep Crawl Flow
+```
+Criterion URL -> fetchMainPage -> extractSubLinks -> filterRelevantLinks -> fetchSubPages -> mergContent -> verifyWithAI
+                 [firecrawl]     [links format]     [criterion-aware]       [firecrawl]     [combined text]  [enhanced context]
+```
+
+#### Deep Crawling: What Needs to Change
+
+**1. Sub-link extraction per criterion page:**
+- After fetching the main page for a criterion, extract all links from it using Firecrawl's `links` format
+- Filter links to those relevant to the criterion (same domain, relevant path patterns)
+- Follow "Visualizar", "Detalhes", "Ver mais" buttons that lead to entity-specific pages
+- Limit depth: main page + 1 level of sub-links (prevent infinite crawl)
+
+**2. PDF download and text extraction:**
+- Firecrawl natively handles PDF URLs -- pass PDF URL to `scrape()` endpoint
+- Returns markdown text extracted from PDF (supports OCR for scanned docs)
+- For cross-referencing: extract text from PDF, append to criterion's content before AI verification
+- Fallback: download PDF via HTTP, extract text with pdf-parse locally
+
+**3. SCPIWEB JS table navigation:**
+- Already handled by `fetchJsHeavyPage()` with actions (wait + scroll)
+- Deep crawling extends this: after initial render, look for pagination / "next page" controls
+- JS-heavy sub-pages get individual Firecrawl scrape with actions
+
+**4. Per-entity verification:**
+- For organizational structure (dim 2): the main page lists officials, each has a "Visualizar" link
+- Deep crawler follows each "Visualizar" link, scrapes individual page
+- Combined content from all entity pages = comprehensive verification input
+
+#### Key Integration Point: engine.ts analyzeCriterion()
+
+The deep crawler should run BETWEEN page fetching and AI verification:
+
+```typescript
+// Current flow in engine.ts analyzeCriterion():
+const fetchResult = pageCache.get(mapping.url)
+// ... directly pass to scoreVerificationItems()
+
+// New flow with deep crawling:
+const fetchResult = pageCache.get(mapping.url)
+const enrichedResult = await deepCrawl(fetchResult, criterionCode, criterionDescription)
+// ... pass enrichedResult to scoreVerificationItems()
+```
+
+The `deepCrawl()` function:
+1. Extracts sub-links from fetchResult
+2. Filters to relevant links (criterion-aware)
+3. Fetches sub-pages (Firecrawl scrape or HTTP)
+4. Downloads and extracts text from linked PDFs
+5. Merges all content into an enriched PageFetchResult
+6. Updates structuredData with combined tables, dates, downloads
+
+#### Recommended File Structure for Plan 03
 ```
 src/lib/analysis/
-  ai-verifier.ts      # Core change: full orientacao, parecer field, no truncation
-  ai-schemas.ts        # Zod schema update: add parecer to verification response
-  scraper.ts           # Remove regex fallback, add gravacao auto-pass, revisao_pendente
-  engine.ts            # Remove token cap, handle revisao_pendente status
-  types.ts             # Add revisao_pendente to status union, add parecer field
-  scorer.ts            # No changes needed (revisao_pendente = score 0)
+  deep-crawler.ts        # NEW: deepCrawl(), extractSubLinks(), fetchSubPages(), extractPdfText()
+  firecrawl-fetcher.ts   # EXTEND: add fetchLinksFromPage(), fetchPdfContent()
+  engine.ts              # MODIFY: call deepCrawl() before scoreVerificationItems()
+  types.ts               # EXTEND: add DeepCrawlResult, SubLink types
 ```
 
-### Pattern 1: AI-Only Verification Flow (replacing regex fallback)
-**What:** Remove the regex co-equal verification path. AI is the sole verifier for all sub-items except auto-pass items.
-**When to use:** Every criterion that is not auto-passed or unavailable.
-**Current flow:**
+### Plan 04: Autoresearch Architecture
+
+#### Karpathy Pattern Applied to PNTP
+
+| Karpathy Original | PNTP Adaptation |
+|-------------------|-----------------|
+| `train.py` (modifiable) | `DIMENSION_INSTRUCTIONS` + system prompt in verifyWithAI() |
+| `prepare.py` (fixed) | Pipeline, scoring, cartilha orientacao (immutable) |
+| `program.md` | program.md defining agent scope, metric, escalation rules |
+| `val_bpb` metric | % of sub-items matching PMQ (disponibilidade, atualidade, etc.) |
+| 5-min GPU budget | Single AI call per criterion (~$0.05-0.10 per full municipality run) |
+
+#### Autoresearch Loop
+
 ```
-AI verify -> success? use results : regex fallback
+                    +------------------+
+                    |   program.md     |  (defines what agent can modify)
+                    +--------+---------+
+                             |
+                    +--------v---------+
+            +------>|  Read prompts    |  (DIMENSION_INSTRUCTIONS, system prompt)
+            |       +--------+---------+
+            |                |
+            |       +--------v---------+
+            |       | Form hypothesis  |  ("dim 5 needs stricter empty-page check")
+            |       +--------+---------+
+            |                |
+            |       +--------v---------+
+            |       | Modify prompt    |  (edit DIMENSION_INSTRUCTIONS['5'])
+            |       +--------+---------+
+            |                |
+            |       +--------v---------+
+            |       | Run AI on cache  |  (cached HTML -> verifyWithAI -> results)
+            |       +--------+---------+
+            |                |
+            |       +--------v---------+
+            |       | Compare to PMQ   |  (comparator: AI results vs PMQ sub-items)
+            |       +--------+---------+
+            |                |
+            |       +--------v---------+
+         improve    | Accuracy better? |--- no ---> revert prompt
+            |       +--------+---------+
+            |                |
+            |               yes
+            |                |
+            |       +--------v---------+
+            +-------| Keep change,     |
+                    | log result,      |
+                    | next iteration   |
+                    +------------------+
 ```
-**New flow:**
-```
-AI verify -> success? use results : retry once -> success? use results : revisao_pendente (score=0)
-```
-**Key change in scraper.ts `scoreVerificationItems()`:**
+
+#### Comparator Script Design
+
+The comparator maps AI results to PMQ ground truth at the sub-item level:
+
 ```typescript
-// OLD (lines 625-628):
-if (!verificationResults) {
-  verificationResults = scoreVerificationItemsRegex(fetchResult, criterionDescription, aiItems, criterionCode)
-}
+// Input: AI verification results for one municipality
+// Output: accuracy metrics vs PMQ
 
-// NEW:
-if (!verificationResults) {
-  // AI failed even after retry -- mark as revisao_pendente
-  verificationResults = Object.entries(aiItems).map(([name, weight]) => ({
-    itemName: name as VerificationResult['itemName'],
-    itemWeight: weight,
-    score: 0,
-    weightedScore: 0,
-    evidence: '[REVISAO] IA nao conseguiu verificar -- revisao manual necessaria',
-  }))
-}
-```
-
-### Pattern 2: Expanded AI Response Schema (with parecer)
-**What:** Add `parecer` field to the AI JSON response for non-conforme criteria.
-**Schema change in ai-schemas.ts:**
-```typescript
-const SubItemResultSchema = z.object({
-  pass: z.boolean(),
-  evidence: z.string().default(''),
-  lastDate: z.string().optional(),
-  yearsFound: z.number().optional(),
-  formatsFound: z.array(z.string()).optional(),
-})
-
-// NEW: Add parecer to the top-level verification response
-export const AiVerificationSchema = z.object({}).catchall(SubItemResultSchema).and(
-  z.object({
-    parecer: z.string().optional(),
-  })
-)
-```
-**Alternative (simpler):** Keep parecer outside the sub-item structure, as a top-level sibling field in the JSON response:
-```json
-{
-  "availability": {"pass": true, "evidence": "..."},
-  "recency": {"pass": false, "evidence": "..."},
-  "parecer": "O portal apresenta os dados de receita mas estao desatualizados desde janeiro de 2025..."
+interface ComparisonResult {
+  totalSubItems: number          // total sub-items compared
+  correctSubItems: number        // matching PMQ
+  accuracyPct: number            // correctSubItems / totalSubItems * 100
+  perCriterion: Map<string, {
+    code: string
+    subItems: {
+      name: string               // disponibilidade, atualidade, etc.
+      ai: boolean                // AI said true/false
+      pmq: boolean | null        // PMQ said true/false/null(not applicable)
+      match: boolean
+    }[]
+    allMatch: boolean            // all sub-items correct
+  }>
+  perDimension: Map<string, {
+    dimension: string
+    totalSubItems: number
+    correctSubItems: number
+    accuracyPct: number
+  }>
 }
 ```
 
-### Pattern 3: Conditional Parecer Generation
-**What:** Only generate detailed parecer for non-conforme results. Conforme criteria get "Em conformidade."
-**Prompt instruction:**
+**PMQ data mapping:**
+- PMQ field `disponibilidade` -> AI item `availability`
+- PMQ field `atualidade` -> AI item `recency`
+- PMQ field `serie_historica` -> AI item `historical_series`
+- PMQ field `gravacao_de_relatorio` -> AI item `downloadable_format`
+- PMQ field `filtro_de_pesquisa` -> AI item `search_filter`
+- PMQ field value `null` -> skip comparison (not applicable for this criterion)
+
+**PMQ criterion codes** (e.g., "2.6", "5.1") map directly to engine criterion codes.
+
+#### HTML Cache Strategy
+
 ```
-Se TODOS os sub-itens forem pass=true, retorne "parecer": "Em conformidade."
-Se QUALQUER sub-item for pass=false, retorne um parecer de 3-5 frases descrevendo:
-1. O que foi encontrado na pagina
-2. O que esta faltando segundo o criterio PNTP
-3. Recomendacao especifica para regularizar
+assesi-pntp/evals/
+  cache/
+    alto-alegre/           # One directory per municipality
+      urls.json            # { criterionCode: url } mapping
+      pages/
+        2.6.html           # Cached HTML per criterion code
+        2.6.md             # Cached markdown per criterion code
+        5.1.html
+        5.1.md
+        ...
+    bacuri/
+      ...
+  autoresearch/
+    program.md             # Agent scope definition
+    comparator.ts          # PMQ vs AI comparison script
+    runner.ts              # Iteration runner (modify -> run -> compare -> keep/revert)
+    log/
+      iteration-001.json   # { hypothesis, changes, metric_before, metric_after, kept }
+      iteration-002.json
+      ...
+    prompts/
+      baseline.json        # Snapshot of DIMENSION_INSTRUCTIONS before autoresearch
+      current.json         # Current best version
+```
+
+**Cache once, reuse always:** First run scrapes all criterion URLs for Alto Alegre and saves HTML+markdown to filesystem. All subsequent autoresearch iterations read from cache -- zero Firecrawl credits during optimization.
+
+#### Recommended File Structure for Plan 04
+```
+assesi-pntp/evals/
+  autoresearch/
+    program.md           # NEW: agent scope definition
+    comparator.ts        # NEW: PMQ vs AI sub-item comparison
+    runner.ts            # NEW: iteration loop (extends run_evals.ts patterns)
+    cache-builder.ts     # NEW: scrape + cache all criterion pages
+    log/                 # NEW: iteration logs
+    prompts/             # NEW: prompt snapshots
 ```
 
 ### Anti-Patterns to Avoid
-- **Over-prompting orientacao:** Do NOT add orientacao AND DIMENSION_INSTRUCTIONS AND buildSubItemInstructions all together. Orientacao from the cartilha already contains per-criterion verification guidance. DIMENSION_INSTRUCTIONS were workarounds for missing cartilha data -- they are now redundant for criteria that have good orientacao text. Keep DIMENSION_INSTRUCTIONS only as a fallback for criteria where orientacao is very short (<100 chars).
-- **Retry with different prompts:** Keep the same prompt on retry. Changing the prompt introduces non-determinism. The retry is for transient API failures (429, timeout, network), not for "AI gave wrong answer."
-- **Parsing parecer as structured data:** Parecer is free text. Do not try to parse it further or validate its content beyond "non-empty string."
+
+- **Deep crawl without depth limits:** Brazilian municipal portals can have thousands of pages. Always limit to main page + 1 level of sub-links per criterion, with a hard cap (e.g., 10 sub-pages per criterion).
+- **Modifying pipeline during autoresearch:** Karpathy's isolation principle -- fix one variable at a time. During autoresearch, ONLY prompts change. Never modify scoring weights, auto-pass logic, or data flow simultaneously.
+- **Re-scraping during autoresearch:** Each iteration should read from cached HTML. Re-scraping wastes Firecrawl credits and introduces content variability (portal pages can change between scrapes).
+- **Optimizing for score percentages:** The goal is binary accuracy (conforme/nao conforme per sub-item). Score percentages are a side effect. Optimizing for score % leads to prompt hacks that inflate numbers without improving classification accuracy.
+- **Global prompt changes:** Autoresearch should modify dimension-specific instructions, not the global system prompt. Each dimension has unique semantics. A change that helps dim 5 (Convenios) may hurt dim 9 (Contratos).
 
 ## Don't Hand-Roll
 
 | Problem | Don't Build | Use Instead | Why |
 |---------|-------------|-------------|-----|
-| JSON validation | Manual try/catch parsing | Zod `parseAiJson()` (already exists) | Edge cases: missing fields, wrong types, partial JSON |
-| Retry logic | Custom retry in verifyWithAI | `callClaude()` already has 2-retry with exponential backoff | Circuit breaker, 429/5xx handling already built |
-| Token counting | Manual char-to-token estimation | `result.tokensInput` from API response | Anthropic API returns exact token counts |
-| DB migration | Manual ALTER TABLE | Supabase SQL migration file | Reproducible, version-controlled |
+| PDF text extraction | Custom PDF parser | Firecrawl PDF scrape OR pdf-parse | PDF parsing has edge cases (scanned, encrypted, form-filled); established libraries handle them |
+| Link extraction from HTML | Custom regex parser | Firecrawl `links` format | Firecrawl handles relative URLs, JavaScript-generated links, and edge cases that regex misses |
+| Sub-link relevance filtering | Full NLP classifier | Keyword heuristics + domain filtering | Simple heuristics (same domain, relevant path keywords, exclude social/external) are sufficient for portal sub-links |
+| Iteration logging | Custom database | JSON files per iteration | Autoresearch iterations are append-only logs; JSON files are simplest, git-trackable, and easy to analyze |
 
-**Key insight:** The codebase already has robust retry logic (`callClaude()` in `ai-analyzer.ts`), circuit breaker, and Zod validation. Phase 4 modifies the verification *prompt and flow*, not the underlying API infrastructure.
+**Key insight:** Plan 03's deep crawling should maximize reuse of existing Firecrawl infrastructure (scrape with actions, batch scrape, PDF support). Plan 04's autoresearch should keep the iteration loop simple -- the complexity is in the prompt modifications, not the infrastructure.
 
 ## Common Pitfalls
 
-### Pitfall 1: Token Cap Removal Causes Runaway Costs
-**What goes wrong:** Removing MAX_AI_TOKENS_PER_ANALYSIS without any safeguard allows unbounded API spend on a single analysis.
-**Why it happens:** A municipal portal with many criteria (130+ for legislative) could use 1M+ input tokens.
-**How to avoid:** Remove the 100k cap but add a higher safety limit (e.g., 500k tokens) or a cost-based limit ($0.50 per analysis). Log warnings at thresholds.
-**Warning signs:** `[Engine]` logs showing >$0.50 per analysis.
-**Recommendation:** Remove the cap entirely. Haiku 4.5 is $0.25/1M input + $1.25/1M output. An analysis with 130 criteria at ~7.5k input tokens each = ~975k input tokens = $0.24 input. With 1500 max output tokens each = ~130k output = $0.16 output. Total ~$0.40 per analysis. This is acceptable. Add a console warning at $0.50 but do not hard-stop.
+### Pitfall 1: Deep Crawl Credit Explosion
+**What goes wrong:** Following every link on a portal page leads to hundreds of Firecrawl scrape calls, exhausting the monthly credit budget in a single analysis.
+**Why it happens:** Municipal portals have dense link structures -- a single page may have 50-100 internal links, most irrelevant to the criterion.
+**How to avoid:** (1) Filter sub-links by relevance BEFORE fetching -- use criterion description keywords, path patterns from CRITERION_PATHS. (2) Hard cap: max 10 sub-pages per criterion. (3) Track credits with existing `firecrawlCreditsUsed` counter.
+**Warning signs:** More than 200 Firecrawl calls per analysis run.
 
-### Pitfall 2: Zod Schema Mismatch With Parecer Field
-**What goes wrong:** The AI returns `parecer` at the top level but Zod's `z.record()` schema expects only sub-item entries.
-**Why it happens:** Current `AiVerificationSchema = z.record(z.string(), SubItemResultSchema)` would try to parse `parecer` string as a `SubItemResultSchema` object and fail.
-**How to avoid:** Change the schema to handle the mixed response. Use `z.object()` with explicit sub-item keys plus optional `parecer`, or parse parecer separately before Zod validation.
-**Warning signs:** `[AI-Verifier] Validation failed` for every criterion after the schema change.
-**Recommendation:** Extract `parecer` from the raw JSON before passing to Zod validation, or use a discriminated approach. Simplest: use `z.record()` for sub-items and manually extract `parecer` from the raw parsed object.
+### Pitfall 2: PMQ Mapping Ambiguity
+**What goes wrong:** PMQ criterion codes don't perfectly align with engine criterion codes, leading to false accuracy measurements.
+**Why it happens:** PMQ only includes criteria that were evaluated (non-conforming or partially conforming). Criteria not in PMQ may be fully conforming (not listed) or not applicable. The absence of a criterion in PMQ is ambiguous.
+**How to avoid:** PMQ lists non-conforme sub-items per criterion; any sub-item NOT listed for a criterion that IS in PMQ = conforme by exclusion. Criteria NOT in PMQ at all = skip in comparison (no ground truth available). Document this mapping explicitly in comparator.
+**Warning signs:** accuracy metric changing when you add/remove "assumed conforme" criteria.
 
-### Pitfall 3: Regex Removal Breaks Non-AI Fallback Scenarios
-**What goes wrong:** When AI is disabled (`config.includeAiAnalysis = false`) or circuit breaker is open, ALL criteria get score 0.
-**Why it happens:** Regex was the fallback for non-AI scenarios. Without it, there is no scoring path.
-**How to avoid:** Keep the `useAI` flag in `scoreVerificationItems()`. When AI is explicitly disabled, use `revisao_pendente` status rather than silently scoring 0. When circuit breaker opens mid-analysis, remaining criteria get `revisao_pendente`.
-**Warning signs:** Analysis with `includeAiAnalysis=false` shows 0% score across the board.
+### Pitfall 3: Autoresearch Overfitting to Alto Alegre
+**What goes wrong:** Prompts get tuned perfectly for Alto Alegre but hurt accuracy on Bacuri and Godofredo Viana.
+**Why it happens:** Alto Alegre is a legislative entity with specific portal patterns. Prompts may learn Alto-Alegre-specific patterns that don't generalize.
+**How to avoid:** (1) After each batch of improvements on Alto Alegre, validate on Bacuri + Godofredo before committing. (2) Track per-municipality accuracy separately. (3) If a prompt change helps Alto Alegre but hurts Bacuri, revert it.
+**Warning signs:** Accuracy gap > 15pp between municipalities.
 
-### Pitfall 4: Orientacao Text Contains Prompt Injection Vectors
-**What goes wrong:** Cartilha text with quotes, newlines, or special chars breaks JSON prompt structure.
-**Why it happens:** `orientacao_verificacao` text is user-authored content from the PDF, not sanitized for prompts.
-**How to avoid:** Already handled by `sanitizeForPrompt()` in ai-verifier.ts. Just ensure the full orientacao text passes through `sanitizeForPrompt()` (it already does at line 352, just needs the truncation removed).
-**Warning signs:** `[AI-Verifier] JSON parse failed` errors for specific criteria.
+### Pitfall 4: Deep Crawl Content Concatenation Overflow
+**What goes wrong:** Merging content from 10 sub-pages produces a text blob that exceeds the AI verifier's 25k char limit, causing truncation of important content.
+**Why it happens:** Each sub-page may have 5-10k chars of text. 10 sub-pages = 50-100k chars, well over the AI_VERIFY_MAX_CONTENT_CHARS limit.
+**How to avoid:** (1) Intelligent content merging: for each sub-page, extract only the relevant section (not headers, footers, navigation). (2) Prioritize: main page content first, then sub-pages ordered by relevance. (3) Truncate per-page to keep total within budget. (4) Include sub-page count and summary in structured context.
+**Warning signs:** `[conteudo truncado]` appearing in AI verifier logs for deep-crawled criteria.
 
-### Pitfall 5: DIMENSION_INSTRUCTIONS vs Orientacao Conflict
-**What goes wrong:** DIMENSION_INSTRUCTIONS say one thing, orientacao says another, AI gets confused or contradictory signals.
-**Why it happens:** DIMENSION_INSTRUCTIONS were hand-written workarounds when orientacao was missing or truncated.
-**How to avoid:** Prioritize orientacao as the authoritative source. Keep DIMENSION_INSTRUCTIONS only for dimensions where orientacao texts are consistently short (<100 chars). The prompt should present orientacao first, then dimension instruction as supplementary context.
-**Warning signs:** Accuracy drops in specific dimensions after adding full orientacao.
-**Recommendation:** Keep DIMENSION_INSTRUCTIONS as a secondary signal. The orientacao is per-criterion (more specific), while DIMENSION_INSTRUCTIONS are per-dimension (more general). They complement rather than conflict in most cases. Mark the orientacao block as "ORIENTACAO OFICIAL" and the dimension instruction as "CONTEXTO ADICIONAL" in the prompt.
-
-### Pitfall 6: Eval Metric Definition Ambiguity
-**What goes wrong:** "85%+ dimension accuracy" could mean different things -- 85% of dimensions in range, or each dimension score within 85% of PMQ.
-**Why it happens:** The CONTEXT.md says "85%+ dimension accuracy across all 3 ground truth municipalities" but doesn't define the metric precisely.
-**How to avoid:** Use the existing eval framework's definition: a dimension is "in range" if its score falls within the `[min, max]` range defined in `ground_truth.json`. Target: all municipalities have all dimensions in range.
-**Recommendation:** Define success as: for each municipality, `dimensionsInRange / totalDimensions >= 0.85`. That is, at least 85% of dimensions for each municipality must fall within the expected range. Currently: Alto Alegre 5/13 (38%), Bacuri 5/8 (63%), Godofredo 6/11 (55%).
+### Pitfall 5: Autoresearch Metric Instability
+**What goes wrong:** The accuracy metric fluctuates between iterations even when prompts don't change, making it hard to tell if a change actually helped.
+**Why it happens:** AI verification with temperature=0 should be deterministic, but edge cases near the decision boundary can flip with minor context changes.
+**How to avoid:** (1) Temperature is already 0 -- good. (2) Run each prompt change against cached HTML 2x and average. (3) Track per-criterion stability (criteria that flip between runs are "edge cases" -- don't optimize for them). (4) Consider only changes that improve accuracy by >= 2 sub-items (not 1 sub-item flips).
+**Warning signs:** Accuracy changing by 1-2% between identical runs.
 
 ## Code Examples
 
-### Example 1: Expanded AI Verification Prompt (ai-verifier.ts)
+### Deep Crawl: Extracting Sub-Links with Firecrawl
+
 ```typescript
-// Remove the 1500-char truncation (line 351-352)
-// OLD:
-const orientacao = orientacaoVerificacao
-  ? sanitizeForPrompt(orientacaoVerificacao.substring(0, 1500))
-  : ''
+// Source: Firecrawl SDK docs + project firecrawl-fetcher.ts patterns
+import FirecrawlApp from '@mendable/firecrawl-js'
 
-// NEW:
-const orientacao = orientacaoVerificacao
-  ? sanitizeForPrompt(orientacaoVerificacao)
-  : ''
-```
+interface SubLink {
+  url: string
+  text: string
+  relevance: 'high' | 'medium' | 'low'
+}
 
-### Example 2: Updated AI Response JSON Schema
-```typescript
-// In the user prompt, request parecer:
-`Responda APENAS em JSON valido:\n` +
-`{\n` +
-`  ${subItemKeys.map(k => `"${k}":{"pass":true/false,"evidence":"explicacao breve"}`).join(',\n  ')},\n` +
-`  "parecer": "Se algum sub-item for false: 3-5 frases descrevendo achado, lacuna e recomendacao. Se todos forem true: 'Em conformidade.'" \n` +
-`}`
-```
+async function extractSubLinks(
+  pageUrl: string,
+  criterionCode: string,
+  client: FirecrawlApp
+): Promise<SubLink[]> {
+  // Scrape with 'links' format to get all URLs on the page
+  const result = await client.scrape(pageUrl, {
+    formats: ['links', 'markdown'],
+    location: { country: 'BR', languages: ['pt-BR'] },
+    skipTlsVerification: true,
+  })
 
-### Example 3: Auto-Pass Expansion (scraper.ts)
-```typescript
-// OLD:
-const ASSESI_AUTO_PASS_ITEMS = new Set(['downloadable_format', 'search_filter'])
+  const allLinks: string[] = (result as any).links || []
+  const pageOrigin = new URL(pageUrl).origin
 
-// NEW:
-const ASSESI_AUTO_PASS_ITEMS = new Set(['downloadable_format', 'search_filter', 'gravacao_de_relatorio'])
-```
-Note: The sub-item name in the codebase is `downloadable_format` (maps to `gravacao_de_relatorio` in PNTP terminology). The existing `downloadable_format` in auto-pass IS the `gravacao_de_relatorio`. Verify this mapping carefully -- the CONTEXT.md says to add `gravacao_de_relatorio` but the code uses `downloadable_format` for this concept. If they are the same concept, no code change needed for this sub-item. If `gravacao_de_relatorio` is a separate concept, a new sub-item name is needed.
-
-### Example 4: Token Cap Removal (engine.ts)
-```typescript
-// OLD:
-const MAX_AI_TOKENS_PER_ANALYSIS = 100_000
-// ... later at line 757:
-const useAI = config.includeAiAnalysis && tokensUsedSoFar < MAX_AI_TOKENS_PER_ANALYSIS
-
-// NEW: Remove the cap entirely
-const useAI = config.includeAiAnalysis
-// Add cost warning instead:
-if (totalTokensInput > 500_000) {
-  console.warn(`[Engine] High token usage: ${totalTokensInput} input tokens ($${(totalTokensInput * 0.00000025).toFixed(4)})`)
+  // Filter: same domain, not blocked, not the page itself
+  return allLinks
+    .filter(url => {
+      try {
+        const parsed = new URL(url)
+        return parsed.origin === pageOrigin && url !== pageUrl
+      } catch { return false }
+    })
+    .map(url => ({
+      url,
+      text: '', // links format doesn't include anchor text
+      relevance: classifySubLinkRelevance(url, criterionCode),
+    }))
+    .filter(l => l.relevance !== 'low')
+    .slice(0, 10) // Hard cap: max 10 sub-links per criterion
 }
 ```
 
-### Example 5: DB Migration for Parecer Column
-```sql
--- Migration: add parecer column to analysis_criteria_results
-ALTER TABLE analysis_criteria_results
-ADD COLUMN IF NOT EXISTS parecer TEXT;
+### Deep Crawl: PDF Text Extraction via Firecrawl
 
--- Also add revisao_pendente as a valid status
--- (status is stored as TEXT, no enum constraint to modify)
-COMMENT ON COLUMN analysis_criteria_results.parecer IS
-  'AI-generated assessment text per criterion. Non-conforme criteria get 3-5 sentence description. Conforme criteria get "Em conformidade."';
+```typescript
+// Source: Firecrawl docs - PDF scraping
+async function extractPdfText(pdfUrl: string, client: FirecrawlApp): Promise<string> {
+  try {
+    const result = await client.scrape(pdfUrl, {
+      formats: ['markdown'],
+      parsers: { pdf: 'auto' }, // 'auto' = text-first, OCR fallback
+      location: { country: 'BR', languages: ['pt-BR'] },
+      skipTlsVerification: true,
+    })
+    return (result.markdown as string) || ''
+  } catch (err) {
+    console.warn(`[DeepCrawl] PDF extraction failed for ${pdfUrl}:`, err)
+    return ''
+  }
+}
 ```
 
-### Example 6: Type System Update (types.ts)
+### Autoresearch: PMQ Comparator Core
+
 ```typescript
-// Update CriterionAnalysisResult status union
-export interface CriterionAnalysisResult {
-  criterionCode: string
-  status: 'conforme' | 'nao_conforme' | 'nao_encontrado' | 'nao_aplicavel' | 'erro' | 'revisao_pendente'
-  // ... rest unchanged
-  parecer?: string  // NEW: AI-generated assessment text
+// Source: project PMQ data structure (relatorios_transparencia_merged.json)
+
+interface PmqCriterion {
+  codigo: string
+  disponibilidade: boolean | null
+  atualidade: boolean | null
+  serie_historica: boolean | null
+  gravacao_de_relatorio: boolean | null
+  filtro_de_pesquisa: boolean | null
 }
+
+const PMQ_TO_AI_MAP: Record<string, string> = {
+  disponibilidade: 'availability',
+  atualidade: 'recency',
+  serie_historica: 'historical_series',
+  gravacao_de_relatorio: 'downloadable_format',
+  filtro_de_pesquisa: 'search_filter',
+}
+
+function compareSubItems(
+  aiResults: Map<string, { itemName: string; score: number }[]>,
+  pmqCriteria: PmqCriterion[]
+): { total: number; correct: number; pct: number } {
+  let total = 0
+  let correct = 0
+
+  for (const pmq of pmqCriteria) {
+    const aiCriterion = aiResults.get(pmq.codigo)
+    if (!aiCriterion) continue
+
+    for (const [pmqField, aiField] of Object.entries(PMQ_TO_AI_MAP)) {
+      const pmqValue = pmq[pmqField as keyof PmqCriterion]
+      if (pmqValue === null) continue // N/A -- skip
+
+      const aiItem = aiCriterion.find(r => r.itemName === aiField)
+      if (!aiItem) continue
+
+      total++
+      const aiPass = aiItem.score > 0
+      if (aiPass === pmqValue) correct++
+    }
+  }
+
+  return { total, correct, pct: total > 0 ? (correct / total * 100) : 0 }
+}
+```
+
+### Autoresearch: program.md Template
+
+```markdown
+# program.md -- PNTP Autoresearch Agent
+
+## Your Goal
+Improve AI verification accuracy against PMQ ground truth.
+Accuracy = % of sub-items where AI output matches PMQ (true/false).
+
+## What You CAN Modify
+1. DIMENSION_INSTRUCTIONS object in ai-verifier.ts (keys '1' through '26')
+2. System prompt text in verifyWithAI() function
+3. Sub-item instruction text in buildSubItemInstructions()
+4. JSON schema instructions in the user prompt
+
+## What You CANNOT Modify
+- Function signatures (verifyWithAI parameters, return type)
+- Data flow (how HTML gets to the verifier, how results get stored)
+- Scoring weights (disponibilidade 30%, atualidade 30%, etc.)
+- Cartilha orientacao_verificacao text (official answer key)
+- Auto-pass logic (downloadable_format, search_filter)
+- Pipeline orchestration (engine.ts, scraper.ts)
+
+## Measurement
+Run: `npx tsx evals/autoresearch/runner.ts --municipality alto-alegre`
+Output: accuracy % and per-criterion breakdown
+
+## Decision Rules
+- KEEP change if accuracy improves by >= 2 sub-items
+- REVERT if accuracy drops or stays the same
+- ESCALATE to Level 2 if accuracy plateaus for 10 iterations
+- STOP if accuracy >= 90% on Alto Alegre
+
+## Current Baseline
+[filled by cache-builder after initial run]
 ```
 
 ## State of the Art
 
 | Old Approach | Current Approach | When Changed | Impact |
 |--------------|------------------|--------------|--------|
-| Regex as co-equal verification | AI-first, regex fallback | v3.0 (2026-03-10) | Still causes false positives/negatives |
-| 1500 char orientacao truncation | Full text (max 2012 chars) | Phase 4 | Removes info loss, improves accuracy |
-| 100k token cap per analysis | No cap (cost warning only) | Phase 4 | All 176 criteria verified by AI |
-| Generic evidence_notes | Per-criterion parecer | Phase 4 | Actionable feedback for municipalities |
-| Conditional auto-pass (2 items) | Conditional auto-pass (3 items) | Phase 4 | Adds gravacao_de_relatorio |
-| 800 max_tokens per AI call | 1500 max_tokens | Phase 4 | Room for parecer text |
+| Regex verification + AI fallback | AI-only verification (no regex) | Plan 04-01, 2026-03-12 | More accurate, no regex false positives/negatives |
+| Truncated orientacao (1500 chars) | Full orientacao text (up to 2012 chars) | Plan 04-02, 2026-03-12 | AI has complete context for each criterion |
+| Token cap limiting AI calls | All 176 criteria verified by AI | Plan 04-01, 2026-03-12 | Complete coverage |
+| Generic evidence text | Personalized parecer per criterion | Plan 04-02, 2026-03-12 | Actionable feedback for municipalities |
+| Dimension-level ground truth | Sub-item-level PMQ ground truth | PMQ reports, 2026-03-10 | Enables precise per-criterion accuracy measurement |
+| Single-page per criterion | Deep crawl (sub-links + PDFs) | Plan 04-03 (upcoming) | Captures content a human auditor would see |
 
-**Key finding on DIMENSION_INSTRUCTIONS:** These were valuable workarounds when orientacao was truncated or missing. Now that full orientacao is available for all 176 criteria, DIMENSION_INSTRUCTIONS serve as supplementary context (dimension-level vs criterion-level). Keep both -- orientacao as primary, DIMENSION_INSTRUCTIONS as secondary context. This is safer than removing DIMENSION_INSTRUCTIONS entirely, since they encode hard-won accuracy tuning (e.g., strict rules for dims 5 and 9).
+**Deprecated/outdated:**
+- `scoreVerificationItemsRegex()`: Kept exported for backward compat but removed from pipeline (Plan 04-01)
+- `apify-fetcher.ts`: Deleted in Phase 2, Firecrawl is sole cloud scraper
+- Dimension-level accuracy ranges: Still useful for overall eval, but autoresearch needs criterion-level PMQ data
 
-## Critical Implementation Details
+## Key Codebase Integration Points
 
-### downloadable_format vs gravacao_de_relatorio Mapping
-The PNTP cartilha calls this sub-item `gravacao_de_relatorios` (downloadable file formats). The codebase uses `downloadable_format` as the internal name. They are the SAME concept. The CONTEXT.md decision says "Add `gravacao_de_relatorio` to the auto-pass set" -- this means `downloadable_format` is ALREADY in the auto-pass set at `scraper.ts:528`. The user may have intended to confirm this or may be confused about naming. Verify with the user or simply confirm it is already auto-passed.
+### For Plan 03 (Deep Crawling)
 
-If the user intended a DIFFERENT item (e.g., `gravacao_de_relatorio` as a separate sub-item for "saving/exporting reports"), then a new sub-item would need to be defined. But based on PNTP cartilha section on sub-items, `gravacao_de_relatorios` = ability to download in editable formats = `downloadable_format` in code.
+| File | Current State | Change Needed |
+|------|--------------|---------------|
+| `engine.ts` `analyzeCriterion()` | Passes raw pageCache result to verification | Insert deepCrawl() between fetch and verify |
+| `firecrawl-fetcher.ts` | Has batch + JS-heavy + single page fetching | Add `fetchLinksFromPage()`, `fetchPdfContent()` |
+| `types.ts` `PageFetchResult` | Has html, structuredData | Add `subPages?: { url: string, content: string }[]` to hold merged deep content |
+| `ai-verifier.ts` `verifyWithAI()` | Truncates content at 25k chars | May need smarter truncation when deep-crawled content is larger |
+| `crawler.ts` | Extracts links from HTML with regex | Can be used for initial sub-link extraction (extractLinks function reusable) |
 
-### search_filter Naming
-Similarly, `filtro_de_pesquisa` in PNTP = `search_filter` in code. Already auto-passed.
+### For Plan 04 (Autoresearch)
 
-### Estimated Cost Impact
-| Metric | Current | After Phase 4 |
-|--------|---------|---------------|
-| Input tokens per criterion | ~6,000 | ~7,500 (+25%) |
-| Output tokens per criterion | ~400 | ~800 (+100%) |
-| Cost per analysis (100 criteria) | ~$0.20 | ~$0.29 (+44%) |
-| Cost per analysis (130 criteria) | ~$0.26 | ~$0.37 (+44%) |
-| Haiku 4.5 input limit | 200k per call | Unchanged (each call is ~8k, well within) |
-| Haiku 4.5 output limit | 64k per call | Unchanged (requesting 1500, well within) |
+| File | Current State | Change Needed |
+|------|--------------|---------------|
+| `ai-verifier.ts` `DIMENSION_INSTRUCTIONS` | 26 dimension-specific instruction strings | This is the primary autoresearch target -- agent modifies these |
+| `ai-verifier.ts` `verifyWithAI()` | System prompt + user prompt template | System prompt is secondary autoresearch target |
+| `evals/run_evals.ts` | Triggers analysis + compares to dimension ranges | Extend pattern for autoresearch runner (cached HTML, PMQ comparison) |
+| `evals/lib/comparator.ts` | Compares dimension scores to expected ranges | New comparator needed for sub-item level PMQ comparison |
+| `evals/ground_truth.json` | Dimension-level ranges for 3 municipalities | PMQ data (criterion-level) is in relatorios_transparencia_merged.json |
 
-### revisao_pendente Score Handling
-`revisao_pendente` criteria score as 0 until reviewed. This is conservative -- it prevents inflated scores from AI failures. The scorer.ts does not need changes since it already handles score=0 for any non-conforme status. The `determineCriterionStatus()` function will need a new path for `revisao_pendente` (distinct from `nao_conforme` for UI display purposes).
+### PMQ Data Structure (relatorios_transparencia_merged.json)
 
-## Validation Architecture
+Three municipalities, each with `status_por_criterio` array containing:
+- `codigo`: criterion code (e.g., "2.6", "5.1") -- maps directly to engine codes
+- `disponibilidade`: true/false -- maps to AI `availability` sub-item
+- `atualidade`: true/false/null -- maps to AI `recency` sub-item
+- `serie_historica`: true/false/null -- maps to AI `historical_series` sub-item
+- `gravacao_de_relatorio`: true/false/null -- maps to AI `downloadable_format` sub-item (auto-passed)
+- `filtro_de_pesquisa`: true/false/null -- maps to AI `search_filter` sub-item (auto-passed)
+- `observacoes`: explanations for non-conforming items (useful for understanding WHY PMQ marked false)
+- `link`: the URL the human evaluator used (useful for validating URL mapping)
 
-### Test Framework
-| Property | Value |
-|----------|-------|
-| Framework | Vitest (installed, configured) |
-| Config file | `assesi-pntp/vitest.config.ts` |
-| Quick run command | `npm run test` in assesi-pntp/ |
-| Full suite command | `npm run test && npm run eval:skip` |
+**Important:** PMQ only lists criteria that were evaluated. Criteria absent from PMQ have no ground truth. The comparator MUST skip criteria not present in PMQ data.
 
-### Phase Requirements to Test Map
-| Req ID | Behavior | Test Type | Automated Command | File Exists? |
-|--------|----------|-----------|-------------------|-------------|
-| AIVF-01 | Full orientacao passed to AI prompt | unit | `npm run test -- --run` | No -- Wave 0 |
-| AIVF-02 | No token cap, all criteria get AI verification | eval | `npm run eval` | Yes (`evals/run_evals.ts`) |
-| AIVF-03 | Auto-pass set includes gravacao_de_relatorio | unit | `npm run test -- --run` | No -- Wave 0 |
-| AIVF-04 | Parecer field in AI response + DB storage | unit + eval | `npm run test -- --run` | No -- Wave 0 |
+**Coverage:** Bacuri has ~35 criteria in PMQ, Alto Alegre and Godofredo have similar counts. This provides ~100-150 sub-item comparisons per municipality, or ~300-450 total across all three.
 
-### Sampling Rate
-- **Per task commit:** `npm run test` (vitest, <30s)
-- **Per wave merge:** `npm run eval:skip` (reuses latest analysis, <60s)
-- **Phase gate:** `npm run eval` (full analysis + comparison, ~8-10 min for 3 municipalities)
+## Scraping Ground Truth Dataset
 
-### Wave 0 Gaps
-- [ ] No unit test files exist in `src/` -- all tests are via eval runner
-- [ ] Consider adding `src/lib/analysis/__tests__/ai-verifier.test.ts` -- mock callClaude, verify prompt structure
-- [ ] Consider adding `src/lib/analysis/__tests__/scraper.test.ts` -- verify auto-pass behavior, revisao_pendente path
+The user-prepared dataset shared between Plans 03 and 04:
 
-*(Note: The eval system IS the primary test infrastructure for accuracy. Unit tests are supplementary for structural correctness.)*
+| Component | Format | Purpose |
+|-----------|--------|---------|
+| Expected sub-links table | JSON/spreadsheet | Per criterion: list of URLs a human auditor would follow |
+| Manual screenshots | PNG per page | Visual evidence of what each page shows |
+
+**Usage in Plan 03:** Deep crawler compares found sub-links vs expected sub-links = scraping completude metric.
+**Usage in Plan 04:** When AI gets a criterion wrong, the autoresearch agent views the screenshot to understand what the page shows visually, then adjusts the prompt.
+
+## Firecrawl Capabilities Relevant to Plans 03-04
+
+| Capability | API | Notes |
+|------------|-----|-------|
+| Extract all page links | `scrape({ formats: ['links'] })` | Returns all URLs found on page |
+| PDF text extraction | `scrape(pdfUrl, { parsers: { pdf: 'auto' } })` | Text-based + OCR fallback |
+| Browser actions | `scrape({ actions: [click, wait, scroll] })` | For JS-heavy sub-pages |
+| Crawl sub-pages | `crawl({ maxDiscoveryDepth: 1, includePaths: [...] })` | Alternative to manual link-following |
+| Batch scrape | `batchScrape(urls, { ... })` | For fetching multiple sub-links efficiently |
+| Screenshots | `scrape({ formats: ['screenshot'] })` | Already captures fullPage screenshots |
+| Stealth proxy | `proxy: 'stealth'` | Needed for .gov.br sites |
+| BR geolocation | `location: { country: 'BR' }` | Already configured |
+
+**Credit cost considerations:**
+- Standard scrape: 1 credit/page
+- Scrape with actions: estimated 1 credit/page (actions don't add credits)
+- Crawl: 1 credit per discovered page
+- PDF scrape: 1 credit
+- Deep crawl budget estimate: if each criterion follows ~5 sub-links average, 176 criteria x 5 = 880 additional scrapes per analysis. At Hobby plan (500 credits/month), this exceeds budget. Must be selective about which criteria get deep crawling.
+
+**Recommendation:** Only deep-crawl criteria that are (a) currently failing accuracy and (b) likely to benefit from sub-page content. Start with dims 2 (Institucional), 5 (Convenios), 6 (RH), 9 (Contratos) based on eval history.
 
 ## Open Questions
 
-1. **downloadable_format vs gravacao_de_relatorio naming**
-   - What we know: PNTP's `gravacao_de_relatorios` = codebase's `downloadable_format`. Already auto-passed.
-   - What's unclear: Did the user intend to add a SEPARATE item, or confirm the existing auto-pass?
-   - Recommendation: Confirm with user that `downloadable_format` IS `gravacao_de_relatorio`. If so, this sub-requirement is already satisfied. The user likely meant to make it unconditional (which it already is when disponibilidade=true).
+1. **Firecrawl credit budget for deep crawling**
+   - What we know: Hobby plan has 500 credits/month. Current analysis uses ~80-100 credits (batch + JS-heavy).
+   - What's unclear: How many additional credits will deep crawling consume? Can we stay within Hobby plan or need upgrade?
+   - Recommendation: Implement selective deep crawling (only for failing criteria/dimensions) and measure credit usage. Add credit cap per analysis.
 
-2. **Ground truth ranges after Phase 4 changes**
-   - What we know: Current ranges in `ground_truth.json` v1.3 were set based on v2.0/v3.0 engine behavior.
-   - What's unclear: Will removing regex and expanding orientacao change scores enough to invalidate current ranges?
-   - Recommendation: Run eval after changes, then update `ground_truth.json` ranges if engine behavior has shifted significantly. Do NOT change ranges preemptively.
+2. **PMQ coverage completeness**
+   - What we know: PMQ covers ~35 criteria per municipality, focusing on non-conforming items.
+   - What's unclear: For criteria NOT in PMQ, are they fully conforming (positive signal) or simply not evaluated (no signal)?
+   - Recommendation: Treat criteria absent from PMQ as "no ground truth" and skip in comparator. Use PMQ `observacoes` field for additional context.
 
-3. **Circuit breaker threshold with no regex fallback**
-   - What we know: Current circuit breaker opens after 5 consecutive AI failures, resets after 60s.
-   - What's unclear: With no regex fallback, an open circuit breaker means ALL remaining criteria score 0 (revisao_pendente).
-   - Recommendation: Keep current thresholds (5 failures / 60s reset). If circuit breaker opens, log prominently and continue with revisao_pendente. The alternative (lowering threshold) would cause more false early-stops.
+3. **Autoresearch stopping criteria**
+   - What we know: Target is 90%+ accuracy on Alto Alegre, then validate on Bacuri + Godofredo. Budget: $5.
+   - What's unclear: What if accuracy plateaus at 80%? Is that acceptable? When to escalate from Level 1 (prompts) to Level 2 (logic)?
+   - Recommendation: Escalate to Level 2 after 10 consecutive iterations with < 1% improvement. Accept 85%+ as "good enough" if Level 2 also plateaus.
+
+4. **Deep crawl content merging strategy**
+   - What we know: AI verifier has 25k char limit. Deep crawl may produce far more content.
+   - What's unclear: What's the best strategy for merging? Concatenate? Summarize? Prioritize?
+   - Recommendation: Concatenate main page + sub-page extracts, prioritized by relevance. Truncate to 25k. Include sub-page count in structured context so AI knows more content exists.
 
 ## Sources
 
 ### Primary (HIGH confidence)
-- Codebase analysis: `ai-verifier.ts`, `scraper.ts`, `engine.ts`, `types.ts`, `ai-schemas.ts`, `scorer.ts`
-- Cartilha JSON: `cartilha_pntp_2025_completa.json` -- all 176 criteria analyzed for orientacao lengths
-- Eval system: `evals/run_evals.ts`, `evals/lib/comparator.ts`, `evals/ground_truth.json`
-- CONTEXT.md: User decisions from Phase 4 discussion
+- Project codebase: `ai-verifier.ts`, `engine.ts`, `crawler.ts`, `firecrawl-fetcher.ts`, `scraper.ts`, `types.ts` -- direct code analysis
+- Project PMQ data: `PDFS/relatorios_transparencia_merged.json` -- criterion-level ground truth structure verified
+- Project eval framework: `evals/run_evals.ts`, `evals/lib/comparator.ts` -- existing eval infrastructure verified
+- Firecrawl SDK: `@mendable/firecrawl-js` ^4.15.4 already in project dependencies
 
 ### Secondary (MEDIUM confidence)
-- [Claude Haiku 4.5 specs](https://openrouter.ai/anthropic/claude-haiku-4.5) -- 200k context, 64k output, $0.25/$1.25 per 1M tokens
-- [Anthropic API documentation](https://docs.anthropic.com/) -- message format, max_tokens parameter
+- [Firecrawl Advanced Scraping Guide](https://docs.firecrawl.dev/advanced-scraping-guide) -- links format, PDF parsing, actions, crawl endpoint
+- [Firecrawl Scrape Endpoint Guide](https://www.firecrawl.dev/blog/mastering-firecrawl-scrape-endpoint) -- link extraction, PDF handling, actions list
+- [Firecrawl Crawl Endpoint Guide](https://www.firecrawl.dev/blog/mastering-the-crawl-endpoint-in-firecrawl) -- maxDiscoveryDepth, includePaths
+- [Karpathy autoresearch README](https://github.com/karpathy/autoresearch/blob/master/README.md) -- program.md pattern, agent loop, guardrails
 
 ### Tertiary (LOW confidence)
-- Cost estimates are based on observed token counts from current analysis runs + projected increases. Actual costs may vary by ~20%.
+- [pdf-parse npm](https://www.npmjs.com/package/pdf-parse) -- v2.4.5, TypeScript support, PDF text extraction
+- [unpdf GitHub](https://github.com/unjs/unpdf) -- modern alternative to pdf-parse
+- [VentureBeat autoresearch coverage](https://venturebeat.com/technology/andrej-karpathys-new-open-source-autoresearch-lets-you-run-hundreds-of-ai) -- Shopify adaptation details
 
 ## Metadata
 
 **Confidence breakdown:**
-- Standard stack: HIGH - all libraries already in use, no new dependencies
-- Architecture: HIGH - codebase is well-understood, changes are surgical and localized
-- Pitfalls: HIGH - identified from direct code analysis and eval history
-- Cost estimates: MEDIUM - based on projection from current usage patterns
+- Deep crawling architecture: HIGH - based on direct codebase analysis and Firecrawl docs
+- Autoresearch pattern: HIGH - Karpathy pattern well-documented, PMQ data structure verified from project files
+- Firecrawl link/PDF capabilities: MEDIUM - verified from docs but not yet tested in this project's context
+- Credit cost estimates: LOW - based on documentation, needs empirical validation
+- pdf-parse fallback: LOW - not yet tested in project, Firecrawl PDF may be sufficient
 
-**Research date:** 2026-03-12
-**Valid until:** 2026-04-12 (stable domain -- Haiku model and cartilha are fixed)
+**Research date:** 2026-03-14
+**Valid until:** 2026-03-28 (14 days -- Firecrawl API may add features; PMQ data is fresh as of 2026-03-10)
