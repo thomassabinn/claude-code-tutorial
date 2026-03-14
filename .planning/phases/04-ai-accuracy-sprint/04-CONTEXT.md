@@ -52,6 +52,13 @@ Achieve analysis precision comparable to a human auditor — the AI must correct
 - Analysis is slower but thorough — matches what a human TCE/Atricon evaluator would do
 - Depth over speed: complete content is more important than fast scraping
 
+### Scraping Ground Truth (shared with Plan 04)
+- User prepares a **manual table of expected sub-links** per criterion (all links a human auditor would follow)
+- User takes **manual screenshots** of each page/sub-page
+- Deep crawler compares found sub-links vs expected sub-links → **scraping completude metric**
+- This same dataset (expected links + screenshots) is reused in Plan 04 (autoresearch) as visual evidence
+- **Prepare once, use twice**: manual prep serves both scraping validation AND AI accuracy validation
+
 ## Implementation Decisions (Plan 04) — Autoresearch
 
 ### Approach (adapted from github.com/karpathy/autoresearch)
