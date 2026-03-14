@@ -165,15 +165,62 @@ src/lib/analysis/
 
 ### Plan 04: Autoresearch Architecture
 
+#### Karpathy Autoresearch — Actual Implementation (github.com/karpathy/autoresearch)
+
+**Core Philosophy (from README):** "You're not touching any of the Python files like you normally would as a researcher. Instead, you are programming the `program.md` Markdown files that provide context to the AI agents and set up your autonomous research org."
+
+**Three files that matter:**
+- `prepare.py` — FIXED. Data prep, evaluation function, constants. Never modified.
+- `train.py` — MODIFIABLE. The single file the agent edits. Everything fair game.
+- `program.md` — HUMAN-EDITED. Instructions for the agent (scope, metric, loop rules).
+
+**The experiment loop (from program.md):**
+```
+LOOP FOREVER:
+1. Look at git state (current branch/commit)
+2. Tune train.py with an experimental idea
+3. git commit
+4. Run experiment: `uv run train.py > run.log 2>&1`
+5. Read results: `grep "^val_bpb:" run.log`
+6. If empty → crashed. `tail -n 50 run.log` for stack trace
+7. Record in results.tsv (tab-separated)
+8. If improved → KEEP (advance branch)
+9. If equal/worse → git reset back to start
+```
+
+**Critical rules from Karpathy's program.md:**
+- **NEVER STOP**: "Do NOT pause to ask the human if you should continue. The human might be asleep."
+- **Crash handling**: If easy fix (typo, import) → fix and re-run. If fundamentally broken → skip, log crash, move on.
+- **Timeout**: >10 min → kill, treat as failure, revert.
+- **results.tsv format**: `commit | val_bpb | memory_gb | status | description` (tab-separated, NOT comma)
+- **Git isolation**: All work on dedicated `autoresearch/<tag>` branch
+- **Simplicity criterion**: "A small improvement that adds ugly complexity is not worth it. Removing something and getting equal/better results is a great outcome."
+
+**Design choices:**
+- Single file to modify (scope manageable, diffs reviewable)
+- Fixed time budget (experiments comparable regardless of changes)
+- Self-contained (one GPU, one file, one metric)
+
 #### Karpathy Pattern Applied to PNTP
 
 | Karpathy Original | PNTP Adaptation |
 |-------------------|-----------------|
-| `train.py` (modifiable) | `DIMENSION_INSTRUCTIONS` + system prompt in verifyWithAI() |
-| `prepare.py` (fixed) | Pipeline, scoring, cartilha orientacao (immutable) |
-| `program.md` | program.md defining agent scope, metric, escalation rules |
-| `val_bpb` metric | % of sub-items matching PMQ (disponibilidade, atualidade, etc.) |
-| 5-min GPU budget | Single AI call per criterion (~$0.05-0.10 per full municipality run) |
+| `train.py` (single modifiable file) | `DIMENSION_INSTRUCTIONS` + system prompt in verifyWithAI() |
+| `prepare.py` (fixed evaluation) | Pipeline, scoring, cartilha orientacao, comparator (immutable) |
+| `program.md` (agent instructions) | program.md defining scope, metric, keep/revert rules |
+| `val_bpb` (lower = better) | % sub-items matching PMQ (higher = better) |
+| 5-min GPU training budget | ~$0.05-0.10 per full municipality AI run (~2-3 min) |
+| `results.tsv` (keep/discard log) | `results.tsv` with accuracy%, changed dims, status |
+| git branch `autoresearch/<tag>` | git branch `autoresearch/<tag>` for isolation |
+| `git reset` on failure | `git reset` on failure (same pattern) |
+| NEVER STOP, autonomous loop | Autonomous loop with $5 budget cap |
+| Redirect output to `run.log` | Runner script outputs JSON comparison |
+
+**Key adaptation differences:**
+1. Karpathy modifies Python code (train.py). We modify TypeScript prompt strings (DIMENSION_INSTRUCTIONS). Simpler — just string edits, no compilation risk.
+2. Karpathy uses GPU compute. We use API credits (Haiku). Different budget model but same isolation idea.
+3. Karpathy's metric is a single float (val_bpb). Ours is sub-item-level accuracy — richer, can diagnose which dimensions need work.
+4. Karpathy runs `train.py` directly. We need a runner script that: loads cached HTML → runs verifyWithAI() → compares to PMQ → outputs metric.
 
 #### Autoresearch Loop
 
@@ -466,41 +513,115 @@ function compareSubItems(
 }
 ```
 
-### Autoresearch: program.md Template
+### Autoresearch: program.md Template (modeled on Karpathy's actual program.md)
 
 ```markdown
 # program.md -- PNTP Autoresearch Agent
 
-## Your Goal
-Improve AI verification accuracy against PMQ ground truth.
-Accuracy = % of sub-items where AI output matches PMQ (true/false).
+## Setup
 
-## What You CAN Modify
-1. DIMENSION_INSTRUCTIONS object in ai-verifier.ts (keys '1' through '26')
-2. System prompt text in verifyWithAI() function
-3. Sub-item instruction text in buildSubItemInstructions()
-4. JSON schema instructions in the user prompt
+To set up a new experiment run:
 
-## What You CANNOT Modify
-- Function signatures (verifyWithAI parameters, return type)
-- Data flow (how HTML gets to the verifier, how results get stored)
-- Scoring weights (disponibilidade 30%, atualidade 30%, etc.)
-- Cartilha orientacao_verificacao text (official answer key)
-- Auto-pass logic (downloadable_format, search_filter)
-- Pipeline orchestration (engine.ts, scraper.ts)
+1. **Agree on a run tag**: propose a tag based on today's date (e.g. `mar14`).
+   Branch `autoresearch/<tag>` must not already exist.
+2. **Create the branch**: `git checkout -b autoresearch/<tag>` from current master.
+3. **Read the in-scope files**:
+   - `assesi-pntp/src/lib/analysis/ai-verifier.ts` — the file you modify (DIMENSION_INSTRUCTIONS, system prompt)
+   - `assesi-pntp/evals/autoresearch/comparator.ts` — fixed evaluation (do not modify)
+   - `assesi-pntp/evals/autoresearch/runner.ts` — fixed runner (do not modify)
+4. **Verify cache exists**: Check that `assesi-pntp/evals/cache/alto-alegre/` has cached HTML.
+   If not, tell the human to run `npx tsx evals/autoresearch/cache-builder.ts`.
+5. **Initialize results.tsv**: Create with header row. Baseline recorded after first run.
+6. **Confirm and go**.
 
-## Measurement
+## Experimentation
+
+Each experiment runs the AI verifier against cached HTML and compares to PMQ ground truth.
 Run: `npx tsx evals/autoresearch/runner.ts --municipality alto-alegre`
-Output: accuracy % and per-criterion breakdown
 
-## Decision Rules
-- KEEP change if accuracy improves by >= 2 sub-items
-- REVERT if accuracy drops or stays the same
-- ESCALATE to Level 2 if accuracy plateaus for 10 iterations
-- STOP if accuracy >= 90% on Alto Alegre
+**What you CAN modify:**
+- `ai-verifier.ts` — this is the only file you edit. Specifically:
+  - `DIMENSION_INSTRUCTIONS` object (26 dimension-specific instruction strings)
+  - System prompt text in `verifyWithAI()`
+  - Sub-item instruction text in `buildSubItemInstructions()`
+  - JSON schema instructions in the user prompt
+
+**What you CANNOT modify:**
+- `comparator.ts` — fixed evaluation. PMQ comparison is the ground truth metric.
+- `runner.ts` — fixed runner. Iteration infrastructure is read-only.
+- `engine.ts`, `scraper.ts`, `scorer.ts` — pipeline orchestration is frozen.
+- Scoring weights (disponibilidade 30%, atualidade 30%, etc.)
+- Cartilha `orientacao_verificacao` text (official answer key)
+- Auto-pass logic (`downloadable_format`, `search_filter`)
+- Function signatures or return types
+- Install new packages or add dependencies
+
+**The goal:** Get the highest sub-item accuracy % vs PMQ.
+Accuracy = correctSubItems / totalSubItems * 100.
+
+**Simplicity criterion**: All else being equal, simpler prompt text is better.
+A small accuracy gain that adds ugly complexity to the prompt is not worth it.
+Conversely, simplifying a prompt and getting equal or better results is a great outcome.
+
+## Output format
+
+Runner prints:
+```
+---
+accuracy_pct:     82.5
+correct_items:    99
+total_items:      120
+dims_above_85:    8/13
+municipality:     alto-alegre
+run_duration_s:   145.2
+api_cost_usd:     0.08
+```
+
+Extract metric: `grep "^accuracy_pct:" run.log`
+
+## Logging results
+
+Log to `results.tsv` (tab-separated):
+
+```
+commit	accuracy_pct	cost_usd	status	description
+a1b2c3d	78.3	0.07	keep	baseline
+b2c3d4e	82.5	0.08	keep	stricter dim 5 empty-page check
+c3d4e5f	81.0	0.07	discard	added date format regex to dim 3
+```
+
+## The experiment loop
+
+LOOP FOREVER:
+
+1. Look at git state (current branch/commit)
+2. Form hypothesis ("dim 5 gives false positives on empty accordions")
+3. Modify `ai-verifier.ts` with the change
+4. git commit
+5. Run: `npx tsx evals/autoresearch/runner.ts --municipality alto-alegre > run.log 2>&1`
+6. Read results: `grep "^accuracy_pct:\|^correct_items:\|^api_cost_usd:" run.log`
+7. If grep empty → crash. `tail -n 50 run.log` for error. Fix if simple, skip if not.
+8. Record in results.tsv (do NOT commit results.tsv)
+9. If accuracy improved by >= 2 sub-items → KEEP (advance branch)
+10. If accuracy equal or worse → git reset to previous commit
+11. If accuracy >= 90% on Alto Alegre → validate on Bacuri + Godofredo
+12. If accuracy >= 85% on ALL 3 municipalities → STOP, report results
+
+**NEVER STOP** unless accuracy target reached or budget exhausted ($5 total).
+The human may be away. Continue autonomously.
+
+**Budget tracking**: Each run costs ~$0.05-0.10 (Haiku). At $5 budget = ~50-100 runs.
+Track cumulative cost in results.tsv. Stop if total exceeds $5.
+
+**Escalation**:
+- After 10 consecutive iterations with < 1% improvement at Level 1 (prompts):
+  escalate to Level 2 (analysis logic in scraper.ts scoring thresholds, auto-pass rules)
+- After 10 more stalled iterations at Level 2:
+  escalate to Level 3 (pipeline — HTML preprocessing, context extraction)
+- NEVER modify: scoring weights, cartilha orientacao, function signatures
 
 ## Current Baseline
-[filled by cache-builder after initial run]
+[filled by runner after initial baseline run]
 ```
 
 ## State of the Art
