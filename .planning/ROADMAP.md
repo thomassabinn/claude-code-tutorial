@@ -72,12 +72,13 @@ Plans:
   3. Auto-pass for gravacao_de_relatorio and downloadable_format is unconditional (no availability check needed)
   4. Each criterion result includes a personalized parecer describing the specific finding, not a generic template
   5. `npm run eval` shows 85%+ dimension accuracy across all 3 ground truth municipalities
-**Plans**: 3 plans
+**Plans**: 4 plans
 
 Plans:
 - [x] 04-01-PLAN.md -- Update types/schemas/DB for revisao_pendente + parecer, remove token cap and regex fallback from pipeline
 - [x] 04-02-PLAN.md -- Expand AI verifier with full orientacao text and parecer generation, wire parecer through to DB storage
-- [ ] 04-03-PLAN.md -- Run post-Phase-4 eval, validate 85%+ dimension accuracy, update baseline (gap closure)
+- [ ] 04-03-PLAN.md -- Deep crawling: sub-link navigation, PDF extraction, per-entity verification, content merging for AI verifier
+- [ ] 04-04-PLAN.md -- Autoresearch infrastructure: comparator, runner, cache-builder, program.md for iterative prompt optimization
 
 ### Phase 5: Review and Evidence
 **Goal**: Assesi team can review and correct AI analysis results before publishing reports to municipalities
@@ -118,6 +119,6 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 / 6 (5 and 6 can run in p
 | 1. Data Pipeline Foundation | 0/1 | Planning complete | - |
 | 2. Fetcher Simplification | 0/1 | Planning complete | - |
 | 3. Firecrawl JS Rendering | 2/2 | Complete   | 2026-03-12 |
-| 4. AI Accuracy Sprint | 2/3 | Gap closure | - |
+| 4. AI Accuracy Sprint | 2/4 | In progress | - |
 | 5. Review and Evidence | 0/0 | Not started | - |
 | 6. Tutorials and Chatbot | 0/0 | Not started | - |
