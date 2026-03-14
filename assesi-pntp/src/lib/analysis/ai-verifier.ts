@@ -48,6 +48,9 @@ const DIMENSION_INSTRUCTIONS: Record<string, string> = {
     'INFORMACOES ESTATICAS: Se a pagina mostra organograma, competencias, estrutura organizacional, enderecos, ' +
     'telefones, horarios, nomes de responsaveis — considere DISPONIVEL mesmo sem data recente. ' +
     'Estas informacoes sao estaticas e nao precisam de atualizacao frequente. ' +
+    'COMPETENCIAS (2.2): Uma lista de CARGOS, FUNCOES ou ATRIBUICOES de servidores/setores ' +
+    'SATISFAZ o criterio de competencias. Nao exija documento formal separado — ' +
+    'a estrutura organizacional com cargos/funcoes listados = competencias divulgadas. ' +
     'Para atualidade: considere ATUALIZADO se a pagina tem conteudo relevante e substantivo, mesmo sem data explicita.',
 
   '3': // Receita
@@ -218,22 +221,37 @@ function buildSubItemInstructions(requiredItems: Record<string, number>, criteri
 
   if ('availability' in requiredItems) {
     instructions.push(
-      `- "availability": A pagina contem as INFORMACOES REAIS pedidas pelo criterio? ` +
+      `- "availability": A pagina contem as INFORMACOES pedidas pelo criterio? ` +
       `REGRAS: (1) Paginas de erro, vazias, ou com conteudo totalmente diferente = false. ` +
       `(2) Paginas com APENAS menu de navegacao sem dados reais = false. ` +
-      `(3) "Declaracao de inexistencia" ("nao ha X a declarar") = false. ` +
+      `(3) DECLARACAO DE INEXISTENCIA: Se a pagina contem uma declaracao formal de que ` +
+      `a informacao nao existe (ex: "nao ha convenios a declarar", "nao houve dispensas no periodo", ` +
+      `"nao ha divida ativa"), isso E UMA RESPOSTA VALIDA e = true. ` +
+      `A metodologia PNTP reconhece declaracoes de inexistencia como conformidade. ` +
       `(4) Paginas com dados REAIS e concretos do assunto pedido = true. ` +
       `(5) Para informacoes ESTATICAS (estrutura, competencias, enderecos, organograma): ` +
-      `se a pagina mostra essas informacoes de forma substantiva = true.`
+      `se a pagina mostra essas informacoes de forma substantiva = true. ` +
+      `(6) COMPETENCIAS: Listas de cargos, funcoes, atribuicoes de servidores/setores = true para criterios de competencias.`
     )
   }
 
   if ('recency' in requiredItems) {
+    // Calculate the cutoff date programmatically so AI doesn't need to do date math
+    const cutoffDate = new Date()
+    cutoffDate.setDate(cutoffDate.getDate() - recencyDays)
+    const cutoffStr = cutoffDate.toLocaleDateString('pt-BR')
+
     instructions.push(
-      `- "recency": Ha dados publicados ou atualizados nos ultimos ${recencyDays} dias a partir de ${today}? ` +
-      `Procure DATAS no conteudo (formato DD/MM/AAAA, AAAA-MM-DD, ou escrito por extenso).${recencyNote} ` +
-      `Se encontrar data, informe em "lastDate". Se NAO encontrar nenhuma data mas o conteudo ` +
-      `e claramente atual (informacoes institucionais, dados do exercicio corrente), pode ser true.`
+      `- "recency": Ha dados publicados ou atualizados DEPOIS de ${cutoffStr} (${recencyDays} dias atras)? ` +
+      `DATA DE HOJE: ${today}. ` +
+      `Procure DATAS no conteudo (formato DD/MM/AAAA, AAAA-MM-DD, ou escrito por extenso). ` +
+      `REGRA: compare a data mais recente encontrada com ${cutoffStr}. Se a data mais recente >= ${cutoffStr}, ` +
+      `entao recency = true. Se a data mais recente < ${cutoffStr}, entao recency = false. ` +
+      `ATENCAO: "competencia" em folha de pagamento (ex: "FEVEREIRO - FOLHA NORMAL") se refere ao MES ` +
+      `de pagamento, NAO a data de admissao — use a competencia mais recente para avaliar atualidade.${recencyNote} ` +
+      `Se encontrar data, informe em "lastDate" no formato DD/MM/AAAA. ` +
+      `DECLARACAO DE INEXISTENCIA: Se a pagina contem declaracao de inexistencia dentro do prazo ` +
+      `(ex: declaracao do exercicio corrente), considere atualidade = true.`
     )
   }
 
@@ -241,7 +259,9 @@ function buildSubItemInstructions(requiredItems: Record<string, number>, criteri
     instructions.push(
       `- "historical_series": Ha dados de 3 ou mais exercicios/anos diferentes? ` +
       `Procure: seletores de ano, abas por exercicio, dados de multiplos anos na mesma pagina, ` +
-      `links para anos anteriores. Informe quantos anos encontrou em "yearsFound".`
+      `links para anos anteriores. Informe quantos anos encontrou em "yearsFound". ` +
+      `DECLARACAO DE INEXISTENCIA: Se ha declaracao de inexistencia valida, ` +
+      `considere serie historica = true (a declaracao cobre todos os sub-itens).`
     )
   }
 
@@ -361,13 +381,16 @@ export async function verifyWithAI(
     structuredContext + '\n\n' +
     `AVALIE os seguintes sub-itens:\n${subItemInstructions}\n\n` +
     `REGRAS OBRIGATORIAS:\n` +
-    `1. "disponibilidade" = true SOMENTE se a pagina contem DADOS REAIS ` +
-    `(registros, tabelas com linhas de dados, documentos, informacoes concretas). ` +
-    `Paginas vazias, menus sem dados, "nenhum registro", formularios sem resultados = false.\n` +
-    `2. Para informacoes ESTATICAS (dim 2): organograma, estrutura, enderecos = considere disponivel ` +
-    `se o conteudo esta presente de forma substantiva.\n` +
-    `3. NAO de credito para paginas que apenas MENCIONAM o assunto sem apresentar dados.\n` +
-    `4. Seja PRECISO: se a informacao esta claramente la, marque true. Se nao esta, marque false.\n\n` +
+    `1. "disponibilidade" = true se a pagina contem DADOS REAIS ` +
+    `(registros, tabelas com linhas de dados, documentos, informacoes concretas) ` +
+    `OU uma DECLARACAO FORMAL DE INEXISTENCIA (ex: "nao ha X a declarar", "sem ocorrencia no periodo"). ` +
+    `Declaracoes de inexistencia sao conformidade valida na metodologia PNTP.\n` +
+    `2. Para informacoes ESTATICAS (dim 2): organograma, estrutura, enderecos, ` +
+    `CARGOS, FUNCOES, COMPETENCIAS = considere disponivel se o conteudo esta presente.\n` +
+    `3. NAO de credito para paginas que apenas MENCIONAM o assunto sem apresentar dados NEM declaracao.\n` +
+    `4. Seja PRECISO: se a informacao esta claramente la, marque true. Se nao esta, marque false.\n` +
+    `5. "Nenhum registro encontrado" em resposta a um FILTRO/BUSCA pode significar que nao ha dados ` +
+    `para aquele filtro especifico, nao que a informacao nao existe — avalie o contexto.\n\n` +
     `Responda APENAS em JSON valido:\n` +
     `{\n` +
     `  ${subItemKeys.map(k => `"${k}":{"pass":true/false,"evidence":"explicacao breve"}`).join(',\n  ')},\n` +

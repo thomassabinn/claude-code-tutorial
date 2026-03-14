@@ -268,23 +268,23 @@ export function AnalysisProgressPanel({
         <div className="p-5 space-y-4">
           <div className="grid grid-cols-3 gap-3">
             <div className="text-center p-3 bg-background rounded-lg">
-              <p className="text-2xl font-bold">{status.overall_score?.toFixed(1)}</p>
+              <p className="text-2xl font-bold font-display">{status.overall_score?.toFixed(1)}</p>
               <p className="text-xs text-muted-foreground">Score</p>
             </div>
             <div className="text-center p-3 bg-background rounded-lg">
               {status.seal && SEAL_LABELS[status.seal] ? (
                 <>
-                  <p className={`text-2xl font-bold ${SEAL_TEXT_CLASS[status.seal]}`}>
+                  <p className={`text-2xl font-bold font-display ${SEAL_TEXT_CLASS[status.seal]}`}>
                     {SEAL_EMOJI[status.seal]}
                   </p>
                   <p className="text-xs text-muted-foreground">{SEAL_LABELS[status.seal]}</p>
                 </>
               ) : (
-                <p className="text-2xl font-bold text-muted-foreground">—</p>
+                <p className="text-2xl font-bold text-muted-foreground font-display">—</p>
               )}
             </div>
             <div className="text-center p-3 bg-background rounded-lg">
-              <p className="text-2xl font-bold">{status.duration_seconds}s</p>
+              <p className="text-2xl font-bold font-display">{status.duration_seconds}s</p>
               <p className="text-xs text-muted-foreground">Duracao</p>
             </div>
           </div>

@@ -9,7 +9,12 @@ const sealConfig: Record<string, { label: string; emoji: string; color: string; 
   diamante: { label: 'Diamante', emoji: '💎', color: 'text-assesi-blue', bg: 'bg-assesi-blue/10' },
   ouro: { label: 'Ouro', emoji: '🥇', color: 'text-assesi-yellow', bg: 'bg-assesi-yellow/10' },
   prata: { label: 'Prata', emoji: '🥈', color: 'text-gray-400', bg: 'bg-gray-400/10' },
+  elevado: { label: 'Elevado', emoji: '🏅', color: 'text-purple-400', bg: 'bg-purple-400/10' },
+  intermediario: { label: 'Intermediário', emoji: '📊', color: 'text-amber-400', bg: 'bg-amber-400/10' },
+  basico: { label: 'Básico', emoji: '📋', color: 'text-orange-400', bg: 'bg-orange-400/10' },
+  inicial: { label: 'Inicial', emoji: '🔰', color: 'text-red-400', bg: 'bg-red-400/10' },
   bronze: { label: 'Bronze', emoji: '🥉', color: 'text-assesi-yellow', bg: 'bg-assesi-yellow/10' },
+  inexistente: { label: 'Inexistente', emoji: '⚫', color: 'text-muted-foreground', bg: 'bg-muted/10' },
 }
 
 export default async function MunicipalityDetailPage({
@@ -71,7 +76,7 @@ export default async function MunicipalityDetailPage({
             </span>
           </div>
           <div>
-            <h2 className="text-2xl font-bold">{municipality.name}</h2>
+            <h2 className="text-2xl font-bold font-display">{municipality.name}</h2>
             <div className="flex items-center gap-3 text-sm text-muted-foreground mt-1">
               <span>{municipality.state_code}</span>
               <span>•</span>
@@ -104,25 +109,25 @@ export default async function MunicipalityDetailPage({
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
         <div className="bg-card rounded-xl border border-border/50 p-4">
           <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">Score Atual</p>
-          <p className="text-2xl font-bold text-foreground">
+          <p className="text-2xl font-bold text-foreground font-display">
             {municipality.current_score != null ? municipality.current_score.toFixed(1) : '—'}
           </p>
         </div>
         <div className="bg-card rounded-xl border border-border/50 p-4">
           <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">Selo</p>
           {seal ? (
-            <p className={`text-2xl font-bold ${seal.color}`}>{seal.emoji} {seal.label}</p>
+            <p className={`text-2xl font-bold font-display ${seal.color}`}>{seal.emoji} {seal.label}</p>
           ) : (
-            <p className="text-2xl font-bold text-muted-foreground">—</p>
+            <p className="text-2xl font-bold text-muted-foreground font-display">—</p>
           )}
         </div>
         <div className="bg-card rounded-xl border border-border/50 p-4">
           <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">URLs Mapeadas</p>
-          <p className="text-2xl font-bold text-foreground">{urlCount || 0} <span className="text-sm font-normal text-muted-foreground">/ {criteriaCount || 103}</span></p>
+          <p className="text-2xl font-bold text-foreground font-display">{urlCount || 0} <span className="text-sm font-normal text-muted-foreground">/ {criteriaCount || 103}</span></p>
         </div>
         <div className="bg-card rounded-xl border border-border/50 p-4">
           <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">Análises</p>
-          <p className="text-2xl font-bold text-foreground">{analyses?.length || 0}</p>
+          <p className="text-2xl font-bold text-foreground font-display">{analyses?.length || 0}</p>
         </div>
       </div>
 

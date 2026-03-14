@@ -5,8 +5,12 @@ const sealConfig: Record<string, { label: string; emoji: string; color: string }
   diamante: { label: 'Diamante', emoji: '💎', color: 'text-assesi-blue' },
   ouro: { label: 'Ouro', emoji: '🥇', color: 'text-assesi-yellow' },
   prata: { label: 'Prata', emoji: '🥈', color: 'text-gray-400' },
+  elevado: { label: 'Elevado', emoji: '🏅', color: 'text-purple-400' },
+  intermediario: { label: 'Intermediário', emoji: '📊', color: 'text-amber-400' },
+  basico: { label: 'Básico', emoji: '📋', color: 'text-orange-400' },
+  inicial: { label: 'Inicial', emoji: '🔰', color: 'text-red-400' },
   bronze: { label: 'Bronze', emoji: '🥉', color: 'text-assesi-yellow' },
-  inexistente: { label: 'Sem selo', emoji: '⚫', color: 'text-muted-foreground' },
+  inexistente: { label: 'Inexistente', emoji: '⚫', color: 'text-muted-foreground' },
 }
 
 const stateNames: Record<string, string> = {
@@ -32,7 +36,7 @@ export default async function MunicipalitiesPage() {
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h2 className="text-2xl font-bold">Municípios</h2>
+          <h2 className="text-2xl font-bold font-display">Municípios</h2>
           <p className="text-muted-foreground text-sm">
             Gerencie os portais de transparência dos seus municípios
           </p>

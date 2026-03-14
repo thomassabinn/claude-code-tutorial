@@ -1,0 +1,102 @@
+[
+  {
+    "page": 91,
+    "figura": 33,
+    "descricao": "Exemplo de divulgacao de editais de concursos e selecao publica. Mostra portal de transparencia com secao 'Servidores' contendo menu lateral com opcoes (Acesso a Informacao, Servidores, Concursos, etc.) e abas de navegacao (Empregados Publicos, Concursos, Terceirizados). Abaixo, secao 'Editais' exibe cards de concurso 01/2022 com multiplos editais listados (Edital 01002, retificacoes, homologacoes, convocacoes), cada um com botoes 'Acesse no portal' e 'Acesse no diario'."
+  },
+  {
+    "page": 94,
+    "figura": 34,
+    "descricao": "Exemplo de divulgacao de informacoes sobre os demais atos dos concursos publicos e processos seletivos. Mostra tabela detalhada de acompanhamento de concurso com colunas: numero, descricao da publicacao, e informacoes complementares. Lista cronologica de atos do concurso (editais de homologacao, convocacoes de 1a a 9a chamada, retificacoes) com datas e links. Abaixo, secao separada mostra concursos anteriores (2019) com links para auditor de controle e procurador do Ministerio Publico."
+  },
+  {
+    "page": 95,
+    "figura": 35,
+    "descricao": "Exemplo de divulgacao de filtro de informacoes sobre os demais atos dos concursos publicos e processos seletivos. Mostra pagina 'Editais de Concursos - Concurso' com filtros por Categoria, Situacao, Ano e Parte do Titulo ou da Descricao, com botao 'Pesquisar'. Abaixo, lista dois resultados: Edital de Prorrogacao No. 02/2017 e Edital de Prorrogacao No. 01/2017, cada um com detalhes como modalidade (Concurso), situacao, numero do edital e data."
+  },
+  {
+    "page": 100,
+    "figura": 36,
+    "descricao": "Exemplo de divulgacao de filtro de pesquisa em licitacoes. Mostra interface de consulta de licitacoes com campos de filtro incluindo modalidade, numero, objeto, situacao e periodo (data inicio/fim). Abaixo, tabela de resultados com colunas para numero, modalidade, objeto e situacao das licitacoes."
+  },
+  {
+    "page": 100,
+    "figura": 37,
+    "descricao": "Exemplo de divulgacao de listagem de licitacoes. Mostra tabela com colunas: Servico, Procedimento, N. Processo, N. Licitacao, Modalidade e valores, listando registros de licitacoes com dados como numeros de processo e modalidades."
+  },
+  {
+    "page": 101,
+    "figura": 38,
+    "descricao": "Exemplo de divulgacao de edital de licitacao. Mostra detalhamento de uma Concorrencia 001/2024 com campos: descricao/objeto, numero do processo, data de abertura de licitacao, data de publicacao no diario, modalidade de licitacao (PPP), e secao de anexos destacada com borda vermelha contendo arquivos PDF do edital (Aviso de Licitacao, Projeto Descritivo de Arquitetura e Complementares, Modelo de Proposta/Planilha Orcamentaria)."
+  },
+  {
+    "page": 103,
+    "figura": 39,
+    "descricao": "Exemplo de divulgacao dos demais documentos das fases interna e externa. Mostra tabela com abas de navegacao (Edital/Retificacoes, Publicacoes, Contratos, Propostas, Controle, Atas, Pareceres, Adjudicacao, Homologacao, Certidoes, Empenhos). A aba ativa exibe lista de documentos com nomes de arquivo (Edital Concorrencia, Ata de abertura, Resultado, Publicacao no Diario, Projeto Basico, etc.) com links para download e tamanho dos arquivos em KB."
+  },
+  {
+    "page": 105,
+    "figura": 40,
+    "descricao": "Exemplo de divulgacao dos documentos do processo de dispensa de licitacao. Mostra tabela com detalhes de processo de dispensa incluindo campos: objeto, data de abertura, modalidade, situacao, e valor. Abaixo, secao 'Documentos de Contratacao' lista documentos anexados com opcoes de download. Destaque para aviso informando que 'O parecer do agente de contratacao foi inserido nos autos do processo'."
+  },
+  {
+    "page": 107,
+    "figura": 41,
+    "descricao": "Exemplo de divulgacao do plano de contratacao anual. Mostra pagina 'Licitacoes e Contratacoes' com menu de navegacao contendo icones para: Plano Anual de Contratacoes, Licitacoes, Empresas, Contratos, Contratacoes, Aquisicoes Mensais e Ordem Cronologica."
+  },
+  {
+    "page": 109,
+    "figura": 42,
+    "descricao": "Exemplo de divulgacao de relacao licitantes sancionados. Mostra interface de consulta com filtros aplicados e area 'Tabela de dados' para exibicao dos resultados de licitantes com sancoes."
+  },
+  {
+    "page": 109,
+    "figura": 43,
+    "descricao": "Exemplo de divulgacao de detalhamento de sancao em licitacao. Mostra formulario detalhado com campos: detalhamento da sancao, categoria, tipo de sancao, CNPJ/razao social da empresa, data inicio e fim da sancao, publicacao (com data e diario oficial), detalhamento do texto de publicacao, data de cadastro no sistema e observacoes."
+  },
+  {
+    "page": 112,
+    "figura": 44,
+    "descricao": "Exemplo de divulgacao de contratos e aditivos. Mostra tabela de documentos com colunas: Numero, Processo, Modalidade, Publicacao, Vigencia (inicio e fim), Fornecedor, Objeto, Valor e Tipo. Lista varios registros de contratos com dados completos, incluindo opcoes de visualizacao/download destacadas com icones em vermelho."
+  },
+  {
+    "page": 113,
+    "figura": 45,
+    "descricao": "Exemplo de divulgacao de relacao de fiscais de contratos. Mostra tabela simples com colunas: Responsavel, Cargo, Tipo (Titular/Suplente), N. Contrato, N. do Aditivo, Sit. Fiscal/Responsavel. Lista nomes de fiscais (Maria Brasil, Jose Brasil, Pedro Brasil, Maria Brasil) com seus respectivos cargos e contratos atribuidos."
+  },
+  {
+    "page": 116,
+    "figura": 46,
+    "descricao": "Exemplo de divulgacao de ordem cronologica de pagamentos. Mostra tabela com colunas numeradas incluindo: N. Empenho, Fonte, Funcao, Subfuncao, Programa, Atividade, Credor, Data do Empenho, Valor Empenhado e Valor Pago. Destaque com borda vermelha na coluna de datas para evidenciar a ordem cronologica dos registros."
+  },
+  {
+    "page": 118,
+    "figura": 47,
+    "descricao": "Exemplo de divulgacao sobre obras. Mostra interface de portal com secao 'Obras Publicas' contendo filtros por periodo e abas de navegacao (Informacoes, Mapa, Favoritas). Tabela lista obras com colunas para numero, descricao/objeto da obra, situacao, datas e valores."
+  },
+  {
+    "page": 120,
+    "figura": 48,
+    "descricao": "Exemplo de divulgacao de quantitativos, precos unitarios e totais contratados. Mostra detalhamento de obra com secao 'Servicos da Obra' contendo CNPJ/razao social e dados do contrato. Abaixo, tabela 'Itens da Obra' com colunas: Sequencia, Descricao, Unidade, Valor Unitario, Quantidade e Tipo/Planilha, listando itens especificos da obra com valores."
+  },
+  {
+    "page": 123,
+    "figura": 49,
+    "descricao": "Exemplo de divulgacao do balanco geral do ano anterior. Mostra pagina com titulo 'Demonstrativos CONSOLIDADOS - Administracao Direta e Indireta' listando Demonstracoes Contabeis Aplicadas ao Setor Publico (DCASP) conforme Lei 4320/1964, incluindo: Balanco Orcamentario, Balanco Financeiro, Balanco Patrimonial, Demonstracao das Variacoes Patrimoniais, Demonstracao das Mutacoes no Patrimonio Liquido, e anexos da Lei 4320/1964 como Receita/Despesa por Categorias Economicas, Programa de Trabalho, entre outros."
+  },
+  {
+    "page": 124,
+    "figura": 50,
+    "descricao": "Exemplo de divulgacao do Relatorio de Gestao ou Atividades. Mostra pagina com listas organizadas por ano (2023, 2022, 2021) de 'Relatorio de atividades e prestacao de contas'. Cada ano contem links para: Relatorio de Atividades e Prestacao de Contas anual, Relatorios de Atividades trimestrais (1o, 2o, 3o e 4o Trimestre). Links em azul indicam documentos pesquisaveis/acessiveis."
+  },
+  {
+    "page": 129,
+    "figura": 51,
+    "descricao": "Exemplo de divulgacao do Plano Estrategico. Mostra capa de documento intitulado 'PLANO ESTRATEGICO 2021-2028' com design em tons de azul e formato de livro/publicacao institucional. Acompanha link 'Baixar(14 Mb)' para download do documento."
+  },
+  {
+    "page": 130,
+    "figura": 52,
+    "descricao": "Exemplo de divulgacao do PPA (Plano Plurianual). Mostra pagina 'Orcamento Publico - Lista de documentos' com URL do tipo LDO.BR/COP. Menu de navegacao com abas: Institucional, Orcamento, LOA, LDO, PPA/Multianual. Secao 'Pecas Orcamentarias ou Leis Orcamentarias' com subitem 'Planos de orcamento' e link 'PPA - Plano Multianual' para acesso ao documento."
+  }
+]

@@ -1,23 +1,24 @@
-# Analysis Engine v2.0
+# Analysis Engine v3.0
 
 ## Architecture
 
 In-process Next.js API route (maxDuration=300s). No standalone worker or queue. Source: `src/lib/analysis/`.
 
-### Pipeline (v2.0)
+### Pipeline (v3.0)
 
-**Clean auto-URLs → Crawl → AI URL Discovery → Fallback paths → Fetch (HTTP+Browser) → AI Verify → Regex fallback → Score → DB → Kanban cards**
+**Clean auto-URLs → Crawl → AI URL Discovery → Apify Batch Fetch (cloud) → Unavailable check (cascade 0) → AI Verify ("Prompt Matador") → Regex fallback → Conditional auto-pass → Score → DB → Kanban cards**
 
 | File | Role |
 |------|------|
 | `types.ts` | TypeScript interfaces for analysis pipeline |
-| `scraper.ts` | HTTP fetch with retry, `fetchPageWithFallback()`, regex checkers (fallback) |
-| `browser-fetcher.ts` | **NEW v2.0** — Playwright + @sparticuz/chromium for JS-rendered pages |
+| `apify-fetcher.ts` | **NEW v3.0** — Apify cloud scraping via `apify/web-scraper` actor (batch) |
+| `scraper.ts` | HTTP fetch with retry, `fetchPageWithFallback()`, regex checkers (fallback), global auto-pass |
+| `browser-fetcher.ts` | **DEPRECATED** — Playwright fallback when APIFY_TOKEN not set |
 | `crawler.ts` | crawlPortal(), `suggestMappingsWithAI()`, keyword fallback, `CRITERION_PATHS` |
-| `ai-verifier.ts` | **NEW v2.0** — Claude AI evaluates each sub-item like a human auditor |
+| `ai-verifier.ts` | **REWRITTEN v3.0** — "Prompt Matador" with dimension-specific rules, 25k char limit |
 | `ai-analyzer.ts` | Shared `callClaude()` + PDF content analyzer |
 | `scorer.ts` | Score calculation: criterion → dimension → overall → seal |
-| `engine.ts` | `runAnalysis()` orchestrator v2.0.0 |
+| `engine.ts` | `runAnalysis()` orchestrator v3.0.0 |
 
 ## Two-Step API Flow
 
@@ -26,35 +27,51 @@ In-process Next.js API route (maxDuration=300s). No standalone worker or queue. 
 3. **GET `/api/analysis/status/[id]`** — client polls every 2–2.5s for progress
 4. **POST `/api/analysis/cancel/[id]`** — marks running analysis as failed
 
-## v2.0 New Features
+## v3.0 Changes (from v2.0)
 
-### Phase 1: AI-First Verification (`ai-verifier.ts`)
+### Apify Cloud Scraping (`apify-fetcher.ts`)
 
-- Replaces regex keyword checkers with Claude Haiku evaluation
-- Each sub-item (availability, recency, historical_series, downloadable_format, search_filter) evaluated by AI
-- AI reads stripped page text (max 10,000 chars), responds in JSON
-- Evidence prefixed with `[IA]` in results
-- Falls back to regex if AI call fails (timeout, API error, malformed response)
-- Token tracking per criterion for cost estimation
+- **Replaces Playwright** for JS-rendered pages — runs in Apify cloud, no local Chromium needed
+- Uses `apify/web-scraper` actor with custom `pageFunction`
+- **Batch fetching** — all unique URLs in a single actor run (1 API call, not N)
+- Extracts structured data: cleanText, tables, downloadLinks, datesFound
+- Structured data attached as non-enumerable `_apifyData` on PageFetchResult (backward-compatible)
+- Helper: `getApifyData(result)` returns typed structured data or null
+- Fallback: if APIFY_TOKEN missing or Apify fails, falls back to HTTP + Playwright
+- Config: `APIFY_TOKEN` env var, timeout 120s per page, maxConcurrency=5
 
-### Phase 2: Browser Fetch (`browser-fetcher.ts`)
+### "Prompt Matador" AI Verifier (`ai-verifier.ts`)
 
-- `needsBrowserFetch(url, contentLength)` — checks URL patterns (IPs, non-standard ports, SCPIWEB, e-Cidade, Betha, etc.)
-- `fetchPageWithBrowser(url)` — launches headless Chromium via Playwright, waits for `networkidle`
-- Gracefully fails if Playwright not installed (logs warning, returns empty)
-- Integrated via `fetchPageWithFallback()` in scraper.ts: HTTP first, browser if content < 1000 chars + JS-heavy pattern
+- **Complete rewrite** of the AI verification prompt for precision
+- Content limit: **25k chars** (up from 10k) — Apify gives cleaner text so more can be sent
+- Max tokens: **800** (up from 600)
+- **Dimension-specific instructions** (`DIMENSION_INSTRUCTIONS`) — each of the 20 dimensions has tailored rules:
+  - Dim 2 (Institucional): static info counts as available
+  - Dims 5, 9 (Convenios, Contratos): strict rules requiring REAL data records
+  - Dim 8 (Licitacoes): each sub-criterion requires specific data type
+  - Dim 11 (Planejamento): 365-day recency for annual documents
+- **Structured data context** from Apify (table count, download links, dates found)
+- Uses Apify cleanText if available, falls back to HTML stripping
+- Evidence-based: requires specific text excerpts as proof
 
-### Phase 3: AI URL Discovery (`crawler.ts`)
+### Unavailable Cascade + Conditional Auto-Pass (`scraper.ts`)
 
-- `suggestMappingsWithAI(links, criteria)` — sends up to 150 crawled links + criteria to Claude in one API call
-- AI maps links to criteria codes with high confidence
+- **Cascade rule:** If `disponibilidade = false` → ALL other sub-items = 0 (no further checks)
+- **Pre-check:** Pages with status=0, error, 4xx+, or <200 chars → instant 0 for ALL items (no AI call)
+- **Conditional auto-pass:** `downloadable_format` + `search_filter` auto-pass ONLY when `disponibilidade = true`
+- Implemented via `ASSESI_AUTO_PASS_ITEMS` Set in `scoreVerificationItems()`
+- **PNTP standard weights:** disponibilidade 30%, atualidade 30%, série histórica 20%, gravação 10%, filtro 10%
+
+### AI URL Discovery (`crawler.ts`) — Unchanged from v2.0
+
+- `suggestMappingsWithAI(links, criteria)` — sends up to 150 crawled links + criteria to Claude
 - Falls back to keyword-based `suggestMappings()` if AI returns 0 results
-- `CRITERION_PATHS` — per-criterion fallback URL paths (e.g., 5.1→`convenios_recebidos`)
+- `CRITERION_PATHS` — per-criterion fallback URL paths
 - `generateFallbackUrls()` — tries criterion-specific paths first, then dimension-level
 
-### Auto-cleanup of Old Mappings
+### Auto-cleanup of Old Mappings — Unchanged
 
-Engine v2.0 deletes old auto-discovered URLs (`mapped_by='engine', mapped_method='auto'`) from `url_dictionaries` before each analysis, forcing AI to re-discover fresh mappings.
+Engine deletes old auto-discovered URLs (`mapped_by='engine', mapped_method='auto'`) from `url_dictionaries` before each analysis.
 
 ## Scraper Details (`scraper.ts`)
 
@@ -69,9 +86,12 @@ Engine v2.0 deletes old auto-discovered URLs (`mapped_by='engine', mapped_method
 ## AI Analyzer (`ai-analyzer.ts`)
 
 - **Model:** `claude-haiku-4-5-20251001` (IMPORTANT: hyphens not dots)
+- **Temperature: 0** — critical for deterministic results (added 2026-03-10)
 - Shared `callClaude(prompt, maxTokens, systemPrompt)` used by ai-verifier, crawler, and analyzeWithAI
 - `analyzeWithAI()` for `requires_pdf` criteria — extra compliance check
 - JSON parsing, token/cost tracking
+- Circuit breaker: opens after 5 failures, resets after 60s
+- Retry: up to 2 retries with exponential backoff on 429/5xx
 
 ## DB Insert Strategy
 
@@ -85,23 +105,23 @@ Engine v2.0 deletes old auto-discovered URLs (`mapped_by='engine', mapped_method
 - `GET /api/analysis/export/pdf/[id]` — PDF report via @react-pdf/renderer
 - `GET /api/analysis/export/excel/[id]` — Excel export via ExcelJS
 
-## Known Issues (v2.0)
+## Known Issues (v3.0)
 
-### SCPIWEB Pages Not Rendering (OPEN)
-- IP:port URLs (e.g., `177.136.250.170:5656/SCPIWEB_*`) return only nav menus
-- Content is JS-rendered; HTTP fetch gets skeleton HTML
-- Playwright exists but may not be rendering properly — needs debugging
-- AI correctly detects "apenas menu de navegação" but can't score content that isn't there
+### SCPIWEB Pages (MITIGATED by Apify)
+- IP:port URLs (e.g., `177.136.250.170:5656/SCPIWEB_*`) are JS-rendered
+- v3.0: Apify handles JS rendering in cloud — should produce cleaner results
+- Fallback: DB cache (24h TTL) + best-of-N fetch still available if Apify misses
 
-### URL Discovery Mismatches (OPEN)
-- Some criteria map to wrong sites entirely (e.g., 5.1-5.3 → atricon.org.br)
-- `CRITERION_PATHS` in crawler.ts needs expansion with ALL known portal paths
-- Manual PMQ shows correct URLs that the auto-discovery misses
+### Scoring Model Discrepancies (OPEN — awaiting v3.0 eval)
+- Engine uses partial credit (e.g., 80% for 4/5 sub-items) — see `agent_docs/scoring_rules.md`
+- v3.0 "Prompt Matador" should reduce AI overcrediting on thin-content pages
+- Need to re-run eval to assess impact
 
-### Scoring Model May Differ from Manual PMQ
-- Auto gives partial scores (80% for 4/5 sub-items passing)
-- Manual PMQ may use binary (Conforme only if ALL pass)
-- Need to verify against PNTP 2025 official scoring rules
+### RESOLVED Issues
+- **AI Verifier Consistency** — Fixed via temperature=0 in `callClaude()`
+- **URL Discovery** — Fixed via expanded `CRITERION_PATHS` in crawler.ts
+- **SCPIWEB JS Rendering** — Fixed via DB cache + content stabilization + best-of-N fetch
+- **Convenios Inflation** — Reduced ~60% via hybrid AI prompt (now further improved in v3.0)
 
 ## Portal Fetch Challenges
 

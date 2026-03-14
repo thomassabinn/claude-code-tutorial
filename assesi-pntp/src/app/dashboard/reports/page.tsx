@@ -11,7 +11,7 @@ export default async function ReportsPage() {
     <div>
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-2xl font-semibold text-white">Relatórios</h1>
+          <h1 className="text-2xl font-semibold text-white font-display">Relatórios</h1>
           <p className="text-sm text-white/40 mt-1">Exporte e gerencie relatórios de conformidade PNTP</p>
         </div>
       </div>

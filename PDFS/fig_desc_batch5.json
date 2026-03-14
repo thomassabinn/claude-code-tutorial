@@ -1,0 +1,67 @@
+[
+  {
+    "page": 218,
+    "figura": 116,
+    "descricao": "Tabela de informativos de licitações e contratos com colunas: Informativo, Arquivo, Data de Publicação e Data de Atualização. Exibe 4 registros de 'Informativo de Licitações e Contratos' numerados (#76, #75, #73, #72) com datas entre 2023 e 2024. Inclui barra de pesquisa no topo com texto 'Acesse a pesquisa nos Informativos de Licitações e Contratos' e paginação. Exemplo de divulgação de informativo de jurisprudência."
+  },
+  {
+    "page": 219,
+    "figura": 117,
+    "descricao": "Seção de portal de transparência exibindo cartilhas, manuais e tutoriais. Filtro por tipo selecionado como 'Cartilha, Manual ou Tutorial'. Mostra 3 publicações em formato de cards com capas: 'Licitações e Contratos: Orientações e Jurisprudência do TCU', 'Referencial de Combate a Fraude e Corrupção', e 'Relatório de Gestão: Guia para Elaboração na Forma de Relatório Integrado'. Exemplo de divulgação de informações técnicas de cunho orientativo."
+  },
+  {
+    "page": 222,
+    "figura": 118,
+    "descricao": "Seção 'Informações dos Fiscalizados (Controle Social)' com ícones de navegação para diferentes categorias: Receitas, Despesas, Licitações e Contratos. Barra de ferramentas com opções de formato (impressora, planilha) e campo de busca. Exemplo de divulgação dos dados atualizados dos fiscalizados, referente a dados encaminhados pelos Poderes ou órgãos fiscalizados sobre despesa e receita em formato aberto e estruturado."
+  },
+  {
+    "page": 225,
+    "figura": 119,
+    "descricao": "Tela do sistema de consulta de procedimentos preparatórios do Ministério Público. Contém formulário com campos: Área (IP - selecionado), Procedente, Promotor de Justiça, e abaixo 'Dados do Procedimento' com campos Classe, Número, Comarca. Exibe seção 'Consultar Andamentos' com tabela de dados do procedimento incluindo Número MP, data e status. Exemplo de divulgação de procedimentos preparatórios."
+  },
+  {
+    "page": 226,
+    "figura": 120,
+    "descricao": "Tela do sistema de consulta do Ministério Público com opção para 'Consultar Andamento de Inquéritos Civis, Procedimentos/Preparatórios de Inquéritos Civis, Inquéritos Policiais e Procedimentos Investigatórios Criminais'. Formulário com campos de Classe (selecionado 'DBJD Todas Pessoas'), Número, filtros por localização. Abaixo exibe resultado de consulta com dados do procedimento e andamentos. Exemplo de divulgação de procedimentos de investigação e seus respectivos andamentos."
+  },
+  {
+    "page": 232,
+    "figura": 121,
+    "descricao": "Portal de transparência de consórcio público exibindo seção 'Protocolo de Intenções'. Interface com opção 'Fazer nova consulta' e ícones de visualização para Documentos, Todos, e outros filtros. Lista com itens de protocolo de intenções disponíveis para consulta. Exemplo de divulgação do protocolo de intenções de consórcios públicos."
+  },
+  {
+    "page": 234,
+    "figura": 122,
+    "descricao": "Página web exibindo documento digitalizado do estatuto de um consórcio público. Visualizador de PDF embutido mostrando páginas do documento oficial com texto legal. Interface inclui controles de navegação de página e zoom. Exemplo de divulgação do estatuto do consórcio."
+  },
+  {
+    "page": 236,
+    "figura": 123,
+    "descricao": "Portal do CONSAMU (Consórcio de Saúde) exibindo seção 'Contábeis' com listagem de contratos de rateio. Grid com 8 cards organizados mostrando diferentes contratos de rateio (Contrato de Rateio nº 17/2020, nº 02/2023, nº 24/2019, etc.) associados a diferentes quadras e entidades (Santa Helena, Cascavel, etc.) com seus respectivos números e identificações. Cada card apresenta ícone de documento e dados do contrato."
+  },
+  {
+    "page": 236,
+    "figura": 124,
+    "descricao": "Portal do CONS. INTERM DA REDE DE URGÊNCIAS DO SUDO exibindo seção 'Contrato de Rateio e Aditivos' com interface de consulta simples. Outro exemplo de divulgação dos contratos de rateio em formato de portal de transparência de consórcio intermunicipal."
+  },
+  {
+    "page": 238,
+    "figura": 125,
+    "descricao": "Portal do mesmo consórcio intermunicipal (CONS. INTERM DA REDE DE URGÊNCIAS DO SUDO) exibindo seção 'Contratos de Programa'. Interface com botão 'Fazer nova consulta' e ícones de filtro por categorias (Documentos, Todos, Publicações). Área de listagem para contratos de programa do consórcio. Exemplo de divulgação do contrato de programa."
+  },
+  {
+    "page": 239,
+    "figura": 126,
+    "descricao": "Página de portal de transparência com título 'ATAS DE ELEIÇÕES DOS PRESIDENTES' em destaque. Seção 'Arquivos' abaixo com espaço para listagem de documentos, porém sem indicação de qual ata está vigente ou das datas de publicação. Exemplo de divulgação das atas de eleição dos dirigentes, porém sem indicação de vigência, o que prejudica a transparência."
+  },
+  {
+    "page": 240,
+    "figura": 127,
+    "descricao": "Página de portal de consórcio com menu de navegação (Home, Institucional, Financiamento, Assist. Farmacêutica, Legislação) e seção 'Assembleia Geral'. Lista cronológica de atas de assembleias gerais ordinárias e extraordinárias de diferentes localidades (Federação Espírita do Paraná - Curitiba, Rocktilia by Dolores Imerh, Morada Oliva Maringer - Castro Claro, Victória Villa Hotel - Castro, etc.) com datas entre 2018 e 2023. Exemplo de divulgação das atas da Assembleia Geral de forma organizada e cronológica."
+  },
+  {
+    "page": 241,
+    "figura": 128,
+    "descricao": "Portal do CIFRA (Consórcio Público Intermunicipal para o Desenvolvimento Econômico da Região Fronteira do Sudoeste do Estado do Paraná). Exibe informações institucionais incluindo sede, equipamentos (com códigos e identificações de veículos/equipamentos) e seção destacada 'Municípios Integrantes' em caixa verde listando os municípios consorciados: Barracão, Bom Jesus do Sul, Capanema, Manoel Ribas, Pinhão, Planalto, Realeza, Santo Antônio do Sudoeste. Exemplo de divulgação dos entes consorciados (municípios integrantes)."
+  }
+]

@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# eval reports (may contain URLs/scores)
+evals/reports/
+evals/baseline.json

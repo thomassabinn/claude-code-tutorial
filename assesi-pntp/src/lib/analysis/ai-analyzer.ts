@@ -26,8 +26,55 @@ const circuitBreaker: CircuitBreakerState = {
 
 const CIRCUIT_BREAKER_THRESHOLD = 5
 const CIRCUIT_BREAKER_RESET_MS = 60_000
-const MAX_RETRIES = 2
-const RETRY_BASE_DELAY_MS = 1000
+const MAX_RETRIES = 4
+const RETRY_BASE_DELAY_MS = 2000
+
+// ── Token Rate Limiter ─────────────────────────
+// Anthropic rate limit: 50,000 input tokens/min for Haiku
+const RATE_LIMIT_TOKENS_PER_MIN = 50_000
+const RATE_LIMIT_WINDOW_MS = 60_000
+
+interface TokenWindow {
+  entries: { tokens: number; timestamp: number }[]
+}
+
+const tokenWindow: TokenWindow = { entries: [] }
+
+function pruneTokenWindow(): void {
+  const cutoff = Date.now() - RATE_LIMIT_WINDOW_MS
+  tokenWindow.entries = tokenWindow.entries.filter(e => e.timestamp > cutoff)
+}
+
+function getTokensUsedInWindow(): number {
+  pruneTokenWindow()
+  return tokenWindow.entries.reduce((sum, e) => sum + e.tokens, 0)
+}
+
+function recordTokenUsage(tokens: number): void {
+  tokenWindow.entries.push({ tokens, timestamp: Date.now() })
+}
+
+async function waitForTokenBudget(estimatedTokens: number): Promise<void> {
+  const used = getTokensUsedInWindow()
+  if (used + estimatedTokens <= RATE_LIMIT_TOKENS_PER_MIN) return
+
+  // Calculate wait time: find when enough old entries expire
+  const needed = used + estimatedTokens - RATE_LIMIT_TOKENS_PER_MIN
+  let accumulated = 0
+  let waitUntil = Date.now()
+
+  for (const entry of tokenWindow.entries) {
+    accumulated += entry.tokens
+    waitUntil = entry.timestamp + RATE_LIMIT_WINDOW_MS
+    if (accumulated >= needed) break
+  }
+
+  const waitMs = Math.max(0, waitUntil - Date.now()) + 500 // 500ms safety margin
+  if (waitMs > 0) {
+    console.log(`[AI] Rate limiter: waiting ${Math.round(waitMs / 1000)}s (${used}/${RATE_LIMIT_TOKENS_PER_MIN} tokens used in window)`)
+    await new Promise(resolve => setTimeout(resolve, waitMs))
+  }
+}
 
 function checkCircuitBreaker(): void {
   if (!circuitBreaker.isOpen) return
@@ -78,11 +125,16 @@ export async function callClaude(
   const body: Record<string, unknown> = {
     model,
     max_tokens: maxTokens,
+    temperature: 0,
     messages: [{ role: 'user', content: userPrompt }],
   }
   if (systemPrompt) {
     body.system = systemPrompt
   }
+
+  // Estimate input tokens (~4 chars per token) and wait if needed
+  const estimatedInputTokens = Math.ceil((userPrompt.length + (systemPrompt?.length || 0)) / 4)
+  await waitForTokenBudget(estimatedInputTokens)
 
   let lastError: Error | null = null
 
@@ -107,8 +159,11 @@ export async function callClaude(
         const errorText = await response.text()
 
         if (isRetryableStatus(response.status) && attempt < MAX_RETRIES) {
-          const delay = RETRY_BASE_DELAY_MS * Math.pow(2, attempt)
-          console.warn(`[AI] HTTP ${response.status} attempt ${attempt + 1}/${MAX_RETRIES + 1} — retry in ${delay}ms`)
+          // Longer backoff for rate limits (429): wait at least 15s to let the window clear
+          const delay = response.status === 429
+            ? Math.max(15_000, RETRY_BASE_DELAY_MS * Math.pow(2, attempt + 2))
+            : RETRY_BASE_DELAY_MS * Math.pow(2, attempt)
+          console.warn(`[AI] HTTP ${response.status} attempt ${attempt + 1}/${MAX_RETRIES + 1} — retry in ${Math.round(delay / 1000)}s`)
           await new Promise(resolve => setTimeout(resolve, delay))
           lastError = new Error(`Claude API HTTP ${response.status}: ${errorText.substring(0, 200)}`)
           continue
@@ -121,9 +176,13 @@ export async function callClaude(
       const data = await response.json()
       recordSuccess()
 
+      // Record actual token usage for rate limiter
+      const actualInputTokens = data.usage?.input_tokens || estimatedInputTokens
+      recordTokenUsage(actualInputTokens)
+
       return {
         text: data.content?.[0]?.text || '',
-        tokensInput: data.usage?.input_tokens || 0,
+        tokensInput: actualInputTokens,
         tokensOutput: data.usage?.output_tokens || 0,
       }
     } catch (err) {

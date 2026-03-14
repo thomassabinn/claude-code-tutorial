@@ -1,0 +1,97 @@
+[
+  {
+    "page": 178,
+    "figura": 96,
+    "descricao": "Tabela de identificacao de emendas parlamentares com campos: autor/parlamentar, tipo de emenda, localidade do emenda, ano da emenda, codigo da emenda, valor da emenda compensatoria, valor da emenda(s) disponivel(s), valor do emenda pago(s), saldo restante a pagar. Exibe dados de exemplo com valores monetarios e informacoes de identificacao. A imagem refere-se a tela de divulgacao do Governo Federal, sem indicacao da esfera."
+  },
+  {
+    "page": 179,
+    "figura": 97,
+    "descricao": "Exemplo de filtros de pesquisa das emendas parlamentares. Tela do portal de transparencia com menu 'Consulta Emendas Parlamentares', exibindo filtros por: ID/Descricao, Tipo/Subtipo, Favorecido, Municipio, UF, Programa, Projeto, Funcao e Subfuncao. Demonstra as opcoes de filtragem disponveis para pesquisa de emendas parlamentares."
+  },
+  {
+    "page": 182,
+    "figura": 98,
+    "descricao": "Exemplo de divulgacao de plano de saude, programacao anual e relatorio de gestao. Tela de portal de transparencia exibindo arvore de documentos sob 'PLANOS MUNICIPAIS' com subitens: Plano Municipal de Educacao, Plano Municipal de Saude (expandido mostrando documentos como Plano Municipal de Saude 2022-2025, Programacao Anual de Saude de diferentes anos, Relatorio Anual de Gestao, publicacoes no Diario Oficial). Tambem lista Plano de Mobilidade Urbana e Plano de Recuperacao de Areas Degradadas."
+  },
+  {
+    "page": 185,
+    "figura": 99,
+    "descricao": "Exemplo de divulgacao da relacao de medicamentos. Tela do portal REMUME-DISPENSACAO mostrando titulo 'RELACAO MUNICIPAL DE MEDICAMENTOS - Itens entregues a populacao' com indicacao de que abaixo encontra-se a relacao de medicamentos entregues a populacao e a disponibilidade nas farmacias publicas da rede municipal de saude. Atualizado em fevereiro de 2025 com total de itens."
+  },
+  {
+    "page": 186,
+    "figura": 100,
+    "descricao": "Exemplo de divulgacao de acesso aos medicamentos de alto custo. Tela do portal mostrando secao 'Acesso a Medicamentos Especiais' com informacoes sobre o Centro de Logistica de Medicamentos Especiais (CELME), incluindo descricao do servico, localizacao, horario de funcionamento, e orientacoes sobre documentacao necessaria para solicitacao. Exibe dados da Secretaria Municipal de Saude com endereco e contatos."
+  },
+  {
+    "page": 187,
+    "figura": 101,
+    "descricao": "Exemplo de divulgacao de estoques de medicamentos. Tabela detalhada com colunas mostrando informacoes de estoque de medicamentos das farmacias publicas, incluindo nome do medicamento, unidade de saude/ponto de dispensacao, quantidade disponivel e datas de atualizacao. A tabela apresenta multiplas linhas com dados de diferentes medicamentos e seus respectivos estoques por unidade."
+  },
+  {
+    "page": 188,
+    "figura": 102,
+    "descricao": "Duas figuras na pagina. Figura 102: Exemplo de divulgacao do plano de educacao e o respectivo relatorio de resultados. Tela de portal de transparencia com secao 'PORTAL TRANSPARENCIA - EDUCACAO' listando documentos com colunas: N, Tipo de Documento, Nome do Documento, Publicado em. Figura 103: Segundo exemplo de divulgacao do plano de educacao, mostrando outra interface de portal com item '19.1 - PLANO MUNICIPAL DE EDUCACAO E RESULTADO'."
+  },
+  {
+    "page": 189,
+    "figura": 104,
+    "descricao": "Exemplo de divulgacao do plano de educacao e o respectivo relatorio de resultados. Tela de portal de transparencia mostrando arvore expandida com 'PLANOS MUNICIPAIS' contendo: Plano Municipal de Educacao (com subitens como Plano Decenal de Educacao, Plano Municipal de Educacao - Reelaboracao ao PNE, e Relatorio de Monitoramento do Plano Municipal de Educacao). Exibe datas de ultima atualizacao."
+  },
+  {
+    "page": 190,
+    "figura": 105,
+    "descricao": "Exemplo de divulgacao da lista de espera em creches publicas. Tabela com titulo 'LISTA DE ESPERA' contendo colunas: N, Nome (parcialmente ocultado), Responsavel (parcialmente ocultado), Idade, Endereco, Solicitacao, Prioridade. Exibe diversas entradas de criancas em lista de espera para creches, com informacoes de prioridade e dados de identificacao parcialmente anonimizados."
+  },
+  {
+    "page": 191,
+    "figura": 106,
+    "descricao": "Exemplo de divulgacao dos parlamentares no Poder Legislativo. Tela de site de Camara Municipal/Assembleia Legislativa mostrando grid com fotos dos parlamentares (vereadores/deputados), com informacoes de identificacao como nome, partido politico. Layout em formato de galeria com icones circulares representando os parlamentares e suas respectivas biografias."
+  },
+  {
+    "page": 192,
+    "figura": 107,
+    "descricao": "Exemplo de divulgacao das leis/atos no Poder Legislativo. Tela do portal da Assembleia Legislativa do Estado mostrando secao 'Normas Juridicas encontradas' com sistema de busca legislativa. Exibe resultados de pesquisa com links para leis e atos normativos, incluindo Constituicao Estadual e leis complementares, com opcoes de navegacao e filtros de busca (Buscar legislacao, Limites e DTR, Pesquisas Avancadas)."
+  },
+  {
+    "page": 194,
+    "figura": 108,
+    "descricao": "Exemplo de divulgacao das leis/atos e suas tramitacoes. Tela do portal da Assembleia Legislativa mostrando secao 'Projetos em tramitacao' com formulario de busca e resultados de tramitacao de projetos de lei. Exibe campos de pesquisa e lista de projetos com links para acompanhamento, incluindo informacoes sobre autor e relator dos projetos."
+  },
+  {
+    "page": 195,
+    "figura": 109,
+    "descricao": "Exemplo de divulgacao das pautas das sessoes plenarias. Tela de portal legislativo mostrando lista de processos/pautas com datas de sessoes plenarias. Exibe links para diferentes processos agendados (N Processo com datas), demonstrando a disponibilizacao da pauta das materias a serem discutidas no Plenario."
+  },
+  {
+    "page": 197,
+    "figura": 110,
+    "descricao": "Exemplo de divulgacao das pautas das Comissoes. Tela de portal legislativo com menu lateral contendo opcoes: Composicao, Pautas, Ata das reunioes, Acesso ao vivo, Agenda. A area principal mostra pauta de processo para Comissao Ordinaria com deliberacao dos processos analisados/encaminhados, incluindo links para 'Parecer' e 'Clique Aqui' para acesso aos documentos completos."
+  },
+  {
+    "page": 198,
+    "figura": 111,
+    "descricao": "Exemplo de divulgacao das atas das sessoes do Poder Legislativo. Tela do portal da Assembleia Legislativa mostrando secao 'Documentos Parlamentares' com lista de atas de sessoes (Sessao Plenaria). Exibe pop-up com conteudo de ata incluindo 'EXPLICACAO PESSOAL' e 'RESUMO DE COMPARECIMENTO DOS SRS. DEPUTADOS', demonstrando o registro de presenca dos parlamentares nas sessoes."
+  },
+  {
+    "page": 205,
+    "figura": 112,
+    "descricao": "Exemplo de divulgacao da composicao do Poder Judiciario. Tela de portal mostrando lista de magistrados com campos: Nome, Situacao (em atividade), Descricao, Tribunal, Tipo de Funcao (Vice-Presidente, Corregedor, etc.), Cargo de governo, e-mail. Demonstra como deve ser apresentada a composicao da Casa com indicacao de onde cada magistrado atua."
+  },
+  {
+    "page": 207,
+    "figura": 113,
+    "descricao": "Exemplo de divulgacao das atas das sessoes de julgamento do Poder Judiciario. Pagina com titulo 'Atas das Sessoes de Julgamento' com abas: 'Sessoes presenciais/videoconferencia', 'Sessoes virtuais', 'Atas de anos anteriores'. Lista de atas do ano 2023 com links para download em formato PDF, incluindo atas de sessoes ordinarias e administrativas com datas especificas."
+  },
+  {
+    "page": 208,
+    "figura": 114,
+    "descricao": "Exemplo de divulgacao das atas das sessoes do Poder Judiciario. Tela de portal mostrando secao 'Sessoes Colegiadas' com opcao 'Assista ao vivo', filtros por tipo (Todos, Plenario, 1a Camara, 2a Camara) e filtro por data. Tabela de sessoes com colunas: Data, Colegiado, Tipo de Sessao, Pauta, Ata. Exibe registros de sessoes com links para download de atas e pautas. Tambem inclui links para 'Pesquisa de Atas', 'Processos da Sessao em Andamento' e 'Fotos das sessoes'."
+  },
+  {
+    "page": 211,
+    "figura": 115,
+    "descricao": "Exemplo de divulgacao das transmissoes das sessoes de julgamento e eventuais audiencias publicas via meios de comunicacao. Tela de portal mostrando secao 'Sessoes Colegiadas' com destaque para area 'Assista ao vivo' contendo links para transmissao via YouTube e Teams para: Plenaria, 1a Camara, 2a Camara e Extraordinaria. Abaixo exibe tabela de sessoes com filtros por tipo e data, e registros com colunas: Data, Colegiado, Tipo de Sessao, Pauta, Ata."
+  }
+]

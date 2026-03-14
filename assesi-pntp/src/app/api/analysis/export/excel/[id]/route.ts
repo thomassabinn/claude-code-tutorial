@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import ExcelJS from 'exceljs'
+import { naturalSortCriterionCode } from '@/lib/sort-utils'
 
 export async function GET(
   request: NextRequest,
@@ -67,7 +68,9 @@ export async function GET(
   }
 
   const sealLabels: Record<string, string> = {
-    diamante: 'Diamante', ouro: 'Ouro', prata: 'Prata', bronze: 'Bronze', inexistente: 'Sem Selo',
+    diamante: 'Diamante', ouro: 'Ouro', prata: 'Prata', elevado: 'Elevado',
+    intermediario: 'Intermediário', basico: 'Básico', inicial: 'Inicial',
+    bronze: 'Bronze', inexistente: 'Inexistente',
   }
 
   // Build workbook
@@ -133,7 +136,12 @@ export async function GET(
     erro: 'FFDC3545',
   }
 
-  ;(criteriaResults || []).forEach((r) => {
+  // Sort criteria numerically (fixes "10.1" before "2.1" string sort)
+  const sortedResults = [...(criteriaResults || [])].sort((a, b) =>
+    naturalSortCriterionCode(a.criterion_code, b.criterion_code)
+  )
+
+  sortedResults.forEach((r) => {
     const def = criteriaMap[r.criterion_code]
     const row = criteriaSheet.addRow({
       code: r.criterion_code,

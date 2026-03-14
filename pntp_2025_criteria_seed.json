@@ -19,11 +19,7 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 1
       }
     },
     {
@@ -38,11 +34,7 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 1
       }
     },
     {
@@ -57,11 +49,7 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 1
       }
     },
     {
@@ -76,11 +64,7 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 1
       }
     },
     {
@@ -95,11 +79,8 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 0.5,
+        "recency": 0.5
       }
     },
     {
@@ -114,11 +95,8 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 0.5,
+        "recency": 0.5
       }
     },
     {
@@ -133,11 +111,8 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 0.5,
+        "recency": 0.5
       }
     },
     {
@@ -152,11 +127,8 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 0.5,
+        "recency": 0.5
       }
     },
     {
@@ -171,11 +143,8 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 0.5,
+        "recency": 0.5
       }
     },
     {
@@ -193,7 +162,6 @@
         "availability": 0.3,
         "recency": 0.3,
         "historical_series": 0.2,
-        "downloadable_format": 0.1,
         "search_filter": 0.1
       }
     },
@@ -212,7 +180,6 @@
         "availability": 0.3,
         "recency": 0.3,
         "historical_series": 0.2,
-        "downloadable_format": 0.1,
         "search_filter": 0.1
       }
     },
@@ -231,7 +198,6 @@
         "availability": 0.3,
         "recency": 0.3,
         "historical_series": 0.2,
-        "downloadable_format": 0.1,
         "search_filter": 0.1
       }
     },
@@ -250,7 +216,6 @@
         "availability": 0.3,
         "recency": 0.3,
         "historical_series": 0.2,
-        "downloadable_format": 0.1,
         "search_filter": 0.1
       }
     },
@@ -534,7 +499,6 @@
       "verification_items": {
         "availability": 0.3,
         "recency": 0.3,
-        "historical_series": 0.2,
         "downloadable_format": 0.1,
         "search_filter": 0.1
       }
@@ -573,7 +537,6 @@
         "availability": 0.3,
         "recency": 0.3,
         "historical_series": 0.2,
-        "downloadable_format": 0.1,
         "search_filter": 0.1
       }
     },
@@ -649,7 +612,6 @@
         "availability": 0.3,
         "recency": 0.3,
         "historical_series": 0.2,
-        "downloadable_format": 0.1,
         "search_filter": 0.1
       }
     },
@@ -668,7 +630,6 @@
         "availability": 0.3,
         "recency": 0.3,
         "historical_series": 0.2,
-        "downloadable_format": 0.1,
         "search_filter": 0.1
       }
     },
@@ -684,11 +645,8 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 0.5,
+        "recency": 0.5
       }
     },
     {
@@ -819,7 +777,6 @@
       "verification_items": {
         "availability": 0.3,
         "recency": 0.3,
-        "historical_series": 0.2,
         "downloadable_format": 0.1,
         "search_filter": 0.1
       }
@@ -838,7 +795,6 @@
       "verification_items": {
         "availability": 0.3,
         "recency": 0.3,
-        "historical_series": 0.2,
         "downloadable_format": 0.1,
         "search_filter": 0.1
       }
@@ -857,7 +813,6 @@
       "verification_items": {
         "availability": 0.3,
         "recency": 0.3,
-        "historical_series": 0.2,
         "downloadable_format": 0.1,
         "search_filter": 0.1
       }
@@ -876,7 +831,6 @@
       "verification_items": {
         "availability": 0.3,
         "recency": 0.3,
-        "historical_series": 0.2,
         "downloadable_format": 0.1,
         "search_filter": 0.1
       }
@@ -893,11 +847,8 @@
       ],
       "requires_pdf": true,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 0.5,
+        "recency": 0.5
       }
     },
     {
@@ -912,11 +863,8 @@
       ],
       "requires_pdf": true,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 0.5,
+        "recency": 0.5
       }
     },
     {
@@ -931,11 +879,8 @@
       ],
       "requires_pdf": true,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 0.5,
+        "recency": 0.5
       }
     },
     {
@@ -950,11 +895,7 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 1
       }
     },
     {
@@ -969,11 +910,8 @@
       ],
       "requires_pdf": true,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 0.5,
+        "recency": 0.5
       }
     },
     {
@@ -988,11 +926,8 @@
       ],
       "requires_pdf": true,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 0.5,
+        "recency": 0.5
       }
     },
     {
@@ -1007,11 +942,7 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 1
       }
     },
     {
@@ -1026,11 +957,7 @@
       ],
       "requires_pdf": true,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 1
       }
     },
     {
@@ -1045,11 +972,7 @@
       ],
       "requires_pdf": true,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 1
       }
     },
     {
@@ -1064,11 +987,7 @@
       ],
       "requires_pdf": true,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 1
       }
     },
     {
@@ -1083,11 +1002,8 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 0.5,
+        "recency": 0.5
       }
     },
     {
@@ -1102,11 +1018,8 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 0.5,
+        "recency": 0.5
       }
     },
     {
@@ -1121,11 +1034,8 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 0.5,
+        "recency": 0.5
       }
     },
     {
@@ -1140,11 +1050,7 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 1
       }
     },
     {
@@ -1159,11 +1065,8 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 0.5,
+        "recency": 0.5
       }
     },
     {
@@ -1178,11 +1081,8 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 0.5,
+        "recency": 0.5
       }
     },
     {
@@ -1197,11 +1097,8 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 0.5,
+        "recency": 0.5
       }
     },
     {
@@ -1216,11 +1113,8 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 0.5,
+        "recency": 0.5
       }
     },
     {
@@ -1235,11 +1129,8 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 0.5,
+        "recency": 0.5
       }
     },
     {
@@ -1254,11 +1145,7 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 1
       }
     },
     {
@@ -1273,11 +1160,7 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 1
       }
     },
     {
@@ -1292,11 +1175,7 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 1
       }
     },
     {
@@ -1311,11 +1190,7 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 1
       }
     },
     {
@@ -1330,11 +1205,7 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 1
       }
     },
     {
@@ -1349,11 +1220,8 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 0.5,
+        "recency": 0.5
       }
     },
     {
@@ -1368,11 +1236,8 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 0.5,
+        "recency": 0.5
       }
     },
     {
@@ -1387,11 +1252,8 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 0.5,
+        "recency": 0.5
       }
     },
     {
@@ -1406,11 +1268,7 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 1
       }
     },
     {
@@ -1425,11 +1283,7 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 1
       }
     },
     {
@@ -1444,11 +1298,7 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 1
       }
     },
     {
@@ -1463,11 +1313,7 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 1
       }
     },
     {
@@ -1482,11 +1328,7 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 1
       }
     },
     {
@@ -1501,11 +1343,7 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 1
       }
     },
     {
@@ -1520,11 +1358,8 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 0.5,
+        "recency": 0.5
       }
     },
     {
@@ -1539,11 +1374,8 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 0.5,
+        "recency": 0.5
       }
     },
     {
@@ -1558,11 +1390,8 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 0.5,
+        "recency": 0.5
       }
     },
     {
@@ -1577,11 +1406,8 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 0.5,
+        "recency": 0.5
       }
     },
     {
@@ -1596,11 +1422,8 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 0.5,
+        "recency": 0.5
       }
     },
     {
@@ -1615,11 +1438,8 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 0.5,
+        "recency": 0.5
       }
     },
     {
@@ -1634,11 +1454,8 @@
       ],
       "requires_pdf": true,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 0.5,
+        "recency": 0.5
       }
     },
     {
@@ -1653,11 +1470,8 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 0.5,
+        "recency": 0.5
       }
     },
     {
@@ -1672,11 +1486,8 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 0.5,
+        "recency": 0.5
       }
     },
     {
@@ -1691,11 +1502,8 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 0.5,
+        "recency": 0.5
       }
     },
     {
@@ -1710,11 +1518,8 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 0.5,
+        "recency": 0.5
       }
     },
     {
@@ -1729,11 +1534,8 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 0.5,
+        "recency": 0.5
       }
     },
     {
@@ -1748,11 +1550,8 @@
       ],
       "requires_pdf": false,
       "verification_items": {
-        "availability": 0.3,
-        "recency": 0.3,
-        "historical_series": 0.2,
-        "downloadable_format": 0.1,
-        "search_filter": 0.1
+        "availability": 0.5,
+        "recency": 0.5
       }
     },
     {
@@ -1845,7 +1644,6 @@
       "verification_items": {
         "availability": 0.3,
         "recency": 0.3,
-        "historical_series": 0.2,
         "downloadable_format": 0.1,
         "search_filter": 0.1
       }

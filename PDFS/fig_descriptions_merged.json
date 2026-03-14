@@ -1,0 +1,617 @@
+[
+  {
+    "page": 49,
+    "figura": 5,
+    "descricao": "Exemplo de campo de busca em portal de transparência. Screenshot mostra uma interface com campo de pesquisa textual e breadcrumb de navegação (Início > Consultas Elaboradas e Outros > Dúvidas Frequentes), demonstrando funcionalidade de busca dentro do portal."
+  },
+  {
+    "page": 56,
+    "figura": 6,
+    "descricao": "Exemplo de justificativa para inexistência da informação. Screenshot mostra seção de 'Consultas Perguntas e Respostas' com campo de busca e mensagem destacada em vermelho indicando que não há registros de informação disponíveis, demonstrando como registrar a inexistência de dados."
+  },
+  {
+    "page": 57,
+    "figura": 7,
+    "descricao": "Exemplo de perguntas e respostas frequentes. Screenshot mostra lista expandível de perguntas gerais numeradas (1.1 a 1.9), incluindo perguntas como 'Qual o horário de atendimento da Prefeitura?', 'Como fazer para falar com o prefeito?', 'Onde fica o Procon?', etc. Uma pergunta está expandida mostrando resposta detalhada sobre retirada de medicamentos, com seta indicando o conteúdo expandido."
+  },
+  {
+    "page": 59,
+    "figura": 8,
+    "descricao": "Exemplo de divulgação de receitas. Tabela com colunas: Receita, Descrição, Valor Previsto, Desp.Atualizada, Valor Arrecadado. Mostra linhas de receitas correntes (R$ 36.992.000,00), receitas de capital (R$ 200.000,00) e receitas correntes/intra-orçamentárias. Data de última atualização visível (14/01/2025). Demonstra apresentação de receita prevista e realizada em página única."
+  },
+  {
+    "page": 60,
+    "figura": 9,
+    "descricao": "Exemplo de divulgação de repasses — Poder Legislativo. Tabela compacta mostrando repasses recebidos em 2025, com colunas: Fonte, Valor Previsto, Valor Recebido, Ano, Exercício, Última Atualização. Data de atualização indicada (10/01/2025). Demonstra formato simplificado para câmaras legislativas."
+  },
+  {
+    "page": 61,
+    "figura": 10,
+    "descricao": "Exemplo de divulgação de receitas com data de atualização. Screenshot de painel 'Receita' mostrando tabela com colunas: Receita, Valor Previsto, Valor Atualizado, Valor Arrecadado, Data Arrecadação, Última Atualização. Destaque em vermelho na coluna de datas de atualização, evidenciando a importância da atualidade dos dados."
+  },
+  {
+    "page": 61,
+    "figura": 11,
+    "descricao": "Exemplo de filtros para pesquisa de receitas por série histórica. Não há screenshot visível nesta seção — apenas menção textual ao conceito de série histórica (dados referentes a pelo menos 3 anos anteriores à pesquisa)."
+  },
+  {
+    "page": 61,
+    "figura": 12,
+    "descricao": "Exemplo de divulgação de receitas com possibilidade de gravação de relatórios em diferentes tipos de arquivo. Screenshot do painel 'Receita' mostrando tabela de receitas com ícones de exportação no canto superior direito (múltiplos formatos de download disponíveis: CSV, PDF, XLS, etc.), além de campo de filtro de pesquisa."
+  },
+  {
+    "page": 62,
+    "figura": 12,
+    "descricao": "Continuação do exemplo de gravação de relatórios de receitas. Parte superior mostra a tabela de receitas com botões de exportação em diferentes formatos (ícones de download). Parte inferior mostra painel de 'Filtro de Pesquisa' com opções 'Filtrar por ano', 'Filtrar por mês inicial', 'Filtrar por mês final', demonstrando filtros por exercício. Tabela exibe valores por ano (2024, 2023, 2022, 2021) com colunas 'Valor previsto atualizado' e 'Valor arrecadado' (ex: R$ 16.077.435.987,00)."
+  },
+  {
+    "page": 63,
+    "figura": 13,
+    "descricao": "Exemplo de filtro por exercício. Referência textual ao critério 3.2 sobre classificação orçamentária da receita por categoria econômica, origem, espécie e desdobramento."
+  },
+  {
+    "page": 63,
+    "figura": 14,
+    "descricao": "Exemplo de divulgação de receitas por categoria econômica, origem, espécie e desdobramento. Tabela detalhada mostrando hierarquia de classificação orçamentária com colunas: Receita, Descrição, Valor Previsto, desp.atualizada, Valor Arrecadado. Linhas incluem códigos hierárquicos (1 - Receitas Correntes, 1.1 - Impostos/Taxas/Contrib. Melhoria, 1.1.1 - Impostos, etc.). Data de última atualização: 27/01/2025."
+  },
+  {
+    "page": 65,
+    "figura": 16,
+    "descricao": "Exemplo de divulgação de registro de dívida ativa expandido. Duas tabelas: (1) 'Inscritos em Dívida Ativa' com colunas Nome, UF, CPF/CNPJ e listagem de contribuintes de vários estados (Goiás, Bahia, etc.); (2) 'Detalhes Ativo do Contribuinte' com colunas Tipo Lançamento, Data Inscrição, Valor Inscrição, Parcelas, Tributação, Situação, Fase Sit. Tributária, mostrando dados detalhados de um registro específico."
+  },
+  {
+    "page": 67,
+    "figura": 17,
+    "descricao": "Exemplo de divulgação da despesa do Poder ou órgão. Tabela com data de atualização (08/02/2025), mostrando despesas com colunas: Fonte/Processo, Crédito, Empenhado, Liquidado, Pago, Comp.Liquidado, Comp.Pago. Demonstra a estrutura básica de apresentação de despesas públicas."
+  },
+  {
+    "page": 68,
+    "figura": 18,
+    "descricao": "Exemplo de filtro de pesquisa de despesas. Interface com múltiplas abas de filtro: Período, Filtros, Agrupamento. Campos incluem filtros por unidade orçamentária, função/subfunção, elemento de despesa, fonte de recursos, com opção de agrupamento por 'Departamento, Programa, Projeto, Ação'. Demonstra sistema robusto de filtragem para consulta de despesas."
+  },
+  {
+    "page": 68,
+    "figura": 20,
+    "descricao": "Exemplo de divulgação de relatório específico do tipo 'despesas por credor'. Tabela com colunas: Descrição, Total Empenhado, Total Liquidado, Total Pago. Lista credores com valores (ex: Valor Global R$ 89.700,00, com linhas individuais de R$ 1.200,00, R$ 3.100,00, etc.)."
+  },
+  {
+    "page": 68,
+    "figura": 21,
+    "descricao": "Exemplo de divulgação de despesas pormenorizadas com informações do bem fornecido, da licitação originária e da pessoa jurídica beneficiária do pagamento. Documento/empenho detalhado mostrando campos: Empenho, Data/Emissão, Licitação, Valor, além de dados da Empresa/fornecedor com Razão Social e CNPJ. Inclui descrição detalhada do objeto da despesa."
+  },
+  {
+    "page": 71,
+    "figura": 22,
+    "descricao": "Exemplo de gravação de relatórios dos convênios em formato editável. Screenshot mostra seção 'Convênios em Convênios' com tabela paginada contendo abas numeradas (1-Consultar, 2-Data, 3-Movimentações/Empenhos, 4-Receitas, 5-Balanço, 6-Dotações, 7-Certidões). Ícones de exportação visíveis no canto superior direito (formatos CSV, PDF, XLS, etc.) com data de última atualização."
+  },
+  {
+    "page": 76,
+    "figura": 23,
+    "descricao": "Exemplo de divulgação dos convênios. Ficha detalhada do 'Convênio 017/72025' com campos: Número, Tipo, Objeto, Início Vigência, Fim Vigência, Situação, Valor Firmado, Valor Contrapartida, etc. Mostra também seção com dados do concedente/convenente e valores financeiros detalhados do instrumento."
+  },
+  {
+    "page": 78,
+    "figura": 24,
+    "descricao": "Exemplo de divulgação de acordos que não envolvem transferência de recursos. Tabela com colunas visíveis mostrando lista de acordos/convênios com informações como número, tipo de instrumento, partes envolvidas e vigência. Demonstra que mesmo acordos sem transferência financeira devem ser publicados."
+  },
+  {
+    "page": 80,
+    "figura": 25,
+    "descricao": "Exemplo de divulgação de relação de servidores. Tabela com lista de servidores públicos contendo colunas: Nome, Matrícula, Cargo, Lotação, Data Admissão, Vínculo, Situação. Mostra dados de múltiplos servidores com informações como cargo efetivo, lotação (local de trabalho) e data de admissão. Data de última atualização visível."
+  },
+  {
+    "page": 82,
+    "figura": 26,
+    "descricao": "Exemplo de divulgação da remuneração nominal de cada servidor/autoridade/membro. Duas seções: (1) 'Informações Cadastrais' com campos Nome/Titular, Cargo, Lotação, CPF, Matrícula, Admissão, Vínculo, Referência/Nível; (2) 'Dados Financeiros' com tabela detalhada mostrando colunas: Seq, Verba, Subtítulo/Descrição, Valor Vantagem, Valor Desconto. Apresenta discriminação de verbas remuneratórias (proventos e descontos) de um servidor específico."
+  },
+  {
+    "page": 84,
+    "figura": 27,
+    "descricao": "Exemplo de divulgação de padrão remuneratório de cargo. Tabela com colunas: Cargo, Classe/Referência, Carga Horária, Nível, Salário Base, Valor. Mostra um registro de cargo público com destaque em vermelho nos campos de identificação. Demonstra a tabela de cargos e funções com faixas salariais."
+  },
+  {
+    "page": 84,
+    "figura": 28,
+    "descricao": "Exemplo de divulgação da legislação acerca do padrão remuneratório de cargos e funções. Screenshot de página 'Padrão Remuneratório de Cargos e Funções' com texto explicativo sobre o padrão, seguido de seção 'Arquivos anexados' contendo links para download de PDFs e planilhas com a tabela remuneratória (arquivos como 'Tabela_Remuneratoria_Cargos_e_Funcoes2024/2025.pdf' e versão .xlsx)."
+  },
+  {
+    "page": 85,
+    "figura": 29,
+    "descricao": "Exemplo de divulgação de relação de estagiários. Tabela 'Consulta de Estagiários' com colunas mostrando nome, matrícula, setor de lotação, data de início e fim do contrato de estágio. Lista múltiplos estagiários com seus respectivos dados contratuais. Demonstra o formato mínimo exigido para publicação de contratos de estágio."
+  },
+  {
+    "page": 87,
+    "figura": 30,
+    "descricao": "Exemplo de divulgação da informação de empregados de empresas contratadas. Tabela 'Anexo — Empregados de empresas contratadas' com colunas: Nome do Empregado, Sexo, Dt.Nascimento, CPF, Cargo/Função, Data Início, Setor/Local Ent. de Atuação, Lotação/Local de exercício. Lista funcionários terceirizados com dados como cargo (Motorista, Auxiliar administrativo, etc.) e local de exercício (Secretaria Municipal)."
+  },
+  {
+    "page": 87,
+    "figura": 31,
+    "descricao": "Exemplo de divulgação de servidores terceirizado. Screenshot de portal com menu lateral 'Acesso à Informação' contendo seções: Servidores (selecionado), Ações e Programas, Receitas/Despesas, Licitações, Contratos, etc. Área principal mostra categorias de servidores: Empregados Públicos, Comissionados, Estagiários, Concursados, Participação em Consórcios, Outros. Destaque para link 'Terceirizados' com seta indicando o acesso."
+  },
+  {
+    "page": 87,
+    "figura": 32,
+    "descricao": "Exemplo de divulgação de servidores terceirizados. Tabela 'Relação de funcionários terceirizados' com colunas visíveis para Nome, Empresa, Cargo/Função e outros dados. Demonstra formato tabular para listagem de profissionais terceirizados vinculados ao órgão."
+  },
+  {
+    "page": 89,
+    "figura": 12,
+    "descricao": "Continuação da seção de gravação de relatórios de receitas, referenciada no contexto de filtro de pesquisa por exercício (ano e mês). Painel com filtros e tabela de valores anuais com colunas de valor previsto atualizado e valor arrecadado."
+  },
+  {
+    "page": 91,
+    "figura": 33,
+    "descricao": "Exemplo de divulgacao de editais de concursos e selecao publica. Mostra portal de transparencia com secao 'Servidores' contendo menu lateral com opcoes (Acesso a Informacao, Servidores, Concursos, etc.) e abas de navegacao (Empregados Publicos, Concursos, Terceirizados). Abaixo, secao 'Editais' exibe cards de concurso 01/2022 com multiplos editais listados (Edital 01002, retificacoes, homologacoes, convocacoes), cada um com botoes 'Acesse no portal' e 'Acesse no diario'."
+  },
+  {
+    "page": 94,
+    "figura": 34,
+    "descricao": "Exemplo de divulgacao de informacoes sobre os demais atos dos concursos publicos e processos seletivos. Mostra tabela detalhada de acompanhamento de concurso com colunas: numero, descricao da publicacao, e informacoes complementares. Lista cronologica de atos do concurso (editais de homologacao, convocacoes de 1a a 9a chamada, retificacoes) com datas e links. Abaixo, secao separada mostra concursos anteriores (2019) com links para auditor de controle e procurador do Ministerio Publico."
+  },
+  {
+    "page": 95,
+    "figura": 35,
+    "descricao": "Exemplo de divulgacao de filtro de informacoes sobre os demais atos dos concursos publicos e processos seletivos. Mostra pagina 'Editais de Concursos - Concurso' com filtros por Categoria, Situacao, Ano e Parte do Titulo ou da Descricao, com botao 'Pesquisar'. Abaixo, lista dois resultados: Edital de Prorrogacao No. 02/2017 e Edital de Prorrogacao No. 01/2017, cada um com detalhes como modalidade (Concurso), situacao, numero do edital e data."
+  },
+  {
+    "page": 100,
+    "figura": 36,
+    "descricao": "Exemplo de divulgacao de filtro de pesquisa em licitacoes. Mostra interface de consulta de licitacoes com campos de filtro incluindo modalidade, numero, objeto, situacao e periodo (data inicio/fim). Abaixo, tabela de resultados com colunas para numero, modalidade, objeto e situacao das licitacoes."
+  },
+  {
+    "page": 100,
+    "figura": 37,
+    "descricao": "Exemplo de divulgacao de listagem de licitacoes. Mostra tabela com colunas: Servico, Procedimento, N. Processo, N. Licitacao, Modalidade e valores, listando registros de licitacoes com dados como numeros de processo e modalidades."
+  },
+  {
+    "page": 101,
+    "figura": 38,
+    "descricao": "Exemplo de divulgacao de edital de licitacao. Mostra detalhamento de uma Concorrencia 001/2024 com campos: descricao/objeto, numero do processo, data de abertura de licitacao, data de publicacao no diario, modalidade de licitacao (PPP), e secao de anexos destacada com borda vermelha contendo arquivos PDF do edital (Aviso de Licitacao, Projeto Descritivo de Arquitetura e Complementares, Modelo de Proposta/Planilha Orcamentaria)."
+  },
+  {
+    "page": 103,
+    "figura": 39,
+    "descricao": "Exemplo de divulgacao dos demais documentos das fases interna e externa. Mostra tabela com abas de navegacao (Edital/Retificacoes, Publicacoes, Contratos, Propostas, Controle, Atas, Pareceres, Adjudicacao, Homologacao, Certidoes, Empenhos). A aba ativa exibe lista de documentos com nomes de arquivo (Edital Concorrencia, Ata de abertura, Resultado, Publicacao no Diario, Projeto Basico, etc.) com links para download e tamanho dos arquivos em KB."
+  },
+  {
+    "page": 105,
+    "figura": 40,
+    "descricao": "Exemplo de divulgacao dos documentos do processo de dispensa de licitacao. Mostra tabela com detalhes de processo de dispensa incluindo campos: objeto, data de abertura, modalidade, situacao, e valor. Abaixo, secao 'Documentos de Contratacao' lista documentos anexados com opcoes de download. Destaque para aviso informando que 'O parecer do agente de contratacao foi inserido nos autos do processo'."
+  },
+  {
+    "page": 107,
+    "figura": 41,
+    "descricao": "Exemplo de divulgacao do plano de contratacao anual. Mostra pagina 'Licitacoes e Contratacoes' com menu de navegacao contendo icones para: Plano Anual de Contratacoes, Licitacoes, Empresas, Contratos, Contratacoes, Aquisicoes Mensais e Ordem Cronologica."
+  },
+  {
+    "page": 109,
+    "figura": 42,
+    "descricao": "Exemplo de divulgacao de relacao licitantes sancionados. Mostra interface de consulta com filtros aplicados e area 'Tabela de dados' para exibicao dos resultados de licitantes com sancoes."
+  },
+  {
+    "page": 109,
+    "figura": 43,
+    "descricao": "Exemplo de divulgacao de detalhamento de sancao em licitacao. Mostra formulario detalhado com campos: detalhamento da sancao, categoria, tipo de sancao, CNPJ/razao social da empresa, data inicio e fim da sancao, publicacao (com data e diario oficial), detalhamento do texto de publicacao, data de cadastro no sistema e observacoes."
+  },
+  {
+    "page": 112,
+    "figura": 44,
+    "descricao": "Exemplo de divulgacao de contratos e aditivos. Mostra tabela de documentos com colunas: Numero, Processo, Modalidade, Publicacao, Vigencia (inicio e fim), Fornecedor, Objeto, Valor e Tipo. Lista varios registros de contratos com dados completos, incluindo opcoes de visualizacao/download destacadas com icones em vermelho."
+  },
+  {
+    "page": 113,
+    "figura": 45,
+    "descricao": "Exemplo de divulgacao de relacao de fiscais de contratos. Mostra tabela simples com colunas: Responsavel, Cargo, Tipo (Titular/Suplente), N. Contrato, N. do Aditivo, Sit. Fiscal/Responsavel. Lista nomes de fiscais (Maria Brasil, Jose Brasil, Pedro Brasil, Maria Brasil) com seus respectivos cargos e contratos atribuidos."
+  },
+  {
+    "page": 116,
+    "figura": 46,
+    "descricao": "Exemplo de divulgacao de ordem cronologica de pagamentos. Mostra tabela com colunas numeradas incluindo: N. Empenho, Fonte, Funcao, Subfuncao, Programa, Atividade, Credor, Data do Empenho, Valor Empenhado e Valor Pago. Destaque com borda vermelha na coluna de datas para evidenciar a ordem cronologica dos registros."
+  },
+  {
+    "page": 118,
+    "figura": 47,
+    "descricao": "Exemplo de divulgacao sobre obras. Mostra interface de portal com secao 'Obras Publicas' contendo filtros por periodo e abas de navegacao (Informacoes, Mapa, Favoritas). Tabela lista obras com colunas para numero, descricao/objeto da obra, situacao, datas e valores."
+  },
+  {
+    "page": 120,
+    "figura": 48,
+    "descricao": "Exemplo de divulgacao de quantitativos, precos unitarios e totais contratados. Mostra detalhamento de obra com secao 'Servicos da Obra' contendo CNPJ/razao social e dados do contrato. Abaixo, tabela 'Itens da Obra' com colunas: Sequencia, Descricao, Unidade, Valor Unitario, Quantidade e Tipo/Planilha, listando itens especificos da obra com valores."
+  },
+  {
+    "page": 123,
+    "figura": 49,
+    "descricao": "Exemplo de divulgacao do balanco geral do ano anterior. Mostra pagina com titulo 'Demonstrativos CONSOLIDADOS - Administracao Direta e Indireta' listando Demonstracoes Contabeis Aplicadas ao Setor Publico (DCASP) conforme Lei 4320/1964, incluindo: Balanco Orcamentario, Balanco Financeiro, Balanco Patrimonial, Demonstracao das Variacoes Patrimoniais, Demonstracao das Mutacoes no Patrimonio Liquido, e anexos da Lei 4320/1964 como Receita/Despesa por Categorias Economicas, Programa de Trabalho, entre outros."
+  },
+  {
+    "page": 124,
+    "figura": 50,
+    "descricao": "Exemplo de divulgacao do Relatorio de Gestao ou Atividades. Mostra pagina com listas organizadas por ano (2023, 2022, 2021) de 'Relatorio de atividades e prestacao de contas'. Cada ano contem links para: Relatorio de Atividades e Prestacao de Contas anual, Relatorios de Atividades trimestrais (1o, 2o, 3o e 4o Trimestre). Links em azul indicam documentos pesquisaveis/acessiveis."
+  },
+  {
+    "page": 129,
+    "figura": 51,
+    "descricao": "Exemplo de divulgacao do Plano Estrategico. Mostra capa de documento intitulado 'PLANO ESTRATEGICO 2021-2028' com design em tons de azul e formato de livro/publicacao institucional. Acompanha link 'Baixar(14 Mb)' para download do documento."
+  },
+  {
+    "page": 130,
+    "figura": 52,
+    "descricao": "Exemplo de divulgacao do PPA (Plano Plurianual). Mostra pagina 'Orcamento Publico - Lista de documentos' com URL do tipo LDO.BR/COP. Menu de navegacao com abas: Institucional, Orcamento, LOA, LDO, PPA/Multianual. Secao 'Pecas Orcamentarias ou Leis Orcamentarias' com subitem 'Planos de orcamento' e link 'PPA - Plano Multianual' para acesso ao documento."
+  },
+  {
+    "page": 137,
+    "figura": 53,
+    "descricao": "Diagrama mostrando que os pedidos de informacao sao realizados por meio do Servico de Informacoes ao Cidadao (SIC), podendo ser feitos PESSOALMENTE e/ou PELA INTERNET."
+  },
+  {
+    "page": 137,
+    "figura": 54,
+    "descricao": "Exemplos de modalidades do SIC: logotipo do 'SIC Fisico' com o texto 'Faca sua solicitacao pessoalmente!' e logotipo do 'e-SIC' (Sistema Eletronico do Servico de Informacao ao Cidadao) com botao 'FACA SEU PEDIDO'."
+  },
+  {
+    "page": 138,
+    "figura": 55,
+    "descricao": "Ilustracao com placas de sinalizacao estilo direcional distinguindo 'OUVIDORIA' e 'FALE CONOSCO' (a esquerda) de 'PEDIDO DE ACESSO A INFORMACAO' (a direita), demonstrando a diferenca entre os canais."
+  },
+  {
+    "page": 138,
+    "figura": 56,
+    "descricao": "Screenshot de portal com canais de comunicacao com o cidadao: cards coloridos com icones para 'Acesso a Informacao', 'Denuncia', 'Elogio', 'Reclamacao', 'Simplifique', 'Solicitacao' e 'Sugestao', cada um com breve descricao de sua finalidade."
+  },
+  {
+    "page": 139,
+    "figura": 57,
+    "descricao": "Screenshot de pagina do SIC mostrando dados de divulgacao dos responsaveis: formulario com campos de descricao do orgao, telefone e horario de atendimento, localizacao, nome dos empregados responsaveis pelo SIC, e autoridade de monitoramento da LAI."
+  },
+  {
+    "page": 140,
+    "figura": 58,
+    "descricao": "Screenshot de pagina 'SERVICO DE INFORMACAO AO CIDADAO - SIC' com campos destacados em vermelho: localizacao do SIC, horario de funcionamento, autoridade responsavel por monitoramento da Lei 12.527/2011, nome dos servidores responsaveis pelo SIC, e secao de 'Informacoes e Orientacoes por telefone' com link 'Fale conosco'."
+  },
+  {
+    "page": 141,
+    "figura": 59,
+    "descricao": "Texto explicativo sobre o criterio 12.3 (possibilidade de envio de pedidos de informacao de forma eletronica via e-SIC). Nao contem figura/screenshot, apenas texto normativo sobre requisitos do formulario eletronico e referencia a plataforma FalaBR."
+  },
+  {
+    "page": 142,
+    "figura": 59,
+    "descricao": "Screenshot da plataforma FalaBR (CGU) exibindo formulario de pedido de informacao pelo e-SIC, com titulo 'FACA AQUI SUA SOLICITACAO - SOLICITE INFORMACOES A CAMARA DOS DEPUTADOS' e campos para preenchimento do pedido."
+  },
+  {
+    "page": 143,
+    "figura": 60,
+    "descricao": "Screenshot de formulario e-SIC com campos: Assunto, Departamento, Tipo, Mensagem, Nome, CPF, E-mail, Estado, Cidade, CEP, Endereco, Telefone 1, Telefone 2, e botao 'Enviar'. Demonstra formulario simples sem exigencias que dificultem o acesso."
+  },
+  {
+    "page": 144,
+    "figura": 61,
+    "descricao": "Screenshot de pagina de consulta de protocolo do e-SIC com campos 'Numero do Protocolo' e 'E-mail Cadastrado' e botao 'Pesquisar', permitindo ao cidadao acompanhar o andamento do pedido."
+  },
+  {
+    "page": 145,
+    "figura": 62,
+    "descricao": "Screenshot de pagina com instrumento normativo local que regulamenta a LAI (Lei de Acesso a Informacao), mostrando o documento legislativo publicado no portal institucional."
+  },
+  {
+    "page": 146,
+    "figura": 63,
+    "descricao": "Screenshot de portal de 'ACESSO A INFORMACAO' da Camara dos Deputados mostrando prazos de resposta ao cidadao, com texto explicativo sobre como obter informacoes e link destacado para formularios de solicitacao."
+  },
+  {
+    "page": 146,
+    "figura": 64,
+    "descricao": "Screenshot destacando secao com a Lei 12.527/2011 - LAI publicada no portal, exemplificando a divulgacao de informacoes sobre pedido de recurso."
+  },
+  {
+    "page": 147,
+    "figura": 65,
+    "descricao": "Infografico circular/diagrama com tres segmentos coloridos representando o agrupamento de informacoes do relatorio anual estatistico do SIC: 'RECEBIDOS' (vermelho), 'ATENDIDOS' (verde) e 'INDEFERIDOS' (amarelo), com um quarto segmento para informacoes sobre solicitantes."
+  },
+  {
+    "page": 147,
+    "figura": 66,
+    "descricao": "Grafico de barras horizontais do relatorio estatistico mostrando categorias (Intimo, Pessoal, Institucional) com barras coloridas representando pedidos Recebidos, Atendidos, Indeferidos e Nao conhecidos, comparando volumes por categoria."
+  },
+  {
+    "page": 150,
+    "figura": 67,
+    "descricao": "Screenshot de portal de transparencia com sistema SGILegis mostrando justificativa para a inexistencia de informacao, com icones de download (PDF/Excel) e seta indicando o fluxo de consulta quando o dado nao esta disponivel."
+  },
+  {
+    "page": 150,
+    "figura": 68,
+    "descricao": "Screenshot do portal gov.br do Ministerio da Justica e Seguranca Publica exibindo pagina de 'Informacoes Classificadas e Desclassificadas', com listagem de documentos classificados e desclassificados organizados por ano (ROL DAS INFORMACOES CLASSIFICADAS e DESCLASSIFICADAS)."
+  },
+  {
+    "page": 153,
+    "figura": 69,
+    "descricao": "Screenshot da ferramenta AccessMonitor (versao 2.2) para teste de desempenho e acessibilidade de portais web, mostrando campo de URL para analise e opcoes de verificacao de conformidade."
+  },
+  {
+    "page": 153,
+    "figura": 70,
+    "descricao": "Screenshot de barra de navegacao de portal institucional com destaque (seta amarela) no simbolo de acessibilidade (icone de pessoa com deficiencia) posicionado entre os menus do site."
+  },
+  {
+    "page": 154,
+    "figura": 71,
+    "descricao": "Screenshot de pagina de detalhes de licitacao mostrando breadcrumb/caminho de navegacao destacado: 'Inicio > Cotacoes/Administrativo > Licitacoes > Detalhes > Licitacao > Pregao 02/2019', com dados da licitacao (modalidade, situacao, datas, valor maximo, objeto)."
+  },
+  {
+    "page": 155,
+    "figura": 72,
+    "descricao": "Screenshot de barra de menu com opcao 'Alto Contraste' destacada por seta amarela ao lado do botao 'Acessibilidade', demonstrando a opcao de alto contraste disponivel no portal."
+  },
+  {
+    "page": 156,
+    "figura": 73,
+    "descricao": "Screenshot de portal com ferramenta de redimensionamento de texto, mostrando barra superior com opcoes de acessibilidade e conteudo textual abaixo com botoes de ajuste de tamanho de fonte (A+ A-)."
+  },
+  {
+    "page": 156,
+    "figura": 74,
+    "descricao": "Screenshot de botoes de acessibilidade com opcoes 'FONTE PADRAO' e 'AUMENTAR' e icone de lupa/pesquisar, demonstrando ferramenta de redimensionamento de texto."
+  },
+  {
+    "page": 157,
+    "figura": 75,
+    "descricao": "Screenshot de mapa do site institucional mostrando secoes: Endereco (com CEP, cidade, estado), Horario de Funcionamento (dias e horarios de atendimento), e Links Uteis (lista de links institucionais)."
+  },
+  {
+    "page": 158,
+    "figura": 76,
+    "descricao": "Screenshot de pagina de Ouvidoria mostrando informacoes de atendimento presencial: menu lateral com opcoes (Fale com a ouvidoria, Relatorios, Transparencia, etc.), dados de contato da Ouvidoria Geral do Municipio incluindo endereco, telefone e horario."
+  },
+  {
+    "page": 158,
+    "figura": 77,
+    "descricao": "Screenshot de secao 'OUVIDORIA FISICA (PRESENCIAL)' com campos de Endereco, Telefone, Horario de Atendimento, e Prazo Respostas/Parecer, demonstrando a divulgacao de informacoes da ouvidoria presencial."
+  },
+  {
+    "page": 159,
+    "figura": 78,
+    "descricao": "Screenshot de sistema de ouvidoria eletronica (canal eletronico de acesso/interacao) mostrando tabela com colunas: Tipo, Secretaria/Departamento, Assunto, Forma de Resposta, Solicitar Sigilo, e campo de Mensagem para envio de manifestacoes."
+  },
+  {
+    "page": 161,
+    "figura": 79,
+    "descricao": "Tabela detalhada com informacoes sobre servicos prestados pela Ouvidoria, formas de acesso e prazos. Inclui campos como Etapas, Documentacao, Prioridade, e tabela com tipos de servico."
+  },
+  {
+    "page": 161,
+    "figura": 80,
+    "descricao": "Screenshot de Carta de Servicos digital mostrando menu lateral com categorias (Administracao, Comunicacao, Cultura, Educacao, etc.) e area principal com campo de busca 'O que voce procura?' e botao para acessar a Carta de Servicos."
+  },
+  {
+    "page": 162,
+    "figura": 81,
+    "descricao": "Screenshot de pagina do gov.br (Ministerio do Esporte) exibindo identificacao do 'Encarregado da LGPD' com nome, e-mail (contatoencarregado@gov.br) e telefone ((xx) 1234-1234), demonstrando a divulgacao do responsavel pelo tratamento de dados pessoais."
+  },
+  {
+    "page": 163,
+    "figura": 82,
+    "descricao": "Screenshot do portal do TCU (Tribunal de Contas da Uniao) mostrando pagina 'TCU e a Lei Geral de Protecao de Dados - LGPD' com links para: Politica de Privacidade, Termos de Uso, Informacoes sobre Controlador/Operador/Encarregado, Informacoes para exercicio de direitos pelo titular, Direitos do titular perante o TCU, e Dados em formato aberto."
+  },
+  {
+    "page": 163,
+    "figura": 83,
+    "descricao": "Screenshot de tabela 'Regulamentacoes internas do TCU sobre Protecao de Dados Pessoais' listando resolucoes e portarias relacionadas a politica de seguranca da informacao, protecao de dados pessoais, e Comite Tecnico de Protecao e Seguranca da Informacao (CPSI)."
+  },
+  {
+    "page": 164,
+    "figura": 84,
+    "descricao": "Screenshot de portal do Executivo mostrando grid de servicos publicos digitais com icones: Fale conosco, Emissao de guias de tributos, IPTU, Telemedicina, Contador online, Infraccao de transito, Matricula escolar/acesso ao BUS, Diario Oficial, Medicamentos, Consultas agua, Educacao infantil, e Cemiterio/obitos."
+  },
+  {
+    "page": 165,
+    "figura": 85,
+    "descricao": "Screenshot de secao 'Servicos em Destaque' do portal do Executivo com cards para: Titulo de Eleitor, Matricula na Escola Publica Estadual, Delegacia Online, Vagas de Emprego, Obter o Certificado Nacional de Vacinacao COVID-19, e Solicitacao de Medicamentos."
+  },
+  {
+    "page": 165,
+    "figura": 86,
+    "descricao": "Screenshot de pagina 'SUGIRA UM PROJETO' do Legislativo, com formulario para envio de sugestoes de propostas legislativas e acompanhamento do tramite, incluindo explicacao sobre a iniciativa legislativa popular e botoes para enviar sugestao por email ou correspondencia."
+  },
+  {
+    "page": 166,
+    "figura": 87,
+    "descricao": "Screenshot de portal do Judiciario/Tribunais de Contas mostrando secao 'Certidoes' com opcoes: Solicitar Certidao Interna, Consulta por Nome, Acompanhamento/Analise da Certidao, Imprimir Certidao, e Autenticidade de certidoes - demonstrando servicos de emissao de certidoes e protocolo virtual."
+  },
+  {
+    "page": 166,
+    "figura": 88,
+    "descricao": "Screenshot do portal da Defensoria Publica mostrando pagina 'Agende seu atendimento' com formulario para agendamento de horarios para atendimento, incluindo video explicativo do YouTube e campos de selecao de data/horario."
+  },
+  {
+    "page": 167,
+    "figura": 89,
+    "descricao": "Screenshot do portal do Ministerio Publico mostrando a 'CORREGEDORIA NACIONAL' com sistema ELO para atendimento virtual e protocolo de denuncias virtuais, com formularios de acesso e botoes de interacao."
+  },
+  {
+    "page": 168,
+    "figura": 90,
+    "descricao": "Screenshot de pagina de portal com regras de utilizacao de dados abertos, contendo secoes: 'Tipo de Dados Abertos' (com tabela de formatos disponiveis como CSV, JSON, XML), 'Tipo das Categorias de Dados e Recursos', e 'Regras de Utilizacao' explicando condicoes de uso dos dados publicos."
+  },
+  {
+    "page": 169,
+    "figura": 91,
+    "descricao": "Screenshot de listagem de extensoes de arquivos de dados abertos disponiveis no portal, alem de links para datasets (Portal de Licitacoes - Base de Dados, Portal de Licitacoes - Documentos de Licitacao, Portal de Licitacoes - Historico das Bases de Dados, Dados Abertos - Banco de Dados) com datas de atualizacao."
+  },
+  {
+    "page": 169,
+    "figura": 92,
+    "descricao": "Screenshot de pagina 'DADOS ABERTOS' com icones RSS/CSV, texto explicativo sobre dados abertos e tabela 'Disseminacao de Informacoes Basicas - DIB' listando arquivos disponiveis para download em formato aberto."
+  },
+  {
+    "page": 170,
+    "figura": 93,
+    "descricao": "Screenshot de decreto municipal (DECRETO N 8.147, DE 30 DE MARCO DE 2023) publicado no portal da Prefeitura Municipal, regulamentando a Lei Federal n 14.129/2021 (Governo Digital) no ambito do municipio."
+  },
+  {
+    "page": 171,
+    "figura": 94,
+    "descricao": "Screenshot de portal de Transparencia mostrando pagina 'Relatorio Pesquisa de Satisfacao' com menu lateral de categorias (Licitacoes, Contratos, Audiencias Publicas, Pesquisa de Satisfacao, etc.) e area principal com link para download do relatorio 'Relatorio Resultado Pesquisa de Satisfacao - Exercicio 2001' em formato PDF."
+  },
+  {
+    "page": 178,
+    "figura": 96,
+    "descricao": "Tabela de identificacao de emendas parlamentares com campos: autor/parlamentar, tipo de emenda, localidade do emenda, ano da emenda, codigo da emenda, valor da emenda compensatoria, valor da emenda(s) disponivel(s), valor do emenda pago(s), saldo restante a pagar. Exibe dados de exemplo com valores monetarios e informacoes de identificacao. A imagem refere-se a tela de divulgacao do Governo Federal, sem indicacao da esfera."
+  },
+  {
+    "page": 179,
+    "figura": 97,
+    "descricao": "Exemplo de filtros de pesquisa das emendas parlamentares. Tela do portal de transparencia com menu 'Consulta Emendas Parlamentares', exibindo filtros por: ID/Descricao, Tipo/Subtipo, Favorecido, Municipio, UF, Programa, Projeto, Funcao e Subfuncao. Demonstra as opcoes de filtragem disponveis para pesquisa de emendas parlamentares."
+  },
+  {
+    "page": 182,
+    "figura": 98,
+    "descricao": "Exemplo de divulgacao de plano de saude, programacao anual e relatorio de gestao. Tela de portal de transparencia exibindo arvore de documentos sob 'PLANOS MUNICIPAIS' com subitens: Plano Municipal de Educacao, Plano Municipal de Saude (expandido mostrando documentos como Plano Municipal de Saude 2022-2025, Programacao Anual de Saude de diferentes anos, Relatorio Anual de Gestao, publicacoes no Diario Oficial). Tambem lista Plano de Mobilidade Urbana e Plano de Recuperacao de Areas Degradadas."
+  },
+  {
+    "page": 185,
+    "figura": 99,
+    "descricao": "Exemplo de divulgacao da relacao de medicamentos. Tela do portal REMUME-DISPENSACAO mostrando titulo 'RELACAO MUNICIPAL DE MEDICAMENTOS - Itens entregues a populacao' com indicacao de que abaixo encontra-se a relacao de medicamentos entregues a populacao e a disponibilidade nas farmacias publicas da rede municipal de saude. Atualizado em fevereiro de 2025 com total de itens."
+  },
+  {
+    "page": 186,
+    "figura": 100,
+    "descricao": "Exemplo de divulgacao de acesso aos medicamentos de alto custo. Tela do portal mostrando secao 'Acesso a Medicamentos Especiais' com informacoes sobre o Centro de Logistica de Medicamentos Especiais (CELME), incluindo descricao do servico, localizacao, horario de funcionamento, e orientacoes sobre documentacao necessaria para solicitacao. Exibe dados da Secretaria Municipal de Saude com endereco e contatos."
+  },
+  {
+    "page": 187,
+    "figura": 101,
+    "descricao": "Exemplo de divulgacao de estoques de medicamentos. Tabela detalhada com colunas mostrando informacoes de estoque de medicamentos das farmacias publicas, incluindo nome do medicamento, unidade de saude/ponto de dispensacao, quantidade disponivel e datas de atualizacao. A tabela apresenta multiplas linhas com dados de diferentes medicamentos e seus respectivos estoques por unidade."
+  },
+  {
+    "page": 188,
+    "figura": 102,
+    "descricao": "Duas figuras na pagina. Figura 102: Exemplo de divulgacao do plano de educacao e o respectivo relatorio de resultados. Tela de portal de transparencia com secao 'PORTAL TRANSPARENCIA - EDUCACAO' listando documentos com colunas: N, Tipo de Documento, Nome do Documento, Publicado em. Figura 103: Segundo exemplo de divulgacao do plano de educacao, mostrando outra interface de portal com item '19.1 - PLANO MUNICIPAL DE EDUCACAO E RESULTADO'."
+  },
+  {
+    "page": 189,
+    "figura": 104,
+    "descricao": "Exemplo de divulgacao do plano de educacao e o respectivo relatorio de resultados. Tela de portal de transparencia mostrando arvore expandida com 'PLANOS MUNICIPAIS' contendo: Plano Municipal de Educacao (com subitens como Plano Decenal de Educacao, Plano Municipal de Educacao - Reelaboracao ao PNE, e Relatorio de Monitoramento do Plano Municipal de Educacao). Exibe datas de ultima atualizacao."
+  },
+  {
+    "page": 190,
+    "figura": 105,
+    "descricao": "Exemplo de divulgacao da lista de espera em creches publicas. Tabela com titulo 'LISTA DE ESPERA' contendo colunas: N, Nome (parcialmente ocultado), Responsavel (parcialmente ocultado), Idade, Endereco, Solicitacao, Prioridade. Exibe diversas entradas de criancas em lista de espera para creches, com informacoes de prioridade e dados de identificacao parcialmente anonimizados."
+  },
+  {
+    "page": 191,
+    "figura": 106,
+    "descricao": "Exemplo de divulgacao dos parlamentares no Poder Legislativo. Tela de site de Camara Municipal/Assembleia Legislativa mostrando grid com fotos dos parlamentares (vereadores/deputados), com informacoes de identificacao como nome, partido politico. Layout em formato de galeria com icones circulares representando os parlamentares e suas respectivas biografias."
+  },
+  {
+    "page": 192,
+    "figura": 107,
+    "descricao": "Exemplo de divulgacao das leis/atos no Poder Legislativo. Tela do portal da Assembleia Legislativa do Estado mostrando secao 'Normas Juridicas encontradas' com sistema de busca legislativa. Exibe resultados de pesquisa com links para leis e atos normativos, incluindo Constituicao Estadual e leis complementares, com opcoes de navegacao e filtros de busca (Buscar legislacao, Limites e DTR, Pesquisas Avancadas)."
+  },
+  {
+    "page": 194,
+    "figura": 108,
+    "descricao": "Exemplo de divulgacao das leis/atos e suas tramitacoes. Tela do portal da Assembleia Legislativa mostrando secao 'Projetos em tramitacao' com formulario de busca e resultados de tramitacao de projetos de lei. Exibe campos de pesquisa e lista de projetos com links para acompanhamento, incluindo informacoes sobre autor e relator dos projetos."
+  },
+  {
+    "page": 195,
+    "figura": 109,
+    "descricao": "Exemplo de divulgacao das pautas das sessoes plenarias. Tela de portal legislativo mostrando lista de processos/pautas com datas de sessoes plenarias. Exibe links para diferentes processos agendados (N Processo com datas), demonstrando a disponibilizacao da pauta das materias a serem discutidas no Plenario."
+  },
+  {
+    "page": 197,
+    "figura": 110,
+    "descricao": "Exemplo de divulgacao das pautas das Comissoes. Tela de portal legislativo com menu lateral contendo opcoes: Composicao, Pautas, Ata das reunioes, Acesso ao vivo, Agenda. A area principal mostra pauta de processo para Comissao Ordinaria com deliberacao dos processos analisados/encaminhados, incluindo links para 'Parecer' e 'Clique Aqui' para acesso aos documentos completos."
+  },
+  {
+    "page": 198,
+    "figura": 111,
+    "descricao": "Exemplo de divulgacao das atas das sessoes do Poder Legislativo. Tela do portal da Assembleia Legislativa mostrando secao 'Documentos Parlamentares' com lista de atas de sessoes (Sessao Plenaria). Exibe pop-up com conteudo de ata incluindo 'EXPLICACAO PESSOAL' e 'RESUMO DE COMPARECIMENTO DOS SRS. DEPUTADOS', demonstrando o registro de presenca dos parlamentares nas sessoes."
+  },
+  {
+    "page": 205,
+    "figura": 112,
+    "descricao": "Exemplo de divulgacao da composicao do Poder Judiciario. Tela de portal mostrando lista de magistrados com campos: Nome, Situacao (em atividade), Descricao, Tribunal, Tipo de Funcao (Vice-Presidente, Corregedor, etc.), Cargo de governo, e-mail. Demonstra como deve ser apresentada a composicao da Casa com indicacao de onde cada magistrado atua."
+  },
+  {
+    "page": 207,
+    "figura": 113,
+    "descricao": "Exemplo de divulgacao das atas das sessoes de julgamento do Poder Judiciario. Pagina com titulo 'Atas das Sessoes de Julgamento' com abas: 'Sessoes presenciais/videoconferencia', 'Sessoes virtuais', 'Atas de anos anteriores'. Lista de atas do ano 2023 com links para download em formato PDF, incluindo atas de sessoes ordinarias e administrativas com datas especificas."
+  },
+  {
+    "page": 208,
+    "figura": 114,
+    "descricao": "Exemplo de divulgacao das atas das sessoes do Poder Judiciario. Tela de portal mostrando secao 'Sessoes Colegiadas' com opcao 'Assista ao vivo', filtros por tipo (Todos, Plenario, 1a Camara, 2a Camara) e filtro por data. Tabela de sessoes com colunas: Data, Colegiado, Tipo de Sessao, Pauta, Ata. Exibe registros de sessoes com links para download de atas e pautas. Tambem inclui links para 'Pesquisa de Atas', 'Processos da Sessao em Andamento' e 'Fotos das sessoes'."
+  },
+  {
+    "page": 211,
+    "figura": 115,
+    "descricao": "Exemplo de divulgacao das transmissoes das sessoes de julgamento e eventuais audiencias publicas via meios de comunicacao. Tela de portal mostrando secao 'Sessoes Colegiadas' com destaque para area 'Assista ao vivo' contendo links para transmissao via YouTube e Teams para: Plenaria, 1a Camara, 2a Camara e Extraordinaria. Abaixo exibe tabela de sessoes com filtros por tipo e data, e registros com colunas: Data, Colegiado, Tipo de Sessao, Pauta, Ata."
+  },
+  {
+    "page": 218,
+    "figura": 116,
+    "descricao": "Tabela de informativos de licitações e contratos com colunas: Informativo, Arquivo, Data de Publicação e Data de Atualização. Exibe 4 registros de 'Informativo de Licitações e Contratos' numerados (#76, #75, #73, #72) com datas entre 2023 e 2024. Inclui barra de pesquisa no topo com texto 'Acesse a pesquisa nos Informativos de Licitações e Contratos' e paginação. Exemplo de divulgação de informativo de jurisprudência."
+  },
+  {
+    "page": 219,
+    "figura": 117,
+    "descricao": "Seção de portal de transparência exibindo cartilhas, manuais e tutoriais. Filtro por tipo selecionado como 'Cartilha, Manual ou Tutorial'. Mostra 3 publicações em formato de cards com capas: 'Licitações e Contratos: Orientações e Jurisprudência do TCU', 'Referencial de Combate a Fraude e Corrupção', e 'Relatório de Gestão: Guia para Elaboração na Forma de Relatório Integrado'. Exemplo de divulgação de informações técnicas de cunho orientativo."
+  },
+  {
+    "page": 222,
+    "figura": 118,
+    "descricao": "Seção 'Informações dos Fiscalizados (Controle Social)' com ícones de navegação para diferentes categorias: Receitas, Despesas, Licitações e Contratos. Barra de ferramentas com opções de formato (impressora, planilha) e campo de busca. Exemplo de divulgação dos dados atualizados dos fiscalizados, referente a dados encaminhados pelos Poderes ou órgãos fiscalizados sobre despesa e receita em formato aberto e estruturado."
+  },
+  {
+    "page": 225,
+    "figura": 119,
+    "descricao": "Tela do sistema de consulta de procedimentos preparatórios do Ministério Público. Contém formulário com campos: Área (IP - selecionado), Procedente, Promotor de Justiça, e abaixo 'Dados do Procedimento' com campos Classe, Número, Comarca. Exibe seção 'Consultar Andamentos' com tabela de dados do procedimento incluindo Número MP, data e status. Exemplo de divulgação de procedimentos preparatórios."
+  },
+  {
+    "page": 226,
+    "figura": 120,
+    "descricao": "Tela do sistema de consulta do Ministério Público com opção para 'Consultar Andamento de Inquéritos Civis, Procedimentos/Preparatórios de Inquéritos Civis, Inquéritos Policiais e Procedimentos Investigatórios Criminais'. Formulário com campos de Classe (selecionado 'DBJD Todas Pessoas'), Número, filtros por localização. Abaixo exibe resultado de consulta com dados do procedimento e andamentos. Exemplo de divulgação de procedimentos de investigação e seus respectivos andamentos."
+  },
+  {
+    "page": 232,
+    "figura": 121,
+    "descricao": "Portal de transparência de consórcio público exibindo seção 'Protocolo de Intenções'. Interface com opção 'Fazer nova consulta' e ícones de visualização para Documentos, Todos, e outros filtros. Lista com itens de protocolo de intenções disponíveis para consulta. Exemplo de divulgação do protocolo de intenções de consórcios públicos."
+  },
+  {
+    "page": 234,
+    "figura": 122,
+    "descricao": "Página web exibindo documento digitalizado do estatuto de um consórcio público. Visualizador de PDF embutido mostrando páginas do documento oficial com texto legal. Interface inclui controles de navegação de página e zoom. Exemplo de divulgação do estatuto do consórcio."
+  },
+  {
+    "page": 236,
+    "figura": 123,
+    "descricao": "Portal do CONSAMU (Consórcio de Saúde) exibindo seção 'Contábeis' com listagem de contratos de rateio. Grid com 8 cards organizados mostrando diferentes contratos de rateio (Contrato de Rateio nº 17/2020, nº 02/2023, nº 24/2019, etc.) associados a diferentes quadras e entidades (Santa Helena, Cascavel, etc.) com seus respectivos números e identificações. Cada card apresenta ícone de documento e dados do contrato."
+  },
+  {
+    "page": 236,
+    "figura": 124,
+    "descricao": "Portal do CONS. INTERM DA REDE DE URGÊNCIAS DO SUDO exibindo seção 'Contrato de Rateio e Aditivos' com interface de consulta simples. Outro exemplo de divulgação dos contratos de rateio em formato de portal de transparência de consórcio intermunicipal."
+  },
+  {
+    "page": 238,
+    "figura": 125,
+    "descricao": "Portal do mesmo consórcio intermunicipal (CONS. INTERM DA REDE DE URGÊNCIAS DO SUDO) exibindo seção 'Contratos de Programa'. Interface com botão 'Fazer nova consulta' e ícones de filtro por categorias (Documentos, Todos, Publicações). Área de listagem para contratos de programa do consórcio. Exemplo de divulgação do contrato de programa."
+  },
+  {
+    "page": 239,
+    "figura": 126,
+    "descricao": "Página de portal de transparência com título 'ATAS DE ELEIÇÕES DOS PRESIDENTES' em destaque. Seção 'Arquivos' abaixo com espaço para listagem de documentos, porém sem indicação de qual ata está vigente ou das datas de publicação. Exemplo de divulgação das atas de eleição dos dirigentes, porém sem indicação de vigência, o que prejudica a transparência."
+  },
+  {
+    "page": 240,
+    "figura": 127,
+    "descricao": "Página de portal de consórcio com menu de navegação (Home, Institucional, Financiamento, Assist. Farmacêutica, Legislação) e seção 'Assembleia Geral'. Lista cronológica de atas de assembleias gerais ordinárias e extraordinárias de diferentes localidades (Federação Espírita do Paraná - Curitiba, Rocktilia by Dolores Imerh, Morada Oliva Maringer - Castro Claro, Victória Villa Hotel - Castro, etc.) com datas entre 2018 e 2023. Exemplo de divulgação das atas da Assembleia Geral de forma organizada e cronológica."
+  },
+  {
+    "page": 241,
+    "figura": 128,
+    "descricao": "Portal do CIFRA (Consórcio Público Intermunicipal para o Desenvolvimento Econômico da Região Fronteira do Sudoeste do Estado do Paraná). Exibe informações institucionais incluindo sede, equipamentos (com códigos e identificações de veículos/equipamentos) e seção destacada 'Municípios Integrantes' em caixa verde listando os municípios consorciados: Barracão, Bom Jesus do Sul, Capanema, Manoel Ribas, Pinhão, Planalto, Realeza, Santo Antônio do Sudoeste. Exemplo de divulgação dos entes consorciados (municípios integrantes)."
+  }
+]

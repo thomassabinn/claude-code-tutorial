@@ -21,8 +21,13 @@ const SEAL_COLORS: Record<string, string> = {
   diamante: COLORS.blue,
   ouro: COLORS.yellow,
   prata: COLORS.silver,
+  elevado: '#8B5CF6',
+  intermediario: COLORS.yellow,
+  basico: COLORS.bronze,
+  inicial: '#EF4444',
   bronze: COLORS.bronze,
   nenhum: '#555555',
+  inexistente: '#555555',
 }
 
 const customTooltipStyle = {
@@ -232,6 +237,10 @@ export function RecentAnalysesList({ analyses }: { analyses: { id: string; munic
     diamante: '💎',
     ouro: '🥇',
     prata: '🥈',
+    elevado: '🏅',
+    intermediario: '📊',
+    basico: '📋',
+    inicial: '🔰',
     bronze: '🥉',
   }
 

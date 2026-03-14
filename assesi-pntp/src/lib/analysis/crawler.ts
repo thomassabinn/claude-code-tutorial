@@ -99,7 +99,17 @@ export const DIMENSION_PATHS: Record<string, string[]> = {
   '13.': ['/acessibilidade', '/mapa-site', '/vlibras'],
   '14.': ['/ouvidoria', '/fale-conosco', '/carta-de-servicos', '/ouvidoriaformulario'],
   '15.': ['/lgpd', '/privacidade', '/dados-pessoais', '/governo-digital', '/politica-privacidade'],
+  '16.': ['/renuncia-de-receita', '/renuncia-fiscal', '/incentivos-fiscais', '/beneficios-tributarios', '/isencoes'],
+  '17.': ['/emendas', '/emendas-parlamentares', '/emendas-recebidas', '/emendas-pix'],
+  '18.': ['/saude', '/plano-de-saude', '/lista-de-espera', '/medicamentos', '/farmacia', '/ubs'],
+  '19.': ['/educacao', '/plano-de-educacao', '/escolas', '/educacao-resultados'],
   '20.': ['/vereadores', '/parlamentares', '/sessoes', '/plenario', '/comissoes', '/legislacao', '/sdp', '/normativosproprios'],
+  '21.': ['/precatorios', '/movimentacao-processual', '/produtividade', '/custas', '/estatisticas-processuais'],
+  '22.': ['/controle-externo', '/auditorias', '/pareceres', '/julgamentos', '/sessoes', '/pautas'],
+  '23.': ['/atuacao', '/acoes-civis', '/tac', '/projetos', '/relatorio-atividades'],
+  '24.': ['/atendimentos', '/nucleos', '/relatorio-atividades', '/atuacao'],
+  '25.': ['/contrato-rateio', '/protocolo-intencoes', '/entes-consorciados', '/relatorio-atividades'],
+  '26.': ['/governanca', '/demonstracoes-financeiras', '/composicao-acionaria', '/codigo-conduta', '/relatorio-gestao'],
 }
 
 // ── Link Extraction ──────────────────────────────────
@@ -211,7 +221,7 @@ export function suggestMappings(
         }
       }
 
-      if (bestLink && bestScore >= 3) {
+      if (bestLink && bestScore >= 3 && !isBlockedDomain(bestLink.url, criterion.code)) {
         usedCriteria.add(criterion.code)
         suggestions.push({
           criterionCode: criterion.code,
@@ -236,6 +246,9 @@ export function suggestMappings(
     let bestScore = 0
 
     for (const link of links) {
+      // Skip blocked domains in keyword matching
+      if (isBlockedDomain(link.url, criterion.code)) continue
+
       const linkTextNorm = (link.text + ' ' + link.url).toLowerCase()
         .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
 
@@ -499,7 +512,7 @@ const SOCIAL_MEDIA_PATTERNS = [
 // Criteria that legitimately use social media URLs
 const SOCIAL_MEDIA_CRITERIA = new Set(['2.8', '20.9'])
 
-function isBlockedDomain(url: string, criterionCode: string): boolean {
+export function isBlockedDomain(url: string, criterionCode: string): boolean {
   try {
     const hostname = new URL(url).hostname
     // Always block monitoring/evaluation sites
@@ -561,7 +574,7 @@ export async function suggestMappingsWithAI(
     }
 
     const suggestions: SuggestedMapping[] = []
-    for (const m of validated.data.mappings) {
+    for (const m of validated.data!.mappings) {
       if (m.linkIndex < 0 || m.linkIndex >= links.length) continue
       const link = links[m.linkIndex]
 

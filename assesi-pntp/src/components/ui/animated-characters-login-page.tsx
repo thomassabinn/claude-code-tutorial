@@ -810,7 +810,7 @@ function AnimatedLoginPage({ onSubmit, error, isLoading, onRegister, registerErr
               <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto" style={{ backgroundColor: 'rgba(52, 168, 83, 0.15)' }}>
                 <Check className="size-8" style={{ color: '#34A853' }} />
               </div>
-              <h1 className="text-2xl font-bold tracking-tight">Conta criada com sucesso!</h1>
+              <h1 className="text-2xl font-bold tracking-tight font-display">Conta criada com sucesso!</h1>
               <p className="text-muted-foreground text-sm">
                 Enviamos um link de confirmação para <strong className="text-foreground">{successEmail}</strong>.
                 Verifique sua caixa de entrada para ativar sua conta.
@@ -832,7 +832,7 @@ function AnimatedLoginPage({ onSubmit, error, isLoading, onRegister, registerErr
               <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto" style={{ backgroundColor: 'rgba(26, 115, 232, 0.15)' }}>
                 <Mail className="size-8" style={{ color: '#1A73E8' }} />
               </div>
-              <h1 className="text-2xl font-bold tracking-tight">Link enviado!</h1>
+              <h1 className="text-2xl font-bold tracking-tight font-display">Link enviado!</h1>
               <p className="text-muted-foreground text-sm">
                 Verifique sua caixa de entrada em <strong className="text-foreground">{successEmail}</strong>.
                 Siga as instruções no e-mail para redefinir sua senha.

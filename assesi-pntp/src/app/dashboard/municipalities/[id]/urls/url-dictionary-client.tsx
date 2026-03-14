@@ -2,6 +2,7 @@
 
 import { useState, useTransition, useCallback } from 'react'
 import { saveUrlMapping, deleteUrlMapping } from './actions'
+import { naturalSortCriterionCode } from '@/lib/sort-utils'
 
 type Criterion = {
   id: string
@@ -276,7 +277,7 @@ export function UrlDictionaryClient({ municipalityId, portalUrl, dimensions, url
   const dimensionOrder = Object.entries(dimensions).sort((a, b) => {
     const codeA = a[1][0]?.code || '0'
     const codeB = b[1][0]?.code || '0'
-    return parseFloat(codeA) - parseFloat(codeB)
+    return naturalSortCriterionCode(codeA, codeB)
   })
 
   return (

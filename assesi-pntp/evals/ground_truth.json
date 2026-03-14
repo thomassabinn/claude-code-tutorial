@@ -1,0 +1,143 @@
+{
+  "version": "1.3",
+  "description": "Ground truth data for PNTP engine accuracy evaluation. 3 municipalities: Alto Alegre (legislative), Bacuri (executive), Godofredo Viana (executive). Ranges narrowed after first 3-municipality eval run (2026-03-11).",
+  "municipalities": [
+    {
+      "id": "8c35dcab-ece1-4283-ba1a-6aaa0e028151",
+      "name": "Câmara de Alto Alegre do Maranhão",
+      "entityType": "legislative",
+      "portalUrl": "https://cmaltoalegredomaranhao.ma.gov.br",
+      "manualPmqDate": "2026-03-10",
+      "expected": {
+        "overallScore": { "min": 67, "max": 77, "manualPmq": 72.03 },
+        "seal": "bronze",
+        "dimensions": {
+          "Informações Prioritárias": { "min": 80, "max": 100, "manualPmq": 100.00 },
+          "Informações Institucionais": { "min": 77, "max": 97, "manualPmq": 87.50 },
+          "Receita": { "min": 0, "max": 15, "manualPmq": 0.00 },
+          "Despesa": { "min": 53, "max": 74, "manualPmq": 63.64 },
+          "Convênios e Transferências": { "min": 10, "max": 30, "manualPmq": 0.00 },
+          "Recursos Humanos": { "min": 52, "max": 91, "manualPmq": 81.25 },
+          "Diárias": { "min": 0, "max": 40, "manualPmq": 0.00 },
+          "Licitações": { "min": 21, "max": 50, "manualPmq": 31.58 },
+          "Contratos": { "min": 15, "max": 40, "manualPmq": 25.00 },
+          "Obras": { "min": 50, "max": 92, "manualPmq": 81.82 },
+          "Planejamento e Prestação de Contas": { "min": 76, "max": 100, "manualPmq": 86.67 },
+          "LGPD e Governo Digital": { "min": 72, "max": 100, "manualPmq": 82.35 },
+          "Atividades Finalísticas – Poder Legislativo": { "min": 62, "max": 90, "manualPmq": 72.41 }
+        },
+        "criteria": {
+          "5.1": {
+            "urlMustContain": "convenios_recebidos",
+            "urlMustNotContain": "atricon",
+            "notes": "Must map to portal's convenios_recebidos page, not external monitoring site"
+          },
+          "5.2": {
+            "urlMustContain": "convenios_realizados",
+            "urlMustNotContain": "atricon",
+            "notes": "Must map to portal's convenios_realizados page"
+          },
+          "5.3": {
+            "urlMustContain": "convenios_acordos",
+            "urlMustNotContain": "atricon",
+            "notes": "Must map to portal's convenios_acordos page"
+          },
+          "4.3": {
+            "urlMustContain": "empenho",
+            "notes": "Should map to empenhos/SCPIWEB page, not recursoshumanos"
+          },
+          "6.5": {
+            "urlMustContain": "processoseletivo",
+            "notes": "Manual mapping uses processoseletivo"
+          },
+          "6.6": {
+            "urlMustContain": "processoseletivo",
+            "notes": "Should map to processo seletivo page, not servidores_nominal"
+          },
+          "7.1": {
+            "urlMustContain": "diariaslista",
+            "notes": "Should map to diarias lista page, not diariasvalor"
+          }
+        },
+        "knownIssues": [
+          {
+            "id": "scpiweb-js-rendering",
+            "affectedCriteria": ["3.1", "3.2", "4.1", "4.2", "4.3"],
+            "description": "SCPIWEB pages (IP:port) render only menus via HTTP — requires Playwright with working Chromium",
+            "severity": "critical"
+          },
+          {
+            "id": "wrong-url-mapping",
+            "affectedCriteria": ["5.1", "5.2", "5.3"],
+            "description": "Convênios URLs being mapped to atricon.org.br instead of municipal portal",
+            "severity": "critical"
+          },
+          {
+            "id": "zero-declaration-scoring",
+            "affectedCriteria": ["7.1", "7.2"],
+            "description": "Zero declarations should score 0 for availability, not partial",
+            "severity": "high"
+          },
+          {
+            "id": "planejamento-false-negatives",
+            "affectedCriteria": ["11.1", "11.2", "11.3", "11.5", "11.6", "11.7"],
+            "description": "Engine too strict on recency for annual/quarterly planning documents (90d vs 365d needed)",
+            "severity": "high"
+          }
+        ]
+      }
+    },
+    {
+      "id": "LOOKUP_BY_PORTAL",
+      "name": "Prefeitura de Bacuri",
+      "entityType": "executive",
+      "portalUrl": "https://www.bacuri.ma.gov.br/",
+      "manualPmqDate": "2026-03-10",
+      "expected": {
+        "overallScore": { "min": 61, "max": 81, "manualPmq": 66.54 },
+        "seal": "prata",
+        "dimensions": {
+          "Informações Institucionais": { "min": 73, "max": 93, "manualPmq": 88.00 },
+          "Convênios e Transferências": { "min": 50, "max": 70, "manualPmq": 66.67 },
+          "Recursos Humanos": { "min": 40, "max": 61, "manualPmq": 43.75 },
+          "Diárias": { "min": 22, "max": 43, "manualPmq": 50.00 },
+          "Licitações": { "min": 67, "max": 87, "manualPmq": 89.47 },
+          "Contratos": { "min": 75, "max": 95, "manualPmq": 0.00 },
+          "Planejamento e Prestação de Contas": { "min": 81, "max": 100, "manualPmq": 47.06 },
+          "LGPD e Governo Digital": { "min": 90, "max": 100, "manualPmq": 52.94 }
+        },
+        "criteria": {
+          "5.1": { "urlMustContain": "convenios_recebidos", "notes": "Manual PMQ maps to convenios_recebidos" },
+          "9.4": { "urlMustContain": "scpi", "notes": "Manual PMQ uses SCPIWEB for ordem cronológica pagamentos" }
+        },
+        "knownIssues": []
+      }
+    },
+    {
+      "id": "LOOKUP_BY_PORTAL",
+      "name": "Prefeitura de Godofredo Viana",
+      "entityType": "executive",
+      "portalUrl": "https://www.godofredoviana.ma.gov.br/acessoainformacao.php",
+      "manualPmqDate": "2026-03-10",
+      "expected": {
+        "overallScore": { "min": 42, "max": 62, "manualPmq": 38.78 },
+        "seal": "prata",
+        "dimensions": {
+          "Informações Institucionais": { "min": 62, "max": 82, "manualPmq": 40.00 },
+          "Receita": { "min": 10, "max": 30, "manualPmq": 36.36 },
+          "Despesa": { "min": 22, "max": 42, "manualPmq": 63.64 },
+          "Convênios e Transferências": { "min": 57, "max": 78, "manualPmq": 0.00 },
+          "Recursos Humanos": { "min": 10, "max": 31, "manualPmq": 0.00 },
+          "Diárias": { "min": 2, "max": 23, "manualPmq": 0.00 },
+          "Licitações": { "min": 38, "max": 59, "manualPmq": 15.79 },
+          "Contratos": { "min": 45, "max": 65, "manualPmq": 0.00 },
+          "Obras": { "min": 21, "max": 42, "manualPmq": 54.55 },
+          "Planejamento e Prestação de Contas": { "min": 76, "max": 97, "manualPmq": 44.12 },
+          "LGPD e Governo Digital": { "min": 90, "max": 100, "manualPmq": 52.94 }
+        },
+        "criteria": {},
+        "knownIssues": []
+      }
+    }
+  ]
+}

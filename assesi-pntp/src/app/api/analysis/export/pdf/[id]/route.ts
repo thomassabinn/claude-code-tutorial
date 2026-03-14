@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import ReactPDF from '@react-pdf/renderer'
 import { AnalysisReportDocument } from '@/lib/reports/pdf-report'
+import { naturalSortCriterionCode } from '@/lib/sort-utils'
 
 export async function GET(
   request: NextRequest,
@@ -96,6 +97,9 @@ export async function GET(
     }
   })
 
+  // Sort criteria numerically (fixes "10.1" before "2.1" string sort)
+  enrichedResults.sort((a, b) => naturalSortCriterionCode(a.code, b.code))
+
   // Group by dimension and calculate dimension scores
   const dimensionMap: Record<string, {
     criteria: typeof enrichedResults
@@ -115,12 +119,17 @@ export async function GET(
     d.totalWeight += weight
   })
 
-  const dimensions = Object.entries(dimensionMap).map(([name, d]) => ({
-    name,
-    score: d.totalWeight > 0 ? (d.totalScore / d.totalWeight) * 100 : 0,
-    criteria: d.criteria,
-    failingCriteria: d.criteria.filter(c => c.status !== 'conforme' && c.status !== 'nao_aplicavel'),
-  }))
+  const dimensions = Object.entries(dimensionMap)
+    .sort(([, a], [, b]) => {
+      const codeA = a.criteria[0]?.code || '999'
+      const codeB = b.criteria[0]?.code || '999'
+      return naturalSortCriterionCode(codeA, codeB)
+    })
+    .map(([name, d]) => ({
+      name,
+      score: d.totalWeight > 0 ? (d.totalScore / d.totalWeight) * 100 : 0,
+      criteria: d.criteria,
+    }))
 
   // Count by classification
   const counts = { essential: { passed: 0, total: 0 }, mandatory: { passed: 0, total: 0 }, recommended: { passed: 0, total: 0 } }
@@ -144,6 +153,7 @@ export async function GET(
   }
 
   const reportData = {
+    analysisId: analysisId,
     municipalityName: municipality.name,
     stateCode: municipality.state_code,
     entityType: municipality.entity_type === 'executive' ? 'Executivo' : 'Legislativo',
@@ -152,7 +162,7 @@ export async function GET(
       day: '2-digit', month: '2-digit', year: 'numeric',
       hour: '2-digit', minute: '2-digit', second: '2-digit',
     }),
-    overallScore: Number(analysis.overall_score || 0).toFixed(2),
+    overallScore: Number(analysis.overall_score || 0),
     seal: analysis.seal || 'inexistente',
     analystName,
     durationSeconds: analysis.duration_seconds || 0,

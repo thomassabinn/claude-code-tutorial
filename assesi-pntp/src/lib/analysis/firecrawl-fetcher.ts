@@ -197,6 +197,8 @@ export async function fetchPagesWithFirecrawl(
         formats: ['markdown', 'html', { type: 'screenshot' as const, fullPage: true }],
         waitFor: 3000, // Wait 3s for JS rendering
         location: BR_LOCATION,
+        proxy: 'stealth' as any, // Residential proxies — basic proxy fails for .gov.br
+        skipTlsVerification: true, // Brazilian .gov.br sites have TLS issues
       },
     })
 
@@ -297,6 +299,8 @@ export async function fetchJsHeavyPage(url: string): Promise<PageFetchResult> {
       waitFor: 5000, // 5s initial wait for JS to render
       timeout: 60000, // 60s max
       location: BR_LOCATION,
+      proxy: 'stealth' as any,
+      skipTlsVerification: true,
       actions: [
         { type: 'wait', milliseconds: 5000 },
         { type: 'scroll', direction: 'down' },

@@ -1,0 +1,217 @@
+[
+  {
+    "page": 137,
+    "figura": 53,
+    "descricao": "Diagrama mostrando que os pedidos de informacao sao realizados por meio do Servico de Informacoes ao Cidadao (SIC), podendo ser feitos PESSOALMENTE e/ou PELA INTERNET."
+  },
+  {
+    "page": 137,
+    "figura": 54,
+    "descricao": "Exemplos de modalidades do SIC: logotipo do 'SIC Fisico' com o texto 'Faca sua solicitacao pessoalmente!' e logotipo do 'e-SIC' (Sistema Eletronico do Servico de Informacao ao Cidadao) com botao 'FACA SEU PEDIDO'."
+  },
+  {
+    "page": 138,
+    "figura": 55,
+    "descricao": "Ilustracao com placas de sinalizacao estilo direcional distinguindo 'OUVIDORIA' e 'FALE CONOSCO' (a esquerda) de 'PEDIDO DE ACESSO A INFORMACAO' (a direita), demonstrando a diferenca entre os canais."
+  },
+  {
+    "page": 138,
+    "figura": 56,
+    "descricao": "Screenshot de portal com canais de comunicacao com o cidadao: cards coloridos com icones para 'Acesso a Informacao', 'Denuncia', 'Elogio', 'Reclamacao', 'Simplifique', 'Solicitacao' e 'Sugestao', cada um com breve descricao de sua finalidade."
+  },
+  {
+    "page": 139,
+    "figura": 57,
+    "descricao": "Screenshot de pagina do SIC mostrando dados de divulgacao dos responsaveis: formulario com campos de descricao do orgao, telefone e horario de atendimento, localizacao, nome dos empregados responsaveis pelo SIC, e autoridade de monitoramento da LAI."
+  },
+  {
+    "page": 140,
+    "figura": 58,
+    "descricao": "Screenshot de pagina 'SERVICO DE INFORMACAO AO CIDADAO - SIC' com campos destacados em vermelho: localizacao do SIC, horario de funcionamento, autoridade responsavel por monitoramento da Lei 12.527/2011, nome dos servidores responsaveis pelo SIC, e secao de 'Informacoes e Orientacoes por telefone' com link 'Fale conosco'."
+  },
+  {
+    "page": 141,
+    "figura": 59,
+    "descricao": "Texto explicativo sobre o criterio 12.3 (possibilidade de envio de pedidos de informacao de forma eletronica via e-SIC). Nao contem figura/screenshot, apenas texto normativo sobre requisitos do formulario eletronico e referencia a plataforma FalaBR."
+  },
+  {
+    "page": 142,
+    "figura": 59,
+    "descricao": "Screenshot da plataforma FalaBR (CGU) exibindo formulario de pedido de informacao pelo e-SIC, com titulo 'FACA AQUI SUA SOLICITACAO - SOLICITE INFORMACOES A CAMARA DOS DEPUTADOS' e campos para preenchimento do pedido."
+  },
+  {
+    "page": 143,
+    "figura": 60,
+    "descricao": "Screenshot de formulario e-SIC com campos: Assunto, Departamento, Tipo, Mensagem, Nome, CPF, E-mail, Estado, Cidade, CEP, Endereco, Telefone 1, Telefone 2, e botao 'Enviar'. Demonstra formulario simples sem exigencias que dificultem o acesso."
+  },
+  {
+    "page": 144,
+    "figura": 61,
+    "descricao": "Screenshot de pagina de consulta de protocolo do e-SIC com campos 'Numero do Protocolo' e 'E-mail Cadastrado' e botao 'Pesquisar', permitindo ao cidadao acompanhar o andamento do pedido."
+  },
+  {
+    "page": 145,
+    "figura": 62,
+    "descricao": "Screenshot de pagina com instrumento normativo local que regulamenta a LAI (Lei de Acesso a Informacao), mostrando o documento legislativo publicado no portal institucional."
+  },
+  {
+    "page": 146,
+    "figura": 63,
+    "descricao": "Screenshot de portal de 'ACESSO A INFORMACAO' da Camara dos Deputados mostrando prazos de resposta ao cidadao, com texto explicativo sobre como obter informacoes e link destacado para formularios de solicitacao."
+  },
+  {
+    "page": 146,
+    "figura": 64,
+    "descricao": "Screenshot destacando secao com a Lei 12.527/2011 - LAI publicada no portal, exemplificando a divulgacao de informacoes sobre pedido de recurso."
+  },
+  {
+    "page": 147,
+    "figura": 65,
+    "descricao": "Infografico circular/diagrama com tres segmentos coloridos representando o agrupamento de informacoes do relatorio anual estatistico do SIC: 'RECEBIDOS' (vermelho), 'ATENDIDOS' (verde) e 'INDEFERIDOS' (amarelo), com um quarto segmento para informacoes sobre solicitantes."
+  },
+  {
+    "page": 147,
+    "figura": 66,
+    "descricao": "Grafico de barras horizontais do relatorio estatistico mostrando categorias (Intimo, Pessoal, Institucional) com barras coloridas representando pedidos Recebidos, Atendidos, Indeferidos e Nao conhecidos, comparando volumes por categoria."
+  },
+  {
+    "page": 150,
+    "figura": 67,
+    "descricao": "Screenshot de portal de transparencia com sistema SGILegis mostrando justificativa para a inexistencia de informacao, com icones de download (PDF/Excel) e seta indicando o fluxo de consulta quando o dado nao esta disponivel."
+  },
+  {
+    "page": 150,
+    "figura": 68,
+    "descricao": "Screenshot do portal gov.br do Ministerio da Justica e Seguranca Publica exibindo pagina de 'Informacoes Classificadas e Desclassificadas', com listagem de documentos classificados e desclassificados organizados por ano (ROL DAS INFORMACOES CLASSIFICADAS e DESCLASSIFICADAS)."
+  },
+  {
+    "page": 153,
+    "figura": 69,
+    "descricao": "Screenshot da ferramenta AccessMonitor (versao 2.2) para teste de desempenho e acessibilidade de portais web, mostrando campo de URL para analise e opcoes de verificacao de conformidade."
+  },
+  {
+    "page": 153,
+    "figura": 70,
+    "descricao": "Screenshot de barra de navegacao de portal institucional com destaque (seta amarela) no simbolo de acessibilidade (icone de pessoa com deficiencia) posicionado entre os menus do site."
+  },
+  {
+    "page": 154,
+    "figura": 71,
+    "descricao": "Screenshot de pagina de detalhes de licitacao mostrando breadcrumb/caminho de navegacao destacado: 'Inicio > Cotacoes/Administrativo > Licitacoes > Detalhes > Licitacao > Pregao 02/2019', com dados da licitacao (modalidade, situacao, datas, valor maximo, objeto)."
+  },
+  {
+    "page": 155,
+    "figura": 72,
+    "descricao": "Screenshot de barra de menu com opcao 'Alto Contraste' destacada por seta amarela ao lado do botao 'Acessibilidade', demonstrando a opcao de alto contraste disponivel no portal."
+  },
+  {
+    "page": 156,
+    "figura": 73,
+    "descricao": "Screenshot de portal com ferramenta de redimensionamento de texto, mostrando barra superior com opcoes de acessibilidade e conteudo textual abaixo com botoes de ajuste de tamanho de fonte (A+ A-)."
+  },
+  {
+    "page": 156,
+    "figura": 74,
+    "descricao": "Screenshot de botoes de acessibilidade com opcoes 'FONTE PADRAO' e 'AUMENTAR' e icone de lupa/pesquisar, demonstrando ferramenta de redimensionamento de texto."
+  },
+  {
+    "page": 157,
+    "figura": 75,
+    "descricao": "Screenshot de mapa do site institucional mostrando secoes: Endereco (com CEP, cidade, estado), Horario de Funcionamento (dias e horarios de atendimento), e Links Uteis (lista de links institucionais)."
+  },
+  {
+    "page": 158,
+    "figura": 76,
+    "descricao": "Screenshot de pagina de Ouvidoria mostrando informacoes de atendimento presencial: menu lateral com opcoes (Fale com a ouvidoria, Relatorios, Transparencia, etc.), dados de contato da Ouvidoria Geral do Municipio incluindo endereco, telefone e horario."
+  },
+  {
+    "page": 158,
+    "figura": 77,
+    "descricao": "Screenshot de secao 'OUVIDORIA FISICA (PRESENCIAL)' com campos de Endereco, Telefone, Horario de Atendimento, e Prazo Respostas/Parecer, demonstrando a divulgacao de informacoes da ouvidoria presencial."
+  },
+  {
+    "page": 159,
+    "figura": 78,
+    "descricao": "Screenshot de sistema de ouvidoria eletronica (canal eletronico de acesso/interacao) mostrando tabela com colunas: Tipo, Secretaria/Departamento, Assunto, Forma de Resposta, Solicitar Sigilo, e campo de Mensagem para envio de manifestacoes."
+  },
+  {
+    "page": 161,
+    "figura": 79,
+    "descricao": "Tabela detalhada com informacoes sobre servicos prestados pela Ouvidoria, formas de acesso e prazos. Inclui campos como Etapas, Documentacao, Prioridade, e tabela com tipos de servico."
+  },
+  {
+    "page": 161,
+    "figura": 80,
+    "descricao": "Screenshot de Carta de Servicos digital mostrando menu lateral com categorias (Administracao, Comunicacao, Cultura, Educacao, etc.) e area principal com campo de busca 'O que voce procura?' e botao para acessar a Carta de Servicos."
+  },
+  {
+    "page": 162,
+    "figura": 81,
+    "descricao": "Screenshot de pagina do gov.br (Ministerio do Esporte) exibindo identificacao do 'Encarregado da LGPD' com nome, e-mail (contatoencarregado@gov.br) e telefone ((xx) 1234-1234), demonstrando a divulgacao do responsavel pelo tratamento de dados pessoais."
+  },
+  {
+    "page": 163,
+    "figura": 82,
+    "descricao": "Screenshot do portal do TCU (Tribunal de Contas da Uniao) mostrando pagina 'TCU e a Lei Geral de Protecao de Dados - LGPD' com links para: Politica de Privacidade, Termos de Uso, Informacoes sobre Controlador/Operador/Encarregado, Informacoes para exercicio de direitos pelo titular, Direitos do titular perante o TCU, e Dados em formato aberto."
+  },
+  {
+    "page": 163,
+    "figura": 83,
+    "descricao": "Screenshot de tabela 'Regulamentacoes internas do TCU sobre Protecao de Dados Pessoais' listando resolucoes e portarias relacionadas a politica de seguranca da informacao, protecao de dados pessoais, e Comite Tecnico de Protecao e Seguranca da Informacao (CPSI)."
+  },
+  {
+    "page": 164,
+    "figura": 84,
+    "descricao": "Screenshot de portal do Executivo mostrando grid de servicos publicos digitais com icones: Fale conosco, Emissao de guias de tributos, IPTU, Telemedicina, Contador online, Infraccao de transito, Matricula escolar/acesso ao BUS, Diario Oficial, Medicamentos, Consultas agua, Educacao infantil, e Cemiterio/obitos."
+  },
+  {
+    "page": 165,
+    "figura": 85,
+    "descricao": "Screenshot de secao 'Servicos em Destaque' do portal do Executivo com cards para: Titulo de Eleitor, Matricula na Escola Publica Estadual, Delegacia Online, Vagas de Emprego, Obter o Certificado Nacional de Vacinacao COVID-19, e Solicitacao de Medicamentos."
+  },
+  {
+    "page": 165,
+    "figura": 86,
+    "descricao": "Screenshot de pagina 'SUGIRA UM PROJETO' do Legislativo, com formulario para envio de sugestoes de propostas legislativas e acompanhamento do tramite, incluindo explicacao sobre a iniciativa legislativa popular e botoes para enviar sugestao por email ou correspondencia."
+  },
+  {
+    "page": 166,
+    "figura": 87,
+    "descricao": "Screenshot de portal do Judiciario/Tribunais de Contas mostrando secao 'Certidoes' com opcoes: Solicitar Certidao Interna, Consulta por Nome, Acompanhamento/Analise da Certidao, Imprimir Certidao, e Autenticidade de certidoes - demonstrando servicos de emissao de certidoes e protocolo virtual."
+  },
+  {
+    "page": 166,
+    "figura": 88,
+    "descricao": "Screenshot do portal da Defensoria Publica mostrando pagina 'Agende seu atendimento' com formulario para agendamento de horarios para atendimento, incluindo video explicativo do YouTube e campos de selecao de data/horario."
+  },
+  {
+    "page": 167,
+    "figura": 89,
+    "descricao": "Screenshot do portal do Ministerio Publico mostrando a 'CORREGEDORIA NACIONAL' com sistema ELO para atendimento virtual e protocolo de denuncias virtuais, com formularios de acesso e botoes de interacao."
+  },
+  {
+    "page": 168,
+    "figura": 90,
+    "descricao": "Screenshot de pagina de portal com regras de utilizacao de dados abertos, contendo secoes: 'Tipo de Dados Abertos' (com tabela de formatos disponiveis como CSV, JSON, XML), 'Tipo das Categorias de Dados e Recursos', e 'Regras de Utilizacao' explicando condicoes de uso dos dados publicos."
+  },
+  {
+    "page": 169,
+    "figura": 91,
+    "descricao": "Screenshot de listagem de extensoes de arquivos de dados abertos disponiveis no portal, alem de links para datasets (Portal de Licitacoes - Base de Dados, Portal de Licitacoes - Documentos de Licitacao, Portal de Licitacoes - Historico das Bases de Dados, Dados Abertos - Banco de Dados) com datas de atualizacao."
+  },
+  {
+    "page": 169,
+    "figura": 92,
+    "descricao": "Screenshot de pagina 'DADOS ABERTOS' com icones RSS/CSV, texto explicativo sobre dados abertos e tabela 'Disseminacao de Informacoes Basicas - DIB' listando arquivos disponiveis para download em formato aberto."
+  },
+  {
+    "page": 170,
+    "figura": 93,
+    "descricao": "Screenshot de decreto municipal (DECRETO N 8.147, DE 30 DE MARCO DE 2023) publicado no portal da Prefeitura Municipal, regulamentando a Lei Federal n 14.129/2021 (Governo Digital) no ambito do municipio."
+  },
+  {
+    "page": 171,
+    "figura": 94,
+    "descricao": "Screenshot de portal de Transparencia mostrando pagina 'Relatorio Pesquisa de Satisfacao' com menu lateral de categorias (Licitacoes, Contratos, Audiencias Publicas, Pesquisa de Satisfacao, etc.) e area principal com link para download do relatorio 'Relatorio Resultado Pesquisa de Satisfacao - Exercicio 2001' em formato PDF."
+  }
+]

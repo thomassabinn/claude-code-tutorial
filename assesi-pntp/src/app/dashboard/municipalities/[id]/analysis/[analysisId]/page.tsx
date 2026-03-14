@@ -2,13 +2,18 @@ import { createClient } from '@/lib/supabase/server'
 import { redirect, notFound } from 'next/navigation'
 import Link from 'next/link'
 import { AnalysisResultsClient } from './analysis-results-client'
+import { naturalSortCriterionCode } from '@/lib/sort-utils'
 
 const sealConfig: Record<string, { label: string; emoji: string; color: string }> = {
   diamante: { label: 'Diamante', emoji: '💎', color: 'text-assesi-blue' },
   ouro: { label: 'Ouro', emoji: '🥇', color: 'text-assesi-yellow' },
   prata: { label: 'Prata', emoji: '🥈', color: 'text-gray-400' },
+  elevado: { label: 'Elevado', emoji: '🏅', color: 'text-purple-400' },
+  intermediario: { label: 'Intermediário', emoji: '📊', color: 'text-amber-400' },
+  basico: { label: 'Básico', emoji: '📋', color: 'text-orange-400' },
+  inicial: { label: 'Inicial', emoji: '🔰', color: 'text-red-400' },
   bronze: { label: 'Bronze', emoji: '🥉', color: 'text-assesi-yellow' },
-  inexistente: { label: 'Sem Selo', emoji: '❌', color: 'text-assesi-red' },
+  inexistente: { label: 'Inexistente', emoji: '❌', color: 'text-assesi-red' },
 }
 
 export default async function AnalysisResultsPage({
@@ -80,6 +85,9 @@ export default async function AnalysisResultsPage({
     dimension_weight: criteriaMap[r.criterion_code]?.dimension_weight || 1,
   }))
 
+  // Sort criteria numerically (fixes "10.1" before "2.1" string sort)
+  enrichedResults.sort((a, b) => naturalSortCriterionCode(a.criterion_code, b.criterion_code))
+
   // Calculate dimension scores for charts
   const dimensionMap: Record<string, { totalScore: number; totalWeight: number; count: number; conforme: number; naoConforme: number }> = {}
   enrichedResults.forEach((r) => {
@@ -96,6 +104,7 @@ export default async function AnalysisResultsPage({
     else d.naoConforme++
   })
 
+  // Insertion order is correct because enrichedResults was sorted numerically above
   const dimensionScores = Object.entries(dimensionMap).map(([name, d]) => ({
     name,
     score: d.totalWeight > 0 ? (d.totalScore / d.totalWeight) * 100 : 0,
@@ -132,7 +141,7 @@ export default async function AnalysisResultsPage({
       {/* Header */}
       <div className="flex items-start justify-between mb-8">
         <div>
-          <h2 className="text-2xl font-bold">Resultado da Análise</h2>
+          <h2 className="text-2xl font-bold font-display">Resultado da Análise</h2>
           <p className="text-sm text-muted-foreground mt-1">
             {municipality.name} — {new Date(analysis.created_at).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })}
           </p>
@@ -169,7 +178,7 @@ export default async function AnalysisResultsPage({
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
         <div className="bg-card rounded-xl border border-border/50 p-5">
           <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">Score Final</p>
-          <p className={`text-3xl font-bold ${
+          <p className={`text-3xl font-bold font-display ${
             (analysis.overall_score || 0) >= 80 ? 'text-assesi-green' :
             (analysis.overall_score || 0) >= 50 ? 'text-assesi-yellow' : 'text-assesi-red'
           }`}>
@@ -178,17 +187,17 @@ export default async function AnalysisResultsPage({
         </div>
         <div className="bg-card rounded-xl border border-border/50 p-5">
           <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">Selo</p>
-          <p className={`text-2xl font-bold ${seal.color}`}>{seal.emoji} {seal.label}</p>
+          <p className={`text-2xl font-bold font-display ${seal.color}`}>{seal.emoji} {seal.label}</p>
         </div>
         <div className="bg-card rounded-xl border border-border/50 p-5">
           <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">Duração</p>
-          <p className="text-2xl font-bold text-foreground">
+          <p className="text-2xl font-bold text-foreground font-display">
             {durationMin != null ? `${durationMin}m ${durationSec}s` : '—'}
           </p>
         </div>
         <div className="bg-card rounded-xl border border-border/50 p-5">
           <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">Custo IA</p>
-          <p className="text-2xl font-bold text-foreground">
+          <p className="text-2xl font-bold text-foreground font-display">
             {analysis.estimated_cost_usd != null ? `$${Number(analysis.estimated_cost_usd).toFixed(4)}` : '—'}
           </p>
         </div>
@@ -199,21 +208,21 @@ export default async function AnalysisResultsPage({
         <div className="bg-card rounded-xl border border-border/50 p-4">
           <p className="text-xs text-muted-foreground uppercase tracking-wider mb-2">Essenciais</p>
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-assesi-green">{classificationCounts.essential.passed}</span>
+            <span className="text-2xl font-bold text-assesi-green font-display">{classificationCounts.essential.passed}</span>
             <span className="text-sm text-muted-foreground">/ {classificationCounts.essential.passed + classificationCounts.essential.failed}</span>
           </div>
         </div>
         <div className="bg-card rounded-xl border border-border/50 p-4">
           <p className="text-xs text-muted-foreground uppercase tracking-wider mb-2">Obrigatórios</p>
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-assesi-blue">{classificationCounts.mandatory.passed}</span>
+            <span className="text-2xl font-bold text-assesi-blue font-display">{classificationCounts.mandatory.passed}</span>
             <span className="text-sm text-muted-foreground">/ {classificationCounts.mandatory.passed + classificationCounts.mandatory.failed}</span>
           </div>
         </div>
         <div className="bg-card rounded-xl border border-border/50 p-4">
           <p className="text-xs text-muted-foreground uppercase tracking-wider mb-2">Recomendados</p>
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-assesi-yellow">{classificationCounts.recommended.passed}</span>
+            <span className="text-2xl font-bold text-assesi-yellow font-display">{classificationCounts.recommended.passed}</span>
             <span className="text-sm text-muted-foreground">/ {classificationCounts.recommended.passed + classificationCounts.recommended.failed}</span>
           </div>
         </div>

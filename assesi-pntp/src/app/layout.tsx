@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
-import { Oswald } from "next/font/google";
+import { Inter, Oswald } from "next/font/google";
+import { Toaster } from "sonner";
 import "./globals.css";
 
-const oswald = Oswald({
+const inter = Inter({
   variable: "--font-sans",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const oswald = Oswald({
+  variable: "--font-display",
   subsets: ["latin"],
   display: "swap",
   weight: ["400", "500", "600", "700"],
@@ -23,8 +30,20 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR">
-      <body className={`${oswald.variable} antialiased`}>
+      <body className={`${inter.variable} ${oswald.variable} antialiased`}>
         {children}
+        <Toaster
+          theme="dark"
+          position="bottom-right"
+          toastOptions={{
+            style: {
+              background: '#1A1A1A',
+              border: '1px solid rgba(255,255,255,0.06)',
+              color: '#fff',
+              fontFamily: 'var(--font-sans)',
+            },
+          }}
+        />
       </body>
     </html>
   );

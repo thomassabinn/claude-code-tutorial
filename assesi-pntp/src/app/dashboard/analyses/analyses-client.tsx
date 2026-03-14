@@ -48,8 +48,12 @@ const sealConfig: Record<string, { label: string; emoji: string; color: string }
   diamante: { label: 'Diamante', emoji: '💎', color: 'text-assesi-blue' },
   ouro: { label: 'Ouro', emoji: '🥇', color: 'text-assesi-yellow' },
   prata: { label: 'Prata', emoji: '🥈', color: 'text-gray-400' },
+  elevado: { label: 'Elevado', emoji: '🏅', color: 'text-purple-400' },
+  intermediario: { label: 'Intermediário', emoji: '📊', color: 'text-amber-400' },
+  basico: { label: 'Básico', emoji: '📋', color: 'text-orange-400' },
+  inicial: { label: 'Inicial', emoji: '🔰', color: 'text-red-400' },
   bronze: { label: 'Bronze', emoji: '🥉', color: 'text-assesi-yellow' },
-  inexistente: { label: 'Sem Selo', emoji: '—', color: 'text-assesi-red' },
+  inexistente: { label: 'Inexistente', emoji: '—', color: 'text-assesi-red' },
 }
 
 export function AnalysesClient({
@@ -234,7 +238,7 @@ export function AnalysesClient({
       {/* Header */}
       <div className="flex items-start justify-between mb-6">
         <div>
-          <h2 className="text-2xl font-bold mb-1">Análises PNTP</h2>
+          <h2 className="text-2xl font-bold mb-1 font-display">Análises PNTP</h2>
           <p className="text-muted-foreground text-sm">
             Gerencie e acompanhe todas as análises de transparência
           </p>
@@ -370,7 +374,7 @@ export function AnalysesClient({
             }`}
           >
             <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">{s.label}</p>
-            <p className={`text-2xl font-bold ${s.textColor}`}>{s.count}</p>
+            <p className={`text-2xl font-bold font-display ${s.textColor}`}>{s.count}</p>
           </button>
         ))}
       </div>

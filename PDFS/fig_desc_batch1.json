@@ -1,0 +1,142 @@
+[
+  {
+    "page": 49,
+    "figura": 5,
+    "descricao": "Exemplo de campo de busca em portal de transparência. Screenshot mostra uma interface com campo de pesquisa textual e breadcrumb de navegação (Início > Consultas Elaboradas e Outros > Dúvidas Frequentes), demonstrando funcionalidade de busca dentro do portal."
+  },
+  {
+    "page": 56,
+    "figura": 6,
+    "descricao": "Exemplo de justificativa para inexistência da informação. Screenshot mostra seção de 'Consultas Perguntas e Respostas' com campo de busca e mensagem destacada em vermelho indicando que não há registros de informação disponíveis, demonstrando como registrar a inexistência de dados."
+  },
+  {
+    "page": 57,
+    "figura": 7,
+    "descricao": "Exemplo de perguntas e respostas frequentes. Screenshot mostra lista expandível de perguntas gerais numeradas (1.1 a 1.9), incluindo perguntas como 'Qual o horário de atendimento da Prefeitura?', 'Como fazer para falar com o prefeito?', 'Onde fica o Procon?', etc. Uma pergunta está expandida mostrando resposta detalhada sobre retirada de medicamentos, com seta indicando o conteúdo expandido."
+  },
+  {
+    "page": 59,
+    "figura": 8,
+    "descricao": "Exemplo de divulgação de receitas. Tabela com colunas: Receita, Descrição, Valor Previsto, Desp.Atualizada, Valor Arrecadado. Mostra linhas de receitas correntes (R$ 36.992.000,00), receitas de capital (R$ 200.000,00) e receitas correntes/intra-orçamentárias. Data de última atualização visível (14/01/2025). Demonstra apresentação de receita prevista e realizada em página única."
+  },
+  {
+    "page": 60,
+    "figura": 9,
+    "descricao": "Exemplo de divulgação de repasses — Poder Legislativo. Tabela compacta mostrando repasses recebidos em 2025, com colunas: Fonte, Valor Previsto, Valor Recebido, Ano, Exercício, Última Atualização. Data de atualização indicada (10/01/2025). Demonstra formato simplificado para câmaras legislativas."
+  },
+  {
+    "page": 61,
+    "figura": 10,
+    "descricao": "Exemplo de divulgação de receitas com data de atualização. Screenshot de painel 'Receita' mostrando tabela com colunas: Receita, Valor Previsto, Valor Atualizado, Valor Arrecadado, Data Arrecadação, Última Atualização. Destaque em vermelho na coluna de datas de atualização, evidenciando a importância da atualidade dos dados."
+  },
+  {
+    "page": 61,
+    "figura": 11,
+    "descricao": "Exemplo de filtros para pesquisa de receitas por série histórica. Não há screenshot visível nesta seção — apenas menção textual ao conceito de série histórica (dados referentes a pelo menos 3 anos anteriores à pesquisa)."
+  },
+  {
+    "page": 61,
+    "figura": 12,
+    "descricao": "Exemplo de divulgação de receitas com possibilidade de gravação de relatórios em diferentes tipos de arquivo. Screenshot do painel 'Receita' mostrando tabela de receitas com ícones de exportação no canto superior direito (múltiplos formatos de download disponíveis: CSV, PDF, XLS, etc.), além de campo de filtro de pesquisa."
+  },
+  {
+    "page": 62,
+    "figura": 12,
+    "descricao": "Continuação do exemplo de gravação de relatórios de receitas. Parte superior mostra a tabela de receitas com botões de exportação em diferentes formatos (ícones de download). Parte inferior mostra painel de 'Filtro de Pesquisa' com opções 'Filtrar por ano', 'Filtrar por mês inicial', 'Filtrar por mês final', demonstrando filtros por exercício. Tabela exibe valores por ano (2024, 2023, 2022, 2021) com colunas 'Valor previsto atualizado' e 'Valor arrecadado' (ex: R$ 16.077.435.987,00)."
+  },
+  {
+    "page": 63,
+    "figura": 13,
+    "descricao": "Exemplo de filtro por exercício. Referência textual ao critério 3.2 sobre classificação orçamentária da receita por categoria econômica, origem, espécie e desdobramento."
+  },
+  {
+    "page": 63,
+    "figura": 14,
+    "descricao": "Exemplo de divulgação de receitas por categoria econômica, origem, espécie e desdobramento. Tabela detalhada mostrando hierarquia de classificação orçamentária com colunas: Receita, Descrição, Valor Previsto, desp.atualizada, Valor Arrecadado. Linhas incluem códigos hierárquicos (1 - Receitas Correntes, 1.1 - Impostos/Taxas/Contrib. Melhoria, 1.1.1 - Impostos, etc.). Data de última atualização: 27/01/2025."
+  },
+  {
+    "page": 65,
+    "figura": 16,
+    "descricao": "Exemplo de divulgação de registro de dívida ativa expandido. Duas tabelas: (1) 'Inscritos em Dívida Ativa' com colunas Nome, UF, CPF/CNPJ e listagem de contribuintes de vários estados (Goiás, Bahia, etc.); (2) 'Detalhes Ativo do Contribuinte' com colunas Tipo Lançamento, Data Inscrição, Valor Inscrição, Parcelas, Tributação, Situação, Fase Sit. Tributária, mostrando dados detalhados de um registro específico."
+  },
+  {
+    "page": 67,
+    "figura": 17,
+    "descricao": "Exemplo de divulgação da despesa do Poder ou órgão. Tabela com data de atualização (08/02/2025), mostrando despesas com colunas: Fonte/Processo, Crédito, Empenhado, Liquidado, Pago, Comp.Liquidado, Comp.Pago. Demonstra a estrutura básica de apresentação de despesas públicas."
+  },
+  {
+    "page": 68,
+    "figura": 18,
+    "descricao": "Exemplo de filtro de pesquisa de despesas. Interface com múltiplas abas de filtro: Período, Filtros, Agrupamento. Campos incluem filtros por unidade orçamentária, função/subfunção, elemento de despesa, fonte de recursos, com opção de agrupamento por 'Departamento, Programa, Projeto, Ação'. Demonstra sistema robusto de filtragem para consulta de despesas."
+  },
+  {
+    "page": 68,
+    "figura": 20,
+    "descricao": "Exemplo de divulgação de relatório específico do tipo 'despesas por credor'. Tabela com colunas: Descrição, Total Empenhado, Total Liquidado, Total Pago. Lista credores com valores (ex: Valor Global R$ 89.700,00, com linhas individuais de R$ 1.200,00, R$ 3.100,00, etc.)."
+  },
+  {
+    "page": 68,
+    "figura": 21,
+    "descricao": "Exemplo de divulgação de despesas pormenorizadas com informações do bem fornecido, da licitação originária e da pessoa jurídica beneficiária do pagamento. Documento/empenho detalhado mostrando campos: Empenho, Data/Emissão, Licitação, Valor, além de dados da Empresa/fornecedor com Razão Social e CNPJ. Inclui descrição detalhada do objeto da despesa."
+  },
+  {
+    "page": 71,
+    "figura": 22,
+    "descricao": "Exemplo de gravação de relatórios dos convênios em formato editável. Screenshot mostra seção 'Convênios em Convênios' com tabela paginada contendo abas numeradas (1-Consultar, 2-Data, 3-Movimentações/Empenhos, 4-Receitas, 5-Balanço, 6-Dotações, 7-Certidões). Ícones de exportação visíveis no canto superior direito (formatos CSV, PDF, XLS, etc.) com data de última atualização."
+  },
+  {
+    "page": 76,
+    "figura": 23,
+    "descricao": "Exemplo de divulgação dos convênios. Ficha detalhada do 'Convênio 017/72025' com campos: Número, Tipo, Objeto, Início Vigência, Fim Vigência, Situação, Valor Firmado, Valor Contrapartida, etc. Mostra também seção com dados do concedente/convenente e valores financeiros detalhados do instrumento."
+  },
+  {
+    "page": 78,
+    "figura": 24,
+    "descricao": "Exemplo de divulgação de acordos que não envolvem transferência de recursos. Tabela com colunas visíveis mostrando lista de acordos/convênios com informações como número, tipo de instrumento, partes envolvidas e vigência. Demonstra que mesmo acordos sem transferência financeira devem ser publicados."
+  },
+  {
+    "page": 80,
+    "figura": 25,
+    "descricao": "Exemplo de divulgação de relação de servidores. Tabela com lista de servidores públicos contendo colunas: Nome, Matrícula, Cargo, Lotação, Data Admissão, Vínculo, Situação. Mostra dados de múltiplos servidores com informações como cargo efetivo, lotação (local de trabalho) e data de admissão. Data de última atualização visível."
+  },
+  {
+    "page": 82,
+    "figura": 26,
+    "descricao": "Exemplo de divulgação da remuneração nominal de cada servidor/autoridade/membro. Duas seções: (1) 'Informações Cadastrais' com campos Nome/Titular, Cargo, Lotação, CPF, Matrícula, Admissão, Vínculo, Referência/Nível; (2) 'Dados Financeiros' com tabela detalhada mostrando colunas: Seq, Verba, Subtítulo/Descrição, Valor Vantagem, Valor Desconto. Apresenta discriminação de verbas remuneratórias (proventos e descontos) de um servidor específico."
+  },
+  {
+    "page": 84,
+    "figura": 27,
+    "descricao": "Exemplo de divulgação de padrão remuneratório de cargo. Tabela com colunas: Cargo, Classe/Referência, Carga Horária, Nível, Salário Base, Valor. Mostra um registro de cargo público com destaque em vermelho nos campos de identificação. Demonstra a tabela de cargos e funções com faixas salariais."
+  },
+  {
+    "page": 84,
+    "figura": 28,
+    "descricao": "Exemplo de divulgação da legislação acerca do padrão remuneratório de cargos e funções. Screenshot de página 'Padrão Remuneratório de Cargos e Funções' com texto explicativo sobre o padrão, seguido de seção 'Arquivos anexados' contendo links para download de PDFs e planilhas com a tabela remuneratória (arquivos como 'Tabela_Remuneratoria_Cargos_e_Funcoes2024/2025.pdf' e versão .xlsx)."
+  },
+  {
+    "page": 85,
+    "figura": 29,
+    "descricao": "Exemplo de divulgação de relação de estagiários. Tabela 'Consulta de Estagiários' com colunas mostrando nome, matrícula, setor de lotação, data de início e fim do contrato de estágio. Lista múltiplos estagiários com seus respectivos dados contratuais. Demonstra o formato mínimo exigido para publicação de contratos de estágio."
+  },
+  {
+    "page": 87,
+    "figura": 30,
+    "descricao": "Exemplo de divulgação da informação de empregados de empresas contratadas. Tabela 'Anexo — Empregados de empresas contratadas' com colunas: Nome do Empregado, Sexo, Dt.Nascimento, CPF, Cargo/Função, Data Início, Setor/Local Ent. de Atuação, Lotação/Local de exercício. Lista funcionários terceirizados com dados como cargo (Motorista, Auxiliar administrativo, etc.) e local de exercício (Secretaria Municipal)."
+  },
+  {
+    "page": 87,
+    "figura": 31,
+    "descricao": "Exemplo de divulgação de servidores terceirizado. Screenshot de portal com menu lateral 'Acesso à Informação' contendo seções: Servidores (selecionado), Ações e Programas, Receitas/Despesas, Licitações, Contratos, etc. Área principal mostra categorias de servidores: Empregados Públicos, Comissionados, Estagiários, Concursados, Participação em Consórcios, Outros. Destaque para link 'Terceirizados' com seta indicando o acesso."
+  },
+  {
+    "page": 87,
+    "figura": 32,
+    "descricao": "Exemplo de divulgação de servidores terceirizados. Tabela 'Relação de funcionários terceirizados' com colunas visíveis para Nome, Empresa, Cargo/Função e outros dados. Demonstra formato tabular para listagem de profissionais terceirizados vinculados ao órgão."
+  },
+  {
+    "page": 89,
+    "figura": 12,
+    "descricao": "Continuação da seção de gravação de relatórios de receitas, referenciada no contexto de filtro de pesquisa por exercício (ano e mês). Painel com filtros e tabela de valores anuais com colunas de valor previsto atualizado e valor arrecadado."
+  }
+]

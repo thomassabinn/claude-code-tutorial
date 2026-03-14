@@ -1,0 +1,1616 @@
+[
+  {
+    "nome_municipio": "Bacuri",
+    "portal_url": "https://www.bacuri.ma.gov.br",
+    "entity_type": "Prefeitura Municipal",
+    "nota_geral": 66.54,
+    "selo": "Intermediário",
+    "data_analise": "2026-03-10",
+    "analisado_por": "Thomas",
+    "notas_por_dimensao": [
+      {
+        "dimensao": "Informações Institucionais",
+        "nota": 88.0
+      },
+      {
+        "dimensao": "Convênios e Transferências",
+        "nota": 66.67
+      },
+      {
+        "dimensao": "Recursos Humanos",
+        "nota": 43.75
+      },
+      {
+        "dimensao": "Diárias",
+        "nota": 50.0
+      },
+      {
+        "dimensao": "Licitações",
+        "nota": 89.47
+      },
+      {
+        "dimensao": "Contratos",
+        "nota": 0.0
+      },
+      {
+        "dimensao": "Planejamento e Prestação de Contas",
+        "nota": 47.06
+      },
+      {
+        "dimensao": "SIC (Serviço de Informação ao Cidadão)",
+        "nota": 65.38
+      },
+      {
+        "dimensao": "Ouvidoria",
+        "nota": 66.67
+      },
+      {
+        "dimensao": "LGPD e Governo Digital",
+        "nota": 52.94
+      },
+      {
+        "dimensao": "Emendas Parlamentares",
+        "nota": 0.0
+      },
+      {
+        "dimensao": "Saúde",
+        "nota": 0.0
+      },
+      {
+        "dimensao": "Educação",
+        "nota": 60.0
+      }
+    ],
+    "status_por_criterio": [
+      {
+        "codigo": "2.6",
+        "dimensao": "Informações Institucionais",
+        "descricao": "Divulga os atos normativos próprios?",
+        "link": "https://www.bacuri.ma.gov.br/normativosproprios.php",
+        "disponibilidade": true,
+        "atualidade": false,
+        "serie_historica": true,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": true,
+        "observacoes": {
+          "atualidade": "Publicar informações dos últimos 30 dias, caso não haja, publicar declaração."
+        }
+      },
+      {
+        "codigo": "5.1",
+        "dimensao": "Convênios e Transferências",
+        "descricao": "Identifica as transferências recebidas a partir da celebração de convênios/acordos com indicação, no mínimo, do valor total previsto dos recursos envolvidos, do valor recebido, do objeto e da origem (órgão repassador/concedente)?",
+        "link": "https://www.bacuri.ma.gov.br/convenios_recebidos",
+        "disponibilidade": true,
+        "atualidade": true,
+        "serie_historica": false,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": {
+          "serie_historica": "Publicar informações do exercício de 2023, caso não haja, publicar declaração."
+        }
+      },
+      {
+        "codigo": "6.1",
+        "dimensao": "Recursos Humanos",
+        "descricao": "Divulga a relação nominal dos servidores/autoridades/membros, seus cargos/funções, as respectivas lotações, as suas datas de admissão/exoneração/inativação e a carga horária do cargo/função ocupada/desempenhada?",
+        "link": "https://www.bacuri.ma.gov.br/servidores_nominal.php",
+        "disponibilidade": true,
+        "atualidade": true,
+        "serie_historica": false,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": {
+          "serie_historica": "Publicar informações dos exercícios de 2023 e 2024."
+        }
+      },
+      {
+        "codigo": "6.2",
+        "dimensao": "Recursos Humanos",
+        "descricao": "Identifica a remuneração nominal de cada servidor/autoridade/Membro e a tabela com o padrão remuneratório dos cargos e funções?",
+        "link": "https://www.bacuri.ma.gov.br/recursoshumanos.php",
+        "disponibilidade": true,
+        "atualidade": true,
+        "serie_historica": false,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": {
+          "serie_historica": "Publicar informações dos exercícios de 2023 e 2024."
+        }
+      },
+      {
+        "codigo": "6.6",
+        "dimensao": "Recursos Humanos",
+        "descricao": "Divulga informações sobre os demais atos dos concursos públicos e processos seletivos do Poder ou órgão, contendo no mínimo a lista de aprovados com as classificações e as nomeações?",
+        "link": "https://www.bacuri.ma.gov.br/processoseletivo.php",
+        "disponibilidade": true,
+        "atualidade": false,
+        "serie_historica": null,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": {
+          "atualidade": "Publicar informações dos últimos 30 dias, caso não haja, publicar declaração."
+        }
+      },
+      {
+        "codigo": "7.2",
+        "dimensao": "Diárias",
+        "descricao": "Divulga tabela ou relação que explicite os valores das diárias dentro do Estado, fora do Estado e fora do país, conforme legislação local?",
+        "link": "https://www.bacuri.ma.gov.br/diariasregulamentacao",
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": true,
+        "observacoes": {
+          "disponibilidade": "Disponibilizar a tabela ou relação que explicite os valores das diárias dentro do Estado, fora do Estado e fora do país, conforme legislação local."
+        }
+      },
+      {
+        "codigo": "8.6",
+        "dimensao": "Licitações",
+        "descricao": "Publica plano anual de contratações?",
+        "link": "https://www.bacuri.ma.gov.br/pca.php",
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null,
+        "observacoes": {
+          "disponibilidade": "Publicar o plano anual de contratações."
+        }
+      },
+      {
+        "codigo": "9.1",
+        "dimensao": "Contratos",
+        "descricao": "Divulga a relação dos contratos celebrados em ordem sequencial, com o seu respectivo resumo, contendo, no mínimo, indicação do contratado(a), do valor, do objeto e da vigência, bem como dos aditivos deles decorrentes?",
+        "link": "https://www.bacuri.ma.gov.br/contratos.php",
+        "disponibilidade": true,
+        "atualidade": false,
+        "serie_historica": false,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": {
+          "atualidade": "Publicar informações dos últimos 30 dias, caso não haja, publicar declaração.",
+          "serie_historica": "Publicar informações dos exercícios de 2023 e 2024, caso não haja, publicar declaração."
+        }
+      },
+      {
+        "codigo": "9.2",
+        "dimensao": "Contratos",
+        "descricao": "Divulga o inteiro teor dos contratos e dos respectivos termos aditivos?",
+        "link": "https://www.bacuri.ma.gov.br/contratos.php",
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": true,
+        "observacoes": {
+          "disponibilidade": "Verificar se há os respectivos termos aditivos dos últimos exercícios de 2023, 2024 e dos últimos 30 dias, caso não haja, publicar declaração."
+        }
+      },
+      {
+        "codigo": "9.3",
+        "dimensao": "Contratos",
+        "descricao": "Divulga a relação/lista dos fiscais de cada contrato vigente e encerrado?",
+        "link": "https://www.bacuri.ma.gov.br/fiscaldecontrato.php",
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": {
+          "disponibilidade": "Publicar a lista dos fiscais de contrato dos últimos exercícios de 2023, 2024, 2025 e dos últimos 30 dias."
+        }
+      },
+      {
+        "codigo": "9.4",
+        "dimensao": "Contratos",
+        "descricao": "Divulga a ordem cronológica de seus pagamentos, bem como as justificativas que fundamentaram a eventual alteração dessa ordem?",
+        "link": "http://scpi.adtrcloud.com.br:8047/Transparencia/Default.aspx?AcessoIndividual=lnkDespesasPor_Exigibilidade",
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": {
+          "disponibilidade": "Verificar com a empresa responsável pelo sistema contábil para liberar a opção referente a ordem cronológica."
+        }
+      },
+      {
+        "codigo": "11.3",
+        "dimensao": "Planejamento e Prestação de Contas",
+        "descricao": "Divulga a íntegra da decisão da apreciação ou julgamento das contas pelo Tribunal de Contas?",
+        "link": "https://www.bacuri.ma.gov.br/publicacoes.php?grupo=&cat=101&Comp=&sec=&Exerc=&Num=&ta=3&Descricao=&dtini=&dtfim=",
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null,
+        "observacoes": {
+          "disponibilidade": "É obrigatória a divulgação do Acórdão ou Parecer Prévio completo emitido pelo Tribunal de Contas, e não apenas um resumo da conclusão. Devem estar disponíveis os resultados dos últimos 3 julgamentos ou pareceres realizados pelo Tribunal. O portal deve exibir o resultado da análise mais recente feita pela Corte de Contas."
+        }
+      },
+      {
+        "codigo": "11.4",
+        "dimensao": "Planejamento e Prestação de Contas",
+        "descricao": "Divulga o resultado do julgamento das Contas do Chefe do Poder Executivo pelo Poder Legislativo?",
+        "link": "https://www.bacuri.ma.gov.br/publicacoes.php?cat=103&ta=3",
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null,
+        "observacoes": {
+          "disponibilidade": "Deve-se publicar a íntegra do ato oficial (decreto legislativo ou resolução) que formalizou o julgamento das contas, o portal deve exibir o parecer e o julgamento mais recentes, além de listar claramente quais contas ainda estão pendentes de apreciação, devem estar disponíveis os dados (pareceres e julgamentos) relativos aos últimos 3 exercícios."
+        }
+      },
+      {
+        "codigo": "11.8",
+        "dimensao": "Planejamento e Prestação de Contas",
+        "descricao": "Divulga a Lei do Plano Plurianual (PPA) e seus anexos?",
+        "link": "https://www.bacuri.ma.gov.br/lrf.php?cat=17",
+        "disponibilidade": false,
+        "atualidade": null,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null,
+        "observacoes": {
+          "disponibilidade": "Divulgar a lei do plano plurianual e seus anexos."
+        }
+      },
+      {
+        "codigo": "11.9",
+        "dimensao": "Planejamento e Prestação de Contas",
+        "descricao": "Divulga a Lei de Diretrizes Orçamentárias (LDO) e seus anexos?",
+        "link": "https://www.bacuri.ma.gov.br/lrf.php?cat=9",
+        "disponibilidade": false,
+        "atualidade": null,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null,
+        "observacoes": {
+          "disponibilidade": "Sem informações publicadas."
+        }
+      },
+      {
+        "codigo": "11.10",
+        "dimensao": "Planejamento e Prestação de Contas",
+        "descricao": "Divulga a Lei Orçamentária (LOA) e seus anexos?",
+        "link": "https://www.bacuri.ma.gov.br/lrf.php?cat=8",
+        "disponibilidade": false,
+        "atualidade": null,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null,
+        "observacoes": {
+          "disponibilidade": "Sem informações publicadas."
+        }
+      },
+      {
+        "codigo": "12.2",
+        "dimensao": "SIC (Serviço de Informação ao Cidadão)",
+        "descricao": "Indica o endereço físico, o telefone e o e-mail da unidade responsável pelo SIC, além do horário de funcionamento?",
+        "link": "https://www.bacuri.ma.gov.br/sic.php",
+        "disponibilidade": false,
+        "atualidade": null,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null,
+        "observacoes": {
+          "disponibilidade": "Divulgar o endereço físico, o telefone e o e-mail da unidade responsável pelo SIC, além do horário de funcionamento."
+        }
+      },
+      {
+        "codigo": "12.5",
+        "dimensao": "SIC (Serviço de Informação ao Cidadão)",
+        "descricao": "Divulga nesta seção, instrumento normativo local que regulamente a Lei nº 12.527/2011 – LAI?",
+        "link": "https://www.bacuri.ma.gov.br/regulamentacao_sic.php",
+        "disponibilidade": false,
+        "atualidade": null,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null,
+        "observacoes": {
+          "disponibilidade": "Publicar a regulamentação da Lei nº 12.527/2011 – LAI."
+        }
+      },
+      {
+        "codigo": "12.7",
+        "dimensao": "SIC (Serviço de Informação ao Cidadão)",
+        "descricao": "Divulga relatório anual estatístico contendo a quantidade de pedidos de acesso recebidos, atendidos, indeferidos, bem como informações genéricas sobre os solicitantes?",
+        "link": "https://www.bacuri.ma.gov.br/relatorios_sic.php",
+        "disponibilidade": true,
+        "atualidade": true,
+        "serie_historica": false,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": {
+          "serie_historica": "Publicar o relatório anual estatístico dos exercícios de 2023 e 2024."
+        }
+      },
+      {
+        "codigo": "14.1",
+        "dimensao": "Ouvidoria",
+        "descricao": "Há informações sobre o atendimento presencial pela Ouvidoria (Indicação de endereço físico e telefone, além do horário de funcionamento)?",
+        "link": "https://www.bacuri.ma.gov.br/ouvidoriaformulario.php",
+        "disponibilidade": false,
+        "atualidade": null,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null,
+        "observacoes": {
+          "disponibilidade": "Divulgar informações sobre o atendimento presencial pela Ouvidoria (Indicação de endereço físico e telefone, além do horário de funcionamento)."
+        }
+      },
+      {
+        "codigo": "15.1",
+        "dimensao": "LGPD e Governo Digital",
+        "descricao": "Identifica o encarregado/responsável pelo tratamento de dados pessoais e disponibiliza Canal de Comunicação (telefone e/ou e-mail)?",
+        "link": "https://www.bacuri.ma.gov.br/lgpd.php",
+        "disponibilidade": false,
+        "atualidade": null,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null,
+        "observacoes": {
+          "disponibilidade": "Divulgar o encarregado/responsável pelo tratamento de dados pessoais e disponibilizar Canal de Comunicação (telefone e/ou e-mail)."
+        }
+      },
+      {
+        "codigo": "15.3",
+        "dimensao": "LGPD e Governo Digital",
+        "descricao": "Possibilita a demanda e o acesso a serviços públicos por meio digital, sem necessidade de solicitação presencial?",
+        "link": "https://www.bacuri.ma.gov.br/servicos",
+        "disponibilidade": false,
+        "atualidade": null,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null,
+        "observacoes": {
+          "disponibilidade": "Disponibilizar os serviços públicos no portal."
+        }
+      },
+      {
+        "codigo": "15.5",
+        "dimensao": "LGPD e Governo Digital",
+        "descricao": "Regulamenta a Lei Federal nº 14.129/2021 (Governo Digital) e divulga a normativa em seu portal?",
+        "link": "https://www.bacuri.ma.gov.br/leis.php?cat=104",
+        "disponibilidade": false,
+        "atualidade": null,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null,
+        "observacoes": {
+          "disponibilidade": "Publicar a regulamentação da Lei Federal nº 14.129/2021 (Governo Digital)."
+        }
+      },
+      {
+        "codigo": "17.1",
+        "dimensao": "Emendas Parlamentares",
+        "descricao": "Identifica as emendas parlamentares recebidas, contendo informações sobre a origem, a forma de repasse, o tipo de emenda, o número da emenda, a autoria, o valor previsto e realizado, o objeto e função de governo?",
+        "link": "https://www.bacuri.ma.gov.br/lcreceitaemenda.php",
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": {
+          "disponibilidade": "Publicar informações dos exercícios de 2023, 2024, 2025 e 2026, caso não haja, publicar declaração."
+        }
+      },
+      {
+        "codigo": "17.2",
+        "dimensao": "Emendas Parlamentares",
+        "descricao": "Demonstra a execução orçamentária e financeira oriunda das emendas pix?",
+        "link": "https://www.bacuri.ma.gov.br/lcempenhosemenda.php",
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": {
+          "disponibilidade": "Publicar informações dos exercícios de 2023, 2024, 2025 e 2026, caso não haja, publicar declaração."
+        }
+      },
+      {
+        "codigo": "18.1",
+        "dimensao": "Saúde",
+        "descricao": "Divulga o plano de saúde, a programação anual e o relatório de gestão?",
+        "link": "https://www.bacuri.ma.gov.br/planosmunicipais.php?grupo=plano_municipal_de_saude",
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": true,
+        "observacoes": {
+          "disponibilidade": "Publicar o relatório de gestão do exercício de 2025 e 2026, a programação anual dos exercícios de 2023, 2024, 2025 e 2026, e o plano de saúde do exercício de 2026."
+        }
+      },
+      {
+        "codigo": "18.2",
+        "dimensao": "Saúde",
+        "descricao": "Divulga informações relacionadas aos serviços de saúde, indicando os horários, os profissionais prestadores de serviços, as especialidades e local?",
+        "link": "https://www.bacuri.ma.gov.br/unidadesaude.php",
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": true,
+        "observacoes": {
+          "disponibilidade": "Divulgar as informações relacionadas aos serviços de saúde, indicando os horários, os profissionais prestadores de serviços, as especialidades e local."
+        }
+      },
+      {
+        "codigo": "18.3",
+        "dimensao": "Saúde",
+        "descricao": "Divulga a lista de espera de regulação para acesso às consultas, exames e serviços médicos?",
+        "link": "https://www.bacuri.ma.gov.br/publicacoes?cat=124&ta=3",
+        "disponibilidade": false,
+        "atualidade": null,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null,
+        "observacoes": {
+          "disponibilidade": "Não há informações registradas no portal."
+        }
+      },
+      {
+        "codigo": "18.4",
+        "dimensao": "Saúde",
+        "descricao": "Divulga lista dos medicamentos a serem fornecidos pelo SUS e informações de como obter medicamentos, incluindo os de alto custo?",
+        "link": "https://www.bacuri.ma.gov.br/publicacoes?cat=125&ta=3",
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": true,
+        "observacoes": {
+          "disponibilidade": "Publicar a lista dos medicamentos a serem fornecidos pelo SUS."
+        }
+      },
+      {
+        "codigo": "18.5",
+        "dimensao": "Saúde",
+        "descricao": "Divulga os estoques de medicamentos das farmácias públicas?",
+        "link": "https://www.bacuri.ma.gov.br/medicamentoslista.php?tipo=farmacia_basica",
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": true,
+        "observacoes": {
+          "disponibilidade": "Publicar os estoques de medicamentos das farmácias públicas."
+        }
+      },
+      {
+        "codigo": "19.1",
+        "dimensao": "Educação",
+        "descricao": "Divulga o plano de educação e o respectivo relatório de resultados?",
+        "link": "https://www.bacuri.ma.gov.br/planosmunicipais.php?grupo=plano_municipal_de_educacao",
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": true,
+        "observacoes": {
+          "disponibilidade": "Publicar o plano de educação de 2023, 2024, 2025 e 2026, incluindo o relatório de resultados de 2025 e 2026."
+        }
+      }
+    ]
+  },
+  {
+    "nome_municipio": "Alto Alegre do Maranhão",
+    "portal_url": "https://cmaltoalegredomaranhao.ma.gov.br",
+    "entity_type": "Câmara Municipal",
+    "nota_geral": 72.03,
+    "selo": "Intermediário",
+    "data_analise": null,
+    "analisado_por": null,
+    "notas_por_dimensao": [
+      {
+        "dimensao": "Informações Institucionais",
+        "nota": 87.5
+      },
+      {
+        "dimensao": "Receita",
+        "nota": 0.0
+      },
+      {
+        "dimensao": "Despesa",
+        "nota": 63.64
+      },
+      {
+        "dimensao": "Convênios e Transferências",
+        "nota": 0.0
+      },
+      {
+        "dimensao": "Recursos Humanos",
+        "nota": 81.25
+      },
+      {
+        "dimensao": "Diárias",
+        "nota": 0.0
+      },
+      {
+        "dimensao": "Licitações",
+        "nota": 31.58
+      },
+      {
+        "dimensao": "Contratos",
+        "nota": 25.0
+      },
+      {
+        "dimensao": "Obras",
+        "nota": 81.82
+      },
+      {
+        "dimensao": "Planejamento e Prestação de Contas",
+        "nota": 86.67
+      },
+      {
+        "dimensao": "LGPD e Governo Digital",
+        "nota": 82.35
+      },
+      {
+        "dimensao": "Atividades Finalísticas – PL",
+        "nota": 72.41
+      }
+    ],
+    "status_por_criterio": [
+      {
+        "codigo": "2.6",
+        "dimensao": "Informações Institucionais",
+        "descricao": "Divulga os atos normativos próprios?",
+        "link": null,
+        "disponibilidade": true,
+        "atualidade": false,
+        "serie_historica": true,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "3.1",
+        "dimensao": "Receita",
+        "descricao": "Divulga as receitas do Poder ou órgão, evidenciando sua previsão e realização?",
+        "link": null,
+        "disponibilidade": true,
+        "atualidade": false,
+        "serie_historica": true,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "4.1",
+        "dimensao": "Despesa",
+        "descricao": "Divulga o total das despesas empenhadas, liquidadas e pagas?",
+        "link": null,
+        "disponibilidade": true,
+        "atualidade": false,
+        "serie_historica": true,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "5.1",
+        "dimensao": "Convênios e Transferências",
+        "descricao": "Identifica as transferências recebidas a partir da celebração de convênios/acordos?",
+        "link": null,
+        "disponibilidade": true,
+        "atualidade": false,
+        "serie_historica": true,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "5.2",
+        "dimensao": "Convênios e Transferências",
+        "descricao": "Identifica as transferências realizadas a partir da celebração de convênios/acordos/ajustes?",
+        "link": null,
+        "disponibilidade": true,
+        "atualidade": false,
+        "serie_historica": true,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "5.3",
+        "dimensao": "Convênios e Transferências",
+        "descricao": "Identifica os acordos firmados que não envolvam transferência de recursos financeiros?",
+        "link": null,
+        "disponibilidade": true,
+        "atualidade": false,
+        "serie_historica": true,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "6.6",
+        "dimensao": "Recursos Humanos",
+        "descricao": "Divulga informações sobre os demais atos dos concursos públicos e processos seletivos?",
+        "link": null,
+        "disponibilidade": true,
+        "atualidade": false,
+        "serie_historica": null,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "7.1",
+        "dimensao": "Diárias",
+        "descricao": "Divulga nome, cargo/função do beneficiário, valor total recebido, número de diárias e período de afastamento?",
+        "link": null,
+        "disponibilidade": true,
+        "atualidade": false,
+        "serie_historica": true,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "7.2",
+        "dimensao": "Diárias",
+        "descricao": "Divulga tabela ou relação que explicite os valores das diárias?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": false,
+        "serie_historica": true,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "8.1",
+        "dimensao": "Licitações",
+        "descricao": "Divulga a relação das licitações em ordem sequencial?",
+        "link": null,
+        "disponibilidade": true,
+        "atualidade": false,
+        "serie_historica": true,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "8.4",
+        "dimensao": "Licitações",
+        "descricao": "Divulga a íntegra dos principais documentos dos processos de dispensa e inexigibilidade?",
+        "link": null,
+        "disponibilidade": true,
+        "atualidade": false,
+        "serie_historica": true,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "8.5",
+        "dimensao": "Licitações",
+        "descricao": "Divulga a íntegra das Atas de Adesão – SRP?",
+        "link": null,
+        "disponibilidade": true,
+        "atualidade": false,
+        "serie_historica": true,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "8.6",
+        "dimensao": "Licitações",
+        "descricao": "Publica plano anual de contratações?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null,
+        "observacoes": null
+      },
+      {
+        "codigo": "8.7",
+        "dimensao": "Licitações",
+        "descricao": "Divulga a relação dos licitantes e/ou contratados sancionados administrativamente?",
+        "link": null,
+        "disponibilidade": true,
+        "atualidade": false,
+        "serie_historica": true,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "9.1",
+        "dimensao": "Contratos",
+        "descricao": "Divulga a relação dos contratos celebrados em ordem sequencial?",
+        "link": null,
+        "disponibilidade": true,
+        "atualidade": false,
+        "serie_historica": true,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "9.3",
+        "dimensao": "Contratos",
+        "descricao": "Divulga a relação/lista dos fiscais de cada contrato vigente e encerrado?",
+        "link": null,
+        "disponibilidade": true,
+        "atualidade": false,
+        "serie_historica": false,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "9.4",
+        "dimensao": "Contratos",
+        "descricao": "Divulga a ordem cronológica de seus pagamentos?",
+        "link": null,
+        "disponibilidade": true,
+        "atualidade": false,
+        "serie_historica": true,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "10.1",
+        "dimensao": "Obras",
+        "descricao": "Divulga informações sobre as obras contendo objeto, situação atual, datas, empresa e percentual concluído?",
+        "link": null,
+        "disponibilidade": true,
+        "atualidade": false,
+        "serie_historica": null,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "11.7",
+        "dimensao": "Planejamento e Prestação de Contas",
+        "descricao": "Divulga o plano estratégico institucional?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": null,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null,
+        "observacoes": null
+      },
+      {
+        "codigo": "15.1",
+        "dimensao": "LGPD e Governo Digital",
+        "descricao": "Identifica o encarregado/responsável pelo tratamento de dados pessoais e disponibiliza Canal de Comunicação?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": null,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null,
+        "observacoes": null
+      },
+      {
+        "codigo": "20.2",
+        "dimensao": "Atividades Finalísticas – PL",
+        "descricao": "Divulga as leis e atos infralegais (resoluções, decretos, etc.) produzidos?",
+        "link": null,
+        "disponibilidade": true,
+        "atualidade": false,
+        "serie_historica": true,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "20.5",
+        "dimensao": "Atividades Finalísticas – PL",
+        "descricao": "Divulga a pauta das Comissões?",
+        "link": null,
+        "disponibilidade": true,
+        "atualidade": false,
+        "serie_historica": null,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "20.10",
+        "dimensao": "Atividades Finalísticas – PL",
+        "descricao": "Divulga a regulamentação e os valores relativos às cotas para exercício da atividade parlamentar/verba indenizatória?",
+        "link": null,
+        "disponibilidade": true,
+        "atualidade": false,
+        "serie_historica": true,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      }
+    ]
+  },
+  {
+    "nome_municipio": "Godofredo Viana",
+    "portal_url": "https://www.godofredoviana.ma.gov.br",
+    "entity_type": "Prefeitura Municipal",
+    "nota_geral": 38.78,
+    "selo": "Básico",
+    "data_analise": null,
+    "analisado_por": null,
+    "notas_por_dimensao": [
+      {
+        "dimensao": "Informações Institucionais",
+        "nota": 40.0
+      },
+      {
+        "dimensao": "Receita",
+        "nota": 36.36
+      },
+      {
+        "dimensao": "Despesa",
+        "nota": 63.64
+      },
+      {
+        "dimensao": "Convênios e Transferências",
+        "nota": 0.0
+      },
+      {
+        "dimensao": "Recursos Humanos",
+        "nota": 0.0
+      },
+      {
+        "dimensao": "Diárias",
+        "nota": 0.0
+      },
+      {
+        "dimensao": "Licitações",
+        "nota": 15.79
+      },
+      {
+        "dimensao": "Contratos",
+        "nota": 0.0
+      },
+      {
+        "dimensao": "Obras",
+        "nota": 54.55
+      },
+      {
+        "dimensao": "Planejamento e Prestação de Contas",
+        "nota": 44.12
+      },
+      {
+        "dimensao": "SIC (Serviço de Informação ao Cidadão)",
+        "nota": 42.31
+      },
+      {
+        "dimensao": "Ouvidoria",
+        "nota": 66.67
+      },
+      {
+        "dimensao": "LGPD e Governo Digital",
+        "nota": 52.94
+      },
+      {
+        "dimensao": "Renúncias Fiscais",
+        "nota": 0.0
+      },
+      {
+        "dimensao": "Emendas Parlamentares",
+        "nota": 0.0
+      },
+      {
+        "dimensao": "Saúde",
+        "nota": 0.0
+      },
+      {
+        "dimensao": "Educação",
+        "nota": 60.0
+      }
+    ],
+    "status_por_criterio": [
+      {
+        "codigo": "2.1",
+        "dimensao": "Informações Institucionais",
+        "descricao": "Divulga a estrutura organizacional?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": null,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null,
+        "observacoes": null
+      },
+      {
+        "codigo": "2.2",
+        "dimensao": "Informações Institucionais",
+        "descricao": "Divulga competências e/ou atribuições?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": null,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null,
+        "observacoes": null
+      },
+      {
+        "codigo": "2.3",
+        "dimensao": "Informações Institucionais",
+        "descricao": "Identifica o nome dos responsáveis pela gestão do Poder/Órgão?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": null,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null,
+        "observacoes": null
+      },
+      {
+        "codigo": "2.4",
+        "dimensao": "Informações Institucionais",
+        "descricao": "Divulga os endereços e telefones da entidade e e-mails institucionais?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": null,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null,
+        "observacoes": null
+      },
+      {
+        "codigo": "2.6",
+        "dimensao": "Informações Institucionais",
+        "descricao": "Divulga os atos normativos próprios?",
+        "link": null,
+        "disponibilidade": true,
+        "atualidade": false,
+        "serie_historica": false,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "3.1",
+        "dimensao": "Receita",
+        "descricao": "Divulga as receitas do Poder ou órgão, evidenciando sua previsão e realização?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "3.3",
+        "dimensao": "Receita",
+        "descricao": "Divulga a lista dos inscritos em dívida ativa?",
+        "link": null,
+        "disponibilidade": true,
+        "atualidade": true,
+        "serie_historica": false,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "4.1",
+        "dimensao": "Despesa",
+        "descricao": "Divulga o total das despesas empenhadas, liquidadas e pagas?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "5.1",
+        "dimensao": "Convênios e Transferências",
+        "descricao": "Identifica as transferências recebidas a partir da celebração de convênios/acordos?",
+        "link": null,
+        "disponibilidade": true,
+        "atualidade": false,
+        "serie_historica": false,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "5.2",
+        "dimensao": "Convênios e Transferências",
+        "descricao": "Identifica as transferências realizadas a partir da celebração de convênios/acordos/ajustes?",
+        "link": null,
+        "disponibilidade": true,
+        "atualidade": false,
+        "serie_historica": false,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "5.3",
+        "dimensao": "Convênios e Transferências",
+        "descricao": "Identifica os acordos firmados que não envolvam transferência de recursos financeiros?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "6.1",
+        "dimensao": "Recursos Humanos",
+        "descricao": "Divulga a relação nominal dos servidores/autoridades/membros?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "6.2",
+        "dimensao": "Recursos Humanos",
+        "descricao": "Identifica a remuneração nominal de cada servidor/autoridade/membro?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "6.3",
+        "dimensao": "Recursos Humanos",
+        "descricao": "Publica lista de estagiários?",
+        "link": null,
+        "disponibilidade": true,
+        "atualidade": false,
+        "serie_historica": false,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "6.4",
+        "dimensao": "Recursos Humanos",
+        "descricao": "Publica lista dos terceirizados que prestam serviços para o Poder ou órgão?",
+        "link": null,
+        "disponibilidade": true,
+        "atualidade": false,
+        "serie_historica": false,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "6.5",
+        "dimensao": "Recursos Humanos",
+        "descricao": "Divulga a íntegra dos editais de concursos e seleções públicas?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "6.6",
+        "dimensao": "Recursos Humanos",
+        "descricao": "Divulga informações sobre os demais atos dos concursos públicos e processos seletivos?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": null,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "7.1",
+        "dimensao": "Diárias",
+        "descricao": "Divulga nome, cargo/função do beneficiário, valor total recebido, número de diárias e período de afastamento?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "7.2",
+        "dimensao": "Diárias",
+        "descricao": "Divulga tabela ou relação que explicite os valores das diárias?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "8.1",
+        "dimensao": "Licitações",
+        "descricao": "Divulga a relação das licitações em ordem sequencial?",
+        "link": null,
+        "disponibilidade": true,
+        "atualidade": false,
+        "serie_historica": false,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "8.2",
+        "dimensao": "Licitações",
+        "descricao": "Divulga a íntegra dos editais de licitação?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "8.4",
+        "dimensao": "Licitações",
+        "descricao": "Divulga a íntegra dos principais documentos dos processos de dispensa e inexigibilidade?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "8.5",
+        "dimensao": "Licitações",
+        "descricao": "Divulga a íntegra das Atas de Adesão – SRP?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "8.6",
+        "dimensao": "Licitações",
+        "descricao": "Publica plano anual de contratações?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null,
+        "observacoes": null
+      },
+      {
+        "codigo": "8.7",
+        "dimensao": "Licitações",
+        "descricao": "Divulga a relação dos licitantes e/ou contratados sancionados administrativamente?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "9.1",
+        "dimensao": "Contratos",
+        "descricao": "Divulga a relação dos contratos celebrados em ordem sequencial?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "9.2",
+        "dimensao": "Contratos",
+        "descricao": "Divulga o inteiro teor dos contratos e dos respectivos termos aditivos?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "9.3",
+        "dimensao": "Contratos",
+        "descricao": "Divulga a relação/lista dos fiscais de cada contrato vigente e encerrado?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "9.4",
+        "dimensao": "Contratos",
+        "descricao": "Divulga a ordem cronológica de seus pagamentos?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "10.1",
+        "dimensao": "Obras",
+        "descricao": "Divulga informações sobre as obras contendo objeto, situação atual, datas, empresa e percentual concluído?",
+        "link": null,
+        "disponibilidade": true,
+        "atualidade": false,
+        "serie_historica": null,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "10.4",
+        "dimensao": "Obras",
+        "descricao": "Divulga relação das obras paralisadas?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": null,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "11.2",
+        "dimensao": "Planejamento e Prestação de Contas",
+        "descricao": "Divulga o Relatório de Gestão ou Atividades?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "11.3",
+        "dimensao": "Planejamento e Prestação de Contas",
+        "descricao": "Divulga a íntegra da decisão da apreciação ou julgamento das contas pelo Tribunal de Contas?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null,
+        "observacoes": null
+      },
+      {
+        "codigo": "11.4",
+        "dimensao": "Planejamento e Prestação de Contas",
+        "descricao": "Divulga o resultado do julgamento das Contas do Chefe do Poder Executivo pelo Poder Legislativo?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null,
+        "observacoes": null
+      },
+      {
+        "codigo": "11.7",
+        "dimensao": "Planejamento e Prestação de Contas",
+        "descricao": "Divulga o plano estratégico institucional?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": null,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null,
+        "observacoes": null
+      },
+      {
+        "codigo": "11.9",
+        "dimensao": "Planejamento e Prestação de Contas",
+        "descricao": "Divulga a Lei de Diretrizes Orçamentárias (LDO) e seus anexos?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": null,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null,
+        "observacoes": null
+      },
+      {
+        "codigo": "11.10",
+        "dimensao": "Planejamento e Prestação de Contas",
+        "descricao": "Divulga a Lei Orçamentária (LOA) e seus anexos?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": null,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null,
+        "observacoes": null
+      },
+      {
+        "codigo": "12.2",
+        "dimensao": "SIC (Serviço de Informação ao Cidadão)",
+        "descricao": "Indica o endereço físico, o telefone e o e-mail da unidade responsável pelo SIC?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": null,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null,
+        "observacoes": null
+      },
+      {
+        "codigo": "12.5",
+        "dimensao": "SIC (Serviço de Informação ao Cidadão)",
+        "descricao": "Divulga instrumento normativo local que regulamente a Lei nº 12.527/2011 – LAI?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": null,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null,
+        "observacoes": null
+      },
+      {
+        "codigo": "12.7",
+        "dimensao": "SIC (Serviço de Informação ao Cidadão)",
+        "descricao": "Divulga relatório anual estatístico contendo a quantidade de pedidos de acesso?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "12.8",
+        "dimensao": "SIC (Serviço de Informação ao Cidadão)",
+        "descricao": "Divulga lista de documentos classificados em cada grau de sigilo?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "12.9",
+        "dimensao": "SIC (Serviço de Informação ao Cidadão)",
+        "descricao": "Divulga lista das informações desclassificadas nos últimos 12 meses?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "14.1",
+        "dimensao": "Ouvidoria",
+        "descricao": "Há informações sobre o atendimento presencial pela Ouvidoria?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": null,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null,
+        "observacoes": null
+      },
+      {
+        "codigo": "15.1",
+        "dimensao": "LGPD e Governo Digital",
+        "descricao": "Identifica o encarregado/responsável pelo tratamento de dados pessoais e disponibiliza Canal de Comunicação?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": null,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null,
+        "observacoes": null
+      },
+      {
+        "codigo": "15.3",
+        "dimensao": "LGPD e Governo Digital",
+        "descricao": "Possibilita a demanda e o acesso a serviços públicos por meio digital?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": null,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null,
+        "observacoes": null
+      },
+      {
+        "codigo": "15.5",
+        "dimensao": "LGPD e Governo Digital",
+        "descricao": "Regulamenta a Lei Federal nº 14.129/2021 (Governo Digital) e divulga a normativa em seu portal?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": null,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null,
+        "observacoes": null
+      },
+      {
+        "codigo": "16.1",
+        "dimensao": "Renúncias Fiscais",
+        "descricao": "Divulga as desonerações tributárias concedidas e a fundamentação legal individualizada?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": null,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null,
+        "observacoes": null
+      },
+      {
+        "codigo": "16.2",
+        "dimensao": "Renúncias Fiscais",
+        "descricao": "Divulga os valores da renúncia fiscal prevista e realizada?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "16.3",
+        "dimensao": "Renúncias Fiscais",
+        "descricao": "Identifica os beneficiários das desonerações tributárias?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "16.4",
+        "dimensao": "Renúncias Fiscais",
+        "descricao": "Divulga informações sobre projetos de incentivo à cultura (incluindo esportivos)?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "17.1",
+        "dimensao": "Emendas Parlamentares",
+        "descricao": "Identifica as emendas parlamentares recebidas?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "17.2",
+        "dimensao": "Emendas Parlamentares",
+        "descricao": "Demonstra a execução orçamentária e financeira oriunda das emendas pix?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": true,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "18.1",
+        "dimensao": "Saúde",
+        "descricao": "Divulga o plano de saúde, a programação anual e o relatório de gestão?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "18.2",
+        "dimensao": "Saúde",
+        "descricao": "Divulga informações relacionadas aos serviços de saúde?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "18.3",
+        "dimensao": "Saúde",
+        "descricao": "Divulga a lista de espera de regulação para acesso às consultas, exames e serviços médicos?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "18.4",
+        "dimensao": "Saúde",
+        "descricao": "Divulga lista dos medicamentos a serem fornecidos pelo SUS?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "18.5",
+        "dimensao": "Saúde",
+        "descricao": "Divulga os estoques de medicamentos das farmácias públicas?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      },
+      {
+        "codigo": "19.1",
+        "dimensao": "Educação",
+        "descricao": "Divulga o plano de educação e o respectivo relatório de resultados?",
+        "link": null,
+        "disponibilidade": false,
+        "atualidade": true,
+        "serie_historica": true,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": true,
+        "observacoes": null
+      }
+    ]
+  }
+]

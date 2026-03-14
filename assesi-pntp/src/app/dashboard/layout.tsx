@@ -72,12 +72,21 @@ export default async function DashboardLayout({
           <div className="w-6 h-px bg-white/[0.06] my-1" />
 
           {/* User Avatar */}
-          <div
-            title={profile?.full_name || user.email || 'Usuário'}
-            className="w-9 h-9 rounded-[10px] bg-gradient-to-br from-white/20 to-white/5 flex items-center justify-center ring-1 ring-white/10"
-          >
-            <span className="text-white/80 font-semibold text-sm">{initials}</span>
-          </div>
+          {profile?.avatar_url ? (
+            <img
+              src={profile.avatar_url}
+              alt={profile?.full_name || 'Avatar'}
+              title={profile?.full_name || user.email || 'Usuário'}
+              className="w-9 h-9 rounded-[10px] object-cover ring-1 ring-white/10"
+            />
+          ) : (
+            <div
+              title={profile?.full_name || user.email || 'Usuário'}
+              className="w-9 h-9 rounded-[10px] bg-gradient-to-br from-white/20 to-white/5 flex items-center justify-center ring-1 ring-white/10"
+            >
+              <span className="text-white/80 font-semibold text-sm">{initials}</span>
+            </div>
+          )}
         </div>
       </aside>
 

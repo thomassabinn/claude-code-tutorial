@@ -2,6 +2,7 @@ import { createClient } from '@/lib/supabase/server'
 import { redirect, notFound } from 'next/navigation'
 import Link from 'next/link'
 import { UrlDictionaryClient } from './url-dictionary-client'
+import { naturalSortCriterionCode } from '@/lib/sort-utils'
 
 export default async function UrlDictionaryPage({
   params,
@@ -33,12 +34,12 @@ export default async function UrlDictionaryPage({
     .select('*')
     .eq('municipality_id', id)
 
-  // Filter criteria by entity type
+  // Filter criteria by entity type and sort numerically
   const entityType = municipality.entity_type
   const filteredCriteria = (criteria || []).filter(c => {
     const appliesTo = c.applies_to as string[]
     return appliesTo.includes('all') || appliesTo.includes(entityType)
-  })
+  }).sort((a, b) => naturalSortCriterionCode(a.code, b.code))
 
   // Group criteria by dimension
   const dimensions: Record<string, typeof filteredCriteria> = {}
@@ -70,7 +71,7 @@ export default async function UrlDictionaryPage({
       {/* Header */}
       <div className="flex items-start justify-between mb-8">
         <div>
-          <h2 className="text-2xl font-bold mb-1">🔗 Dicionário de URLs</h2>
+          <h2 className="text-2xl font-bold mb-1 font-display">🔗 Dicionário de URLs</h2>
           <p className="text-muted-foreground">
             Mapeie as URLs do portal de transparência para cada critério PNTP 2025.
           </p>

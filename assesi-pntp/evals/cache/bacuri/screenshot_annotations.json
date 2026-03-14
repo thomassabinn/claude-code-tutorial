@@ -1,0 +1,550 @@
+{
+  "version": "1.0",
+  "municipality": "Prefeitura de Bacuri",
+  "entity_type": "executive",
+  "portal_base": "https://www.bacuri.ma.gov.br",
+  "scpiweb_base": "http://scpi.adtrcloud.com.br:8047/Transparencia/Default.aspx",
+  "screenshot_date": "2026-03-14",
+  "description": "Human-annotated screenshots for autoresearch debugging. Red highlights/arrows mark the specific area proving the pendency. _Exemplo files show a compliant site for comparison. PMQ sub-items: 1=conforme, 0=nao conforme, null=N/A.",
+  "criteria": [
+    {
+      "id": "2.6",
+      "dimension": "Informações Institucionais",
+      "urls": ["https://www.bacuri.ma.gov.br/normativosproprios.php"],
+      "screenshots": ["screenshots/2.6.png"],
+      "has_example": false,
+      "pmq": {
+        "disponibilidade": 1,
+        "atualidade": 0,
+        "serie_historica": 1,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": 1
+      },
+      "visual_observation": "Pagina lista normativos proprios (decretos, portarias, leis municipais). Ha conteudo extenso com multiplos documentos. O problema e atualidade: nao ha publicacoes dos ultimos 30 dias nem declaracao de ausencia.",
+      "pendency_reason": "atualidade: falta publicacao recente (ultimos 30 dias) ou declaracao informando que nao houve novos normativos no periodo."
+    },
+    {
+      "id": "5.1",
+      "dimension": "Convênios e Transferências",
+      "urls": ["https://www.bacuri.ma.gov.br/convenios_recebidos"],
+      "screenshots": ["screenshots/5.1.png"],
+      "has_example": false,
+      "pmq": {
+        "disponibilidade": 1,
+        "atualidade": 1,
+        "serie_historica": 0,
+        "gravacao_de_relatorio": 1,
+        "filtro_de_pesquisa": 1
+      },
+      "visual_observation": "Pagina de convenios de receita mostra declaracoes por ano (2025, 2024, etc). Tem filtros e opcoes de exportacao. O texto mostra declaracoes dizendo que nao ha informacoes disponiveis sobre transferencias recebidas para vários anos.",
+      "pendency_reason": "serie_historica: falta dados do exercicio de 2023. As declaracoes existem mas nao cobrem o ano exigido."
+    },
+    {
+      "id": "6.1",
+      "dimension": "Recursos Humanos",
+      "urls": ["https://www.bacuri.ma.gov.br/servidores_nominal.php"],
+      "screenshots": ["screenshots/6.1.png"],
+      "has_example": false,
+      "pmq": {
+        "disponibilidade": 1,
+        "atualidade": 1,
+        "serie_historica": 0,
+        "gravacao_de_relatorio": 1,
+        "filtro_de_pesquisa": 1
+      },
+      "visual_observation": "Pagina lista servidores nominalmente com tabela contendo matricula, nome, cargo, lotacao, vinculo, etc. Anotacao vermelha destaca 'SEMPRE VINDO DE QUE TEM ESTA PAGINA E AINDA FILTRO DE ADMISSAO' e seta para data de atualizacao. Conteudo existe e esta atualizado.",
+      "pendency_reason": "serie_historica: falta dados dos exercicios de 2023 e 2024. A pagina mostra dados atuais mas nao tem historico dos anos anteriores exigidos."
+    },
+    {
+      "id": "6.2",
+      "dimension": "Recursos Humanos",
+      "urls": ["https://www.bacuri.ma.gov.br/recursoshumanos.php"],
+      "screenshots": ["screenshots/6.2.png"],
+      "has_example": false,
+      "pmq": {
+        "disponibilidade": 1,
+        "atualidade": 1,
+        "serie_historica": 0,
+        "gravacao_de_relatorio": 1,
+        "filtro_de_pesquisa": 1
+      },
+      "visual_observation": "Pagina de detalhamento de ferias/remuneracoes com tabela de funcionarios. Anotacao vermelha aponta para campo 'SEMPRE VERIFICAR QUANDO EXISTIR REMUNERACAO REGISTRADA AS TAMBEM HISTORICA'. Grafico de barras laranja mostra distribuicao salarial. Dados existem e sao recentes.",
+      "pendency_reason": "serie_historica: falta dados dos exercicios de 2023 e 2024. Pagina mostra apenas dados atuais, sem cobertura de anos anteriores exigidos."
+    },
+    {
+      "id": "6.6",
+      "dimension": "Recursos Humanos",
+      "urls": ["https://www.bacuri.ma.gov.br/processoseletivo.php"],
+      "screenshots": ["screenshots/6.6.png"],
+      "has_example": false,
+      "pmq": {
+        "disponibilidade": 1,
+        "atualidade": 0,
+        "serie_historica": null,
+        "gravacao_de_relatorio": 1,
+        "filtro_de_pesquisa": 1
+      },
+      "visual_observation": "Pagina de processo seletivo mostra criterios 6.5 e 6.6 com declaracoes. Anotacoes vermelhas: 'VERIFICA ATUALIZACAO DO TOPICO 6.5 E 6.6', seta circulando anos 2023-2024, e 'VERIFICA SE A DECLARACAO APONTA SERIE HISTORICA AQUI'. Declaracoes de 2025 e 2023 presentes mas sem conteudo atualizado nos ultimos 30 dias.",
+      "pendency_reason": "atualidade: a declaracao nao aponta informacoes dos ultimos 30 dias. Precisa publicar informacoes recentes ou declaracao de ausencia."
+    },
+    {
+      "id": "7.2",
+      "dimension": "Diárias",
+      "urls": ["https://www.bacuri.ma.gov.br/diariasregulamentacao"],
+      "screenshots": ["screenshots/7.2.png"],
+      "has_example": false,
+      "pmq": {
+        "disponibilidade": 0,
+        "atualidade": 1,
+        "serie_historica": 1,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": 1
+      },
+      "visual_observation": "Pagina de regulamentacao de diarias mostra mensagem 'Nao existem registros ate o momento.' Anotacao vermelha diz 'SEM DISPONIBILIDADE'. A pagina existe mas esta completamente vazia — nenhuma tabela de valores de diarias publicada.",
+      "pendency_reason": "disponibilidade: nao ha tabela ou relacao com valores das diarias. Pagina vazia = sem disponibilidade. Cascata: com disp=0, todos os outros sub-itens deveriam ser 0, mas PMQ registrou valores para atualidade/serie/filtro (representam avaliacao hipotetica)."
+    },
+    {
+      "id": "8.6",
+      "dimension": "Licitações",
+      "urls": ["https://www.bacuri.ma.gov.br/pca.php"],
+      "screenshots": ["screenshots/8.6.png"],
+      "has_example": false,
+      "pmq": {
+        "disponibilidade": 0,
+        "atualidade": 1,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null
+      },
+      "visual_observation": "Pagina de PCA (Plano de Contratacao Anual) mostra 'Nao existem registros ate o momento.' Anotacao diz 'isso significa q e 0 sem disponibilidade'. Pagina completamente vazia.",
+      "pendency_reason": "disponibilidade: nenhum plano anual de contratacoes publicado. Zero registros."
+    },
+    {
+      "id": "9.1",
+      "dimension": "Contratos",
+      "urls": ["https://www.bacuri.ma.gov.br/contratos.php"],
+      "screenshots": ["screenshots/9.1.png"],
+      "has_example": false,
+      "pmq": {
+        "disponibilidade": 1,
+        "atualidade": 0,
+        "serie_historica": 0,
+        "gravacao_de_relatorio": 1,
+        "filtro_de_pesquisa": 1
+      },
+      "visual_observation": "Pagina de contratos mostra lista com multiplos contratos. Setas vermelhas apontam para: (1) 'aqui tem o filtro de nesse verificar ADITIVOS CONTRATUAIS' — indicando o filtro de tipo de contrato, (2) 'filtro em contratos e aditivos' no topo, (3) caixa vermelha ao redor das colunas de data na tabela de contratos. Dados existem e ha contratos listados.",
+      "pendency_reason": "atualidade: contratos nao atualizados nos ultimos 30 dias. serie_historica: falta dados de 2023 e 2024."
+    },
+    {
+      "id": "9.2",
+      "dimension": "Contratos",
+      "urls": [
+        "https://www.bacuri.ma.gov.br/contratos.php",
+        "https://www.bacuri.ma.gov.br/contratos.php?ano=2025&tpcont=2",
+        "https://www.bacuri.ma.gov.br/contratos.php?ano=2025&tpcont=3"
+      ],
+      "screenshots": ["screenshots/9.2.png"],
+      "has_example": false,
+      "pmq": {
+        "disponibilidade": 0,
+        "atualidade": 1,
+        "serie_historica": 1,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": 1
+      },
+      "visual_observation": "Mesma pagina de contratos filtrada por aditivos (tpcont=2 e tpcont=3). Seta vermelha aponta para 'filtrar aqui tanto por aditivo de acessorios, quanto aditivo de reducao'. Resultado: 'Nao existe nenhum CONTRATO cadastrado ate a presente data' — sem aditivos encontrados. Apenas CONTRATO ORIGINAL aparece no grafico.",
+      "pendency_reason": "disponibilidade: ao filtrar por termos aditivos (acessorios e reducao), nao ha nenhum registro. Nao existem aditivos contratuais publicados."
+    },
+    {
+      "id": "9.3",
+      "dimension": "Contratos",
+      "urls": ["https://www.bacuri.ma.gov.br/fiscaldecontrato.php"],
+      "screenshots": ["screenshots/9.3.png"],
+      "has_example": false,
+      "pmq": {
+        "disponibilidade": 0,
+        "atualidade": 1,
+        "serie_historica": 1,
+        "gravacao_de_relatorio": 1,
+        "filtro_de_pesquisa": 1
+      },
+      "visual_observation": "Pagina de fiscais de contrato mostra formulario de busca vazio. Resultado: 'Foram encontrados 0 registros'. Nenhum fiscal de contrato listado.",
+      "pendency_reason": "disponibilidade: lista de fiscais de contrato completamente vazia. Zero registros publicados."
+    },
+    {
+      "id": "9.4",
+      "dimension": "Contratos",
+      "urls": ["http://scpi.adtrcloud.com.br:8047/Transparencia/Default.aspx?AcessoIndividual=lnkDespesasPor_Exigibilidade"],
+      "screenshots": ["screenshots/9.4_1.png", "screenshots/9.4_2.png", "screenshots/9.4_3.png"],
+      "has_example": false,
+      "pmq": {
+        "disponibilidade": 0,
+        "atualidade": 1,
+        "serie_historica": 1,
+        "gravacao_de_relatorio": 1,
+        "filtro_de_pesquisa": 1
+      },
+      "visual_observation": "SCPIWEB (portal da transparencia Fiorilli). Screenshot 9.4_1 e 9.4_2 mostram a pagina inicial do portal com menus. Screenshot 9.4_3 mostra popup de alerta: 'Esta opcao nao esta autorizada pela entidade: PREFEITURA MUNICIPAL DE BACURI' com botao OK. Anotacao vermelha grande: 'sem disponibilidade!!!!'. A funcionalidade de ordem cronologica de pagamentos nao esta liberada para Bacuri no sistema contabil.",
+      "pendency_reason": "disponibilidade: a opcao de ordem cronologica de pagamentos (despesas por exigibilidade) nao esta autorizada/liberada pela empresa do sistema contabil (Fiorilli SCPIWEB) para o municipio de Bacuri."
+    },
+    {
+      "id": "11.3",
+      "dimension": "Planejamento e Prestação de Contas",
+      "urls": ["https://www.bacuri.ma.gov.br/publicacoes.php?grupo=&cat=101&Comp=&sec=&Exerc=&Num=&ta=3&Descricao=&dtini=&dtfim="],
+      "screenshots": ["screenshots/11.3.png"],
+      "has_example": false,
+      "pmq": {
+        "disponibilidade": 0,
+        "atualidade": 1,
+        "serie_historica": 1,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null
+      },
+      "visual_observation": "Pagina de 'Parecer Previo TCE - Outras publicacoes' com filtros. Resultado: 'Nenhum registro encontrado para a opcao selecionada'. Pagina completamente vazia.",
+      "pendency_reason": "disponibilidade: nenhum acordao ou parecer previo do TCE publicado. Pagina vazia."
+    },
+    {
+      "id": "11.4",
+      "dimension": "Planejamento e Prestação de Contas",
+      "urls": ["https://www.bacuri.ma.gov.br/publicacoes.php?cat=103&ta=3"],
+      "screenshots": ["screenshots/11.4.png"],
+      "has_example": false,
+      "pmq": {
+        "disponibilidade": 0,
+        "atualidade": 1,
+        "serie_historica": 1,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null
+      },
+      "visual_observation": "Pagina de 'Julgamento das Contas do Poder Executivo pelo Poder Legislativo - Outras publicacoes'. Resultado: 'Nenhum registro encontrado para a opcao selecionada'. Nenhum ato oficial de julgamento publicado.",
+      "pendency_reason": "disponibilidade: nao ha publicacao da integra do ato oficial de julgamento das contas."
+    },
+    {
+      "id": "11.8",
+      "dimension": "Planejamento e Prestação de Contas",
+      "urls": ["https://www.bacuri.ma.gov.br/lrf.php?cat=17"],
+      "screenshots": ["screenshots/11.8.png"],
+      "has_example": false,
+      "pmq": {
+        "disponibilidade": 0,
+        "atualidade": null,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null
+      },
+      "visual_observation": "Pagina de LRF - PPA (Plano Plurianual). Resultado: 'Foram encontrados 0 registros'. Nenhum PPA publicado. Tem botoes de agrupamento (por exercicio, tipo de documento) mas zero conteudo.",
+      "pendency_reason": "disponibilidade: lei do plano plurianual e anexos nao publicados. Zero registros na pagina."
+    },
+    {
+      "id": "11.9",
+      "dimension": "Planejamento e Prestação de Contas",
+      "urls": ["https://www.bacuri.ma.gov.br/lrf.php?cat=9"],
+      "screenshots": ["screenshots/11.9.png"],
+      "has_example": false,
+      "pmq": {
+        "disponibilidade": 0,
+        "atualidade": null,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null
+      },
+      "visual_observation": "Pagina de LRF - LDO (Lei de Diretrizes Orcamentarias). Resultado: 'Foram encontrados 0 registros'. Mesma estrutura que PPA mas vazia.",
+      "pendency_reason": "disponibilidade: sem informacoes publicadas sobre LDO."
+    },
+    {
+      "id": "11.10",
+      "dimension": "Planejamento e Prestação de Contas",
+      "urls": ["https://www.bacuri.ma.gov.br/lrf.php?cat=8"],
+      "screenshots": ["screenshots/11.10.png"],
+      "has_example": false,
+      "pmq": {
+        "disponibilidade": 0,
+        "atualidade": null,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null
+      },
+      "visual_observation": "Pagina de LRF - LOA (Lei Orcamentaria Anual). Resultado: 'Foram encontrados 0 registros'. Mesma estrutura vazia.",
+      "pendency_reason": "disponibilidade: sem informacoes publicadas sobre LOA."
+    },
+    {
+      "id": "12.2",
+      "dimension": "SIC",
+      "urls": ["https://www.bacuri.ma.gov.br/sic.php"],
+      "screenshots": ["screenshots/12.2.png"],
+      "has_example": false,
+      "pmq": {
+        "disponibilidade": 0,
+        "atualidade": null,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null
+      },
+      "visual_observation": "Pagina do eSIC com formulario de acesso e informacoes gerais. Anotacao vermelha no lado esquerdo diz 'nessa parte deve conter as informacoes anteriores' — indicando que a secao 'Informacoes do SIC' deveria conter endereco fisico, telefone e email da unidade responsavel, mas esses dados estao ausentes ou incompletos.",
+      "pendency_reason": "disponibilidade: falta divulgar endereco fisico, telefone e email da unidade responsavel pelo SIC. A pagina existe mas sem as informacoes obrigatorias de contato."
+    },
+    {
+      "id": "12.5",
+      "dimension": "SIC",
+      "urls": ["https://www.bacuri.ma.gov.br/regulamentacao_sic.php"],
+      "screenshots": ["screenshots/12.5.png"],
+      "has_example": false,
+      "pmq": {
+        "disponibilidade": 0,
+        "atualidade": null,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null
+      },
+      "visual_observation": "Pagina de regulamentacao da LAI com explicacao e FAQ. Area inferior tem retangulo preto vazio com anotacao vermelha: 'esse regiao deve disponibilizar o arquivo da LAI'. A regulamentacao municipal da Lei 12.527/2011 nao esta publicada — apenas informacoes genericas sobre a LAI federal.",
+      "pendency_reason": "disponibilidade: falta publicar a regulamentacao municipal da LAI (Lei 12.527/2011). O espaco existe mas o arquivo PDF/documento nao foi carregado."
+    },
+    {
+      "id": "12.7",
+      "dimension": "SIC",
+      "urls": ["https://www.bacuri.ma.gov.br/relatorios_sic.php"],
+      "screenshots": ["screenshots/12.7.png"],
+      "has_example": false,
+      "pmq": {
+        "disponibilidade": 1,
+        "atualidade": 1,
+        "serie_historica": 0,
+        "gravacao_de_relatorio": 1,
+        "filtro_de_pesquisa": 1
+      },
+      "visual_observation": "Pagina de solicitacoes do eSIC mostra relatorio estatistico por situacao (recebido, em analise, etc) com quantidades e percentuais. Seta vermelha aponta para dropdown dizendo 'nesse dropdown e possivel ver os ultimos anos disponiveis'. Dados existem e estao atualizados.",
+      "pendency_reason": "serie_historica: falta relatorio anual estatistico dos exercicios de 2023 e 2024. O dropdown permite filtrar por ano mas os anos exigidos nao tem dados."
+    },
+    {
+      "id": "14.1",
+      "dimension": "Ouvidoria",
+      "urls": ["https://www.bacuri.ma.gov.br/ouvidoriaformulario.php"],
+      "screenshots": ["screenshots/14.1.png"],
+      "has_example": false,
+      "pmq": {
+        "disponibilidade": 0,
+        "atualidade": null,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null
+      },
+      "visual_observation": "Pagina de ouvidoria com formulario de manifestacao e secao 'Mais informacoes da ouvidoria' destacada em azul. Ha botoes para estrutura, perguntas frequentes, classificacao, etc. Porem falta informacao sobre atendimento presencial da ouvidoria (endereco, horario).",
+      "pendency_reason": "disponibilidade: falta divulgar informacoes sobre o atendimento presencial pela Ouvidoria (endereco fisico, horario de funcionamento)."
+    },
+    {
+      "id": "15.1",
+      "dimension": "LGPD e Governo Digital",
+      "urls": ["https://www.bacuri.ma.gov.br/lgpd.php"],
+      "screenshots": ["screenshots/15.1.png"],
+      "has_example": true,
+      "example_screenshots": ["screenshots/15.1_Exemplo.png"],
+      "example_description": "Site de Bom Jesus do Galho mostra pagina LGPD com secao 'ENCARREGADO DE DADOS NA LGPD' contendo foto, nome (Tassio Vinicius Link de Melo) e contato do DPO. Tambem lista principios da LGPD e normativos regulamentadores — este e o padrao esperado.",
+      "pmq": {
+        "disponibilidade": 0,
+        "atualidade": null,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null
+      },
+      "visual_observation": "Pagina LGPD de Bacuri mostra principios da lei e botoes 'Lei Geral de Protecao de Dados Pessoais' e 'Politica de protecao de dados pessoais'. Anotacao vermelha: 'aqui no lgpd devia ter as informacoes do encarregado'. Falta completamente a secao do encarregado/DPO.",
+      "pendency_reason": "disponibilidade: falta divulgar o encarregado/responsavel pelo tratamento de dados pessoais (DPO). A pagina tem a lei mas nao identifica o responsavel com nome e contato."
+    },
+    {
+      "id": "15.3",
+      "dimension": "LGPD e Governo Digital",
+      "urls": ["https://www.bacuri.ma.gov.br/servicos"],
+      "screenshots": ["screenshots/15.3.png"],
+      "has_example": true,
+      "example_screenshots": ["screenshots/15.3_Exemplo.png"],
+      "example_description": "Site de outro municipio mostra pagina 'Servicos online' com cards de servicos: Emissao de Certidoes, ContaCorrente Online, Informes de Rendimentos, ISS, Portal do Contribuinte, Validacao de Documentos, Diario Oficial do Municipio. Cada card tem icone, titulo e descricao curta — este e o padrao esperado.",
+      "pmq": {
+        "disponibilidade": 0,
+        "atualidade": null,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null
+      },
+      "visual_observation": "Pagina 'Servicos online' de Bacuri mostra titulo e descricao 'Encontre aqui as listas de servicos voltados para o cidadao, empresa, servidor e turista' mas a area de conteudo esta completamente vazia — nenhum card ou servico listado.",
+      "pendency_reason": "disponibilidade: pagina de servicos publicos vazia. Nenhum servico digital disponibilizado no portal."
+    },
+    {
+      "id": "15.5",
+      "dimension": "LGPD e Governo Digital",
+      "urls": ["https://www.bacuri.ma.gov.br/leis.php?cat=104"],
+      "screenshots": ["screenshots/15.5.png"],
+      "has_example": false,
+      "pmq": {
+        "disponibilidade": 0,
+        "atualidade": null,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null
+      },
+      "visual_observation": "Pagina 'REGULAMENTACAO A LEI FEDERAL No 14.129/2021 (GOVERNO DIGITAL)' com filtros. Resultado: 'Nao existem registros ate o momento'. Nenhuma regulamentacao municipal publicada.",
+      "pendency_reason": "disponibilidade: falta publicar a regulamentacao municipal da Lei Federal 14.129/2021 (Governo Digital). Zero registros."
+    },
+    {
+      "id": "17.1",
+      "dimension": "Emendas Parlamentares",
+      "urls": ["https://www.bacuri.ma.gov.br/lcreceitaemenda.php"],
+      "screenshots": ["screenshots/17.1.png"],
+      "has_example": false,
+      "pmq": {
+        "disponibilidade": 0,
+        "atualidade": 1,
+        "serie_historica": 1,
+        "gravacao_de_relatorio": 1,
+        "filtro_de_pesquisa": 1
+      },
+      "visual_observation": "Pagina 'RECEITA EMENDA - Relacao da receita emenda' com filtros (exercicio, periodo, emenda objeto, origens). Resultado: 'Nao existem registros ate o momento'. Estrutura da pagina existe com filtros funcionais mas zero dados.",
+      "pendency_reason": "disponibilidade: nenhuma receita de emenda parlamentar publicada para os exercicios de 2023-2026."
+    },
+    {
+      "id": "17.2",
+      "dimension": "Emendas Parlamentares",
+      "urls": ["https://www.bacuri.ma.gov.br/lcempenhosemenda.php"],
+      "screenshots": ["screenshots/17.2.png"],
+      "has_example": false,
+      "pmq": {
+        "disponibilidade": 0,
+        "atualidade": 1,
+        "serie_historica": 1,
+        "gravacao_de_relatorio": 1,
+        "filtro_de_pesquisa": 1
+      },
+      "visual_observation": "Pagina 'DESPESAS DE EMENDAS P.R.' com filtros (exercicio, data, orgao, empenho, etc). Resultado: 'Nao existem registros ate o momento'. Mesma estrutura que receita de emenda, completamente vazia.",
+      "pendency_reason": "disponibilidade: nenhuma despesa de emenda parlamentar publicada para os exercicios de 2023-2026."
+    },
+    {
+      "id": "18.1",
+      "dimension": "Saúde",
+      "urls": ["https://www.bacuri.ma.gov.br/planosmunicipais.php?grupo=plano_municipal_de_saude"],
+      "screenshots": ["screenshots/18.1.png"],
+      "has_example": false,
+      "pmq": {
+        "disponibilidade": 0,
+        "atualidade": 1,
+        "serie_historica": 1,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": 1
+      },
+      "visual_observation": "Pagina de planos municipais filtrada por 'PLANO MUNICIPAL DE SAUDE'. Mostra arvore expandida com: RELATORIO DE GESTAO MUNICIPAL (vazio), Relatorio Anual de Gestao 2023 (PDF), Relatorio Anual de Gestao 2022 (PDF), PLANO MUNICIPAL DE GESTAO (vazio), PLANO MUNICIPAL DE SAUDE 2022-2025 (PDF). Tem alguns PDFs mas falta a programacao anual de saude.",
+      "pendency_reason": "disponibilidade: falta publicar relatorio de gestao completo e programacao anual de saude. Os PDFs existentes nao cobrem todos os documentos obrigatorios (relatorio de gestao, programacao anual, plano de saude completo)."
+    },
+    {
+      "id": "18.2",
+      "dimension": "Saúde",
+      "urls": ["https://www.bacuri.ma.gov.br/unidadesaude.php"],
+      "screenshots": ["screenshots/18.2.png"],
+      "has_example": false,
+      "pmq": {
+        "disponibilidade": 0,
+        "atualidade": 1,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": 1
+      },
+      "visual_observation": "Pagina 'UNIDADES SAUDE - Enderecos, Contatos e Horarios de Funcionamento' com campo de pesquisa. Resultado: 'Lista de unidades: Foram encontrados 0 registros'. Nenhuma unidade de saude listada.",
+      "pendency_reason": "disponibilidade: falta divulgar informacoes sobre servicos de saude (enderecos, contatos, horarios das unidades). Zero registros."
+    },
+    {
+      "id": "18.3",
+      "dimension": "Saúde",
+      "urls": [],
+      "screenshots": ["screenshots/18.3.png"],
+      "has_example": false,
+      "pmq": {
+        "disponibilidade": 0,
+        "atualidade": null,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": null
+      },
+      "visual_observation": "Pagina 'LISTA DE ESPERA PARA ACESSO AS CONSULTAS, EXAMES E SERVICOS MEDICOS - Outras publicacoes'. Resultado: 'Nenhum registro encontrado para a opcao selecionada'. Pagina vazia.",
+      "pendency_reason": "disponibilidade: nao ha informacoes registradas no portal sobre lista de espera para consultas/exames/servicos medicos."
+    },
+    {
+      "id": "18.4",
+      "dimension": "Saúde",
+      "urls": ["https://www.bacuri.ma.gov.br/publicacoes?cat=125&ta=3"],
+      "screenshots": ["screenshots/18.4.png"],
+      "has_example": false,
+      "pmq": {
+        "disponibilidade": 0,
+        "atualidade": 1,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": 1
+      },
+      "visual_observation": "Pagina 'MEDICAMENTOS DE ALTO CUSTO SUS - Outras publicacoes' com filtros. Resultado: 'Nenhum registro encontrado para a opcao selecionada'. Nenhum medicamento de alto custo listado.",
+      "pendency_reason": "disponibilidade: falta publicar a lista de medicamentos a serem fornecidos pelo SUS. Pagina vazia."
+    },
+    {
+      "id": "18.5",
+      "dimension": "Saúde",
+      "urls": ["https://www.bacuri.ma.gov.br/medicamentoslista.php?tipo=farmacia_basica"],
+      "screenshots": [],
+      "has_example": false,
+      "pmq": {
+        "disponibilidade": 0,
+        "atualidade": 1,
+        "serie_historica": null,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": 1
+      },
+      "visual_observation": null,
+      "pendency_reason": "disponibilidade: falta publicar os estoques de medicamentos das farmacias publicas. (Sem screenshot disponivel — URL fornecida pelo avaliador.)"
+    },
+    {
+      "id": "19.1",
+      "dimension": "Educação",
+      "urls": ["https://www.bacuri.ma.gov.br/planosmunicipais.php?grupo=plano_municipal_de_educacao"],
+      "screenshots": ["screenshots/19.1.png"],
+      "has_example": false,
+      "pmq": {
+        "disponibilidade": 0,
+        "atualidade": 1,
+        "serie_historica": 1,
+        "gravacao_de_relatorio": null,
+        "filtro_de_pesquisa": 1
+      },
+      "visual_observation": "Pagina de planos municipais filtrada por 'PLANO MUNICIPAL DE EDUCACAO'. Mostra arvore expandida com: RELATORIO DE GESTAO MUNICIPAL (vazio), Relatorio Anual de Gestao 2023 (PDF), Relatorio Anual de Gestao 2022 (PDF). Estrutura similar ao 18.1 mas para educacao.",
+      "pendency_reason": "disponibilidade: falta publicar o plano de educacao de 2023-2026. Os relatorios de gestao existem mas o plano municipal de educacao em si nao esta publicado."
+    }
+  ],
+  "patterns": {
+    "empty_page": {
+      "description": "Pagina existe mas mostra 'Nao existem registros ate o momento' ou 'Nenhum registro encontrado' ou 'Foram encontrados 0 registros'. Indica disponibilidade=0.",
+      "affected_criteria": ["7.2", "8.6", "9.3", "11.3", "11.4", "11.8", "11.9", "11.10", "15.5", "17.1", "17.2", "18.2", "18.3", "18.4"]
+    },
+    "scpiweb_not_authorized": {
+      "description": "SCPIWEB mostra alerta 'Esta opcao nao esta autorizada pela entidade'. Funcionalidade desabilitada no sistema contabil.",
+      "affected_criteria": ["9.4"]
+    },
+    "content_exists_but_incomplete": {
+      "description": "Pagina tem dados mas falta algum elemento especifico exigido pelo criterio (DPO, endereco SIC, arquivo da LAI, servicos digitais).",
+      "affected_criteria": ["12.2", "12.5", "14.1", "15.1", "15.3"]
+    },
+    "serie_historica_missing": {
+      "description": "Dados atuais existem mas falta cobertura dos exercicios anteriores exigidos (geralmente 2023 e/ou 2024).",
+      "affected_criteria": ["5.1", "6.1", "6.2", "9.1", "12.7"]
+    },
+    "atualidade_missing": {
+      "description": "Dados existem mas nao atualizados nos ultimos 30 dias, sem declaracao de ausencia.",
+      "affected_criteria": ["2.6", "6.6"]
+    },
+    "partial_documents": {
+      "description": "Pagina tem alguns PDFs mas nao todos os documentos obrigatorios do criterio.",
+      "affected_criteria": ["18.1", "19.1"]
+    }
+  },
+  "stats": {
+    "total_criteria": 31,
+    "with_screenshots": 30,
+    "without_screenshots": 1,
+    "with_examples": 2,
+    "disponibilidade_zero": 21,
+    "disponibilidade_one": 10,
+    "annotated_screenshots": 15
+  }
+}
